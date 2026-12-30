@@ -1,0 +1,9154 @@
+{
+ "about": "How each machine moves the tools inside it. vibrance has one big control over shares of its parts. The others carry `knobs` and parts that are on or off: a starting point says which parts are on and may replace a part's settings; a knob's list of values is spread evenly along its travel. The desktop window reads this file too: existing fields keep their meaning.",
+ "vibrance": {
+  "name": "Vibrance",
+  "default_amount": 70,
+  "parts": [
+   {
+    "id": "harmonics",
+    "name": "Harmonics",
+    "tool": "paw:drive",
+    "help": "Adds bright harmonics above the low end."
+   },
+   {
+    "id": "brilliance",
+    "name": "Brilliance",
+    "tool": "paw:eq",
+    "help": "Lifts presence and air, and holds back harshness when the top gets loud."
+   },
+   {
+    "id": "punch",
+    "name": "Punch",
+    "tool": "paw:transient",
+    "help": "Sharpens the start of each hit and note."
+   },
+   {
+    "id": "width",
+    "name": "Width",
+    "tool": "paw:width",
+    "help": "Widens the top; the bass stays where it is."
+   }
+  ],
+  "character": "punch",
+  "characters": {
+   "punch": {
+    "name": "Punch",
+    "line": "Vivid, with sharper hits and more width",
+    "harmonics": {
+     "set": {
+      "character": "soft",
+      "bands": [
+       {
+        "id": "low",
+        "from_hz": 20,
+        "drive_db": -30
+       },
+       {
+        "id": "high",
+        "from_hz": 900,
+        "drive_db": 0
+       }
+      ]
+     },
+     "ramp": {
+      "drive_db": [
+       0,
+       12
+      ]
+     }
+    },
+    "brilliance": {
+     "set": {
+      "bands": [
+       {
+        "id": "low",
+        "type": "low_shelf",
+        "hz": 110,
+        "db": 0
+       },
+       {
+        "id": "presence",
+        "type": "bell",
+        "hz": 3500,
+        "q": 0.9,
+        "db": 0
+       },
+       {
+        "id": "air",
+        "type": "high_shelf",
+        "hz": 10000,
+        "db": 0
+       },
+       {
+        "id": "harsh",
+        "type": "bell",
+        "hz": 6500,
+        "q": 1.4,
+        "moves": true,
+        "threshold_db": -34,
+        "range_db": 0,
+        "ratio": 2,
+        "attack_ms": 4,
+        "release_ms": 90
+       }
+      ]
+     },
+     "ramp": {
+      "bands.low.db": [
+       0,
+       1.5
+      ],
+      "bands.presence.db": [
+       0,
+       3.5
+      ],
+      "bands.air.db": [
+       0,
+       4
+      ],
+      "bands.harsh.range_db": [
+       0,
+       -5
+      ]
+     }
+    },
+    "punch": {
+     "set": {
+      "shape": "tight",
+      "clip_guard": true
+     },
+     "ramp": {
+      "punch": [
+       0,
+       48
+      ]
+     }
+    },
+    "width": {
+     "set": {},
+     "ramp": {
+      "high_pct": [
+       100,
+       118
+      ]
+     }
+    }
+   },
+   "shine": {
+    "name": "Shine",
+    "line": "More air and sparkle on top",
+    "harmonics": {
+     "set": {
+      "character": "crisp",
+      "bands": [
+       {
+        "id": "low",
+        "from_hz": 20,
+        "drive_db": -30
+       },
+       {
+        "id": "high",
+        "from_hz": 1600,
+        "drive_db": 0
+       }
+      ]
+     },
+     "ramp": {
+      "drive_db": [
+       0,
+       17
+      ]
+     }
+    },
+    "brilliance": {
+     "set": {
+      "bands": [
+       {
+        "id": "presence",
+        "type": "bell",
+        "hz": 4200,
+        "q": 0.8,
+        "db": 0
+       },
+       {
+        "id": "air",
+        "type": "high_shelf",
+        "hz": 9000,
+        "db": 0
+       },
+       {
+        "id": "harsh",
+        "type": "bell",
+        "hz": 6500,
+        "q": 1.4,
+        "moves": true,
+        "threshold_db": -34,
+        "range_db": 0,
+        "ratio": 2,
+        "attack_ms": 4,
+        "release_ms": 90
+       }
+      ]
+     },
+     "ramp": {
+      "bands.presence.db": [
+       0,
+       2.5
+      ],
+      "bands.air.db": [
+       0,
+       7
+      ],
+      "bands.harsh.range_db": [
+       0,
+       -6
+      ]
+     }
+    },
+    "punch": {
+     "set": {
+      "shape": "natural"
+     },
+     "ramp": {
+      "punch": [
+       0,
+       24
+      ]
+     }
+    },
+    "width": {
+     "set": {},
+     "ramp": {
+      "mid_pct": [
+       100,
+       106
+      ],
+      "high_pct": [
+       100,
+       135
+      ]
+     }
+    }
+   },
+   "warm": {
+    "name": "Warm",
+    "line": "Fuller and livelier, gentle on top",
+    "harmonics": {
+     "set": {
+      "character": "warm",
+      "bands": [
+       {
+        "id": "low",
+        "from_hz": 20,
+        "drive_db": -30
+       },
+       {
+        "id": "high",
+        "from_hz": 250,
+        "drive_db": 0
+       }
+      ]
+     },
+     "ramp": {
+      "drive_db": [
+       0,
+       11
+      ]
+     }
+    },
+    "brilliance": {
+     "set": {
+      "bands": [
+       {
+        "id": "body",
+        "type": "bell",
+        "hz": 220,
+        "q": 0.8,
+        "db": 0
+       },
+       {
+        "id": "presence",
+        "type": "bell",
+        "hz": 3000,
+        "q": 0.7,
+        "db": 0
+       },
+       {
+        "id": "air",
+        "type": "high_shelf",
+        "hz": 11000,
+        "db": 0
+       },
+       {
+        "id": "harsh",
+        "type": "bell",
+        "hz": 6500,
+        "q": 1.4,
+        "moves": true,
+        "threshold_db": -34,
+        "range_db": 0,
+        "ratio": 2,
+        "attack_ms": 4,
+        "release_ms": 90
+       }
+      ]
+     },
+     "ramp": {
+      "bands.body.db": [
+       0,
+       2
+      ],
+      "bands.presence.db": [
+       0,
+       3
+      ],
+      "bands.air.db": [
+       0,
+       3.5
+      ],
+      "bands.harsh.range_db": [
+       0,
+       -4
+      ]
+     }
+    },
+    "punch": {
+     "set": {
+      "shape": "smooth"
+     },
+     "ramp": {
+      "punch": [
+       0,
+       14
+      ],
+      "sustain_db": [
+       0,
+       1.5
+      ]
+     }
+    },
+    "width": {
+     "set": {},
+     "ramp": {
+      "mid_pct": [
+       100,
+       108
+      ],
+      "high_pct": [
+       100,
+       120
+      ]
+     }
+    }
+   }
+  }
+ },
+ "movement": {
+  "name": "Movement",
+  "knobs": [
+   {
+    "id": "amount",
+    "name": "Amount",
+    "help": "How much of the effect you hear."
+   },
+   {
+    "id": "speed",
+    "name": "Speed",
+    "help": "How fast it moves."
+   },
+   {
+    "id": "depth",
+    "name": "Depth",
+    "help": "How far it moves."
+   }
+  ],
+  "one_of": true,
+  "parts": [
+   {
+    "id": "chorus",
+    "name": "Chorus",
+    "tool": "paw:chorus",
+    "help": "Copies that drift, for width.",
+    "set": {
+     "mode": "chorus"
+    },
+    "knobs": {
+     "amount": {
+      "amount_pct": [
+       0,
+       100,
+       200
+      ]
+     },
+     "speed": {
+      "rate_hz": [
+       0.05,
+       0.5,
+       4
+      ]
+     },
+     "depth": {
+      "depth_pct": [
+       0,
+       50,
+       100
+      ]
+     }
+    }
+   },
+   {
+    "id": "phaser",
+    "name": "Phaser",
+    "tool": "paw:chorus",
+    "help": "A sweep that hollows the sound.",
+    "set": {
+     "mode": "phaser"
+    },
+    "knobs": {
+     "amount": {
+      "amount_pct": [
+       0,
+       100,
+       200
+      ]
+     },
+     "speed": {
+      "rate_hz": [
+       0.05,
+       0.4,
+       4
+      ]
+     },
+     "depth": {
+      "depth_pct": [
+       0,
+       60,
+       100
+      ]
+     }
+    }
+   },
+   {
+    "id": "flanger",
+    "name": "Flanger",
+    "tool": "paw:chorus",
+    "help": "A jet-like sweep.",
+    "set": {
+     "mode": "flanger"
+    },
+    "knobs": {
+     "amount": {
+      "amount_pct": [
+       0,
+       100,
+       200
+      ]
+     },
+     "speed": {
+      "rate_hz": [
+       0.02,
+       0.25,
+       3
+      ]
+     },
+     "depth": {
+      "depth_pct": [
+       0,
+       60,
+       100
+      ]
+     }
+    }
+   },
+   {
+    "id": "doubler",
+    "name": "Doubler",
+    "tool": "paw:chorus",
+    "help": "A second take beside the first.",
+    "set": {
+     "mode": "doubler"
+    },
+    "knobs": {
+     "amount": {
+      "amount_pct": [
+       0,
+       100,
+       200
+      ]
+     },
+     "speed": {
+      "rate_hz": [
+       0.05,
+       0.5,
+       4
+      ]
+     },
+     "depth": {
+      "depth_pct": [
+       0,
+       50,
+       100
+      ]
+     }
+    }
+   },
+   {
+    "id": "tremolo",
+    "name": "Tremolo",
+    "tool": "paw:ringmod",
+    "help": "The level pulses.",
+    "set": {
+     "mode": "tremolo",
+     "sync": 0
+    },
+    "knobs": {
+     "amount": {
+      "@mix": [
+       0,
+       0.8,
+       1
+      ]
+     },
+     "speed": {
+      "rate_hz": [
+       1,
+       5,
+       14
+      ]
+     },
+     "depth": {
+      "depth_pct": [
+       0,
+       60,
+       100
+      ]
+     }
+    }
+   },
+   {
+    "id": "auto-pan",
+    "name": "Auto-pan",
+    "tool": "paw:ringmod",
+    "help": "The sound moves between left and right.",
+    "set": {
+     "mode": "tremolo",
+     "sync": 0,
+     "stereo_deg": 180
+    },
+    "knobs": {
+     "amount": {
+      "@mix": [
+       0,
+       0.8,
+       1
+      ]
+     },
+     "speed": {
+      "rate_hz": [
+       0.1,
+       1,
+       6
+      ]
+     },
+     "depth": {
+      "depth_pct": [
+       0,
+       70,
+       100
+      ]
+     }
+    }
+   }
+  ],
+  "character": "chorus",
+  "characters": {
+   "chorus": {
+    "name": "Chorus",
+    "group": "Chorus",
+    "line": "A gentle double that widens and shimmers",
+    "on": [
+     "chorus"
+    ]
+   },
+   "chorus-soft": {
+    "name": "Soft chorus",
+    "group": "Chorus",
+    "line": "A barely-there shimmer",
+    "on": [
+     "chorus"
+    ],
+    "parts": {
+     "chorus": {
+      "knobs": {
+       "amount": {
+        "amount_pct": [
+         0,
+         60,
+         140
+        ]
+       },
+       "speed": {
+        "rate_hz": [
+         0.05,
+         0.3,
+         2
+        ]
+       },
+       "depth": {
+        "depth_pct": [
+         0,
+         30,
+         70
+        ]
+       }
+      }
+     }
+    }
+   },
+   "chorus-deep": {
+    "name": "Deep chorus",
+    "group": "Chorus",
+    "line": "Thick and wobbly, spread wide",
+    "on": [
+     "chorus"
+    ],
+    "parts": {
+     "chorus": {
+      "set": {
+       "voices": 4,
+       "spread_pct": 100
+      },
+      "knobs": {
+       "speed": {
+        "rate_hz": [
+         0.2,
+         1.2,
+         4
+        ]
+       },
+       "depth": {
+        "depth_pct": [
+         20,
+         80,
+         100
+        ]
+       }
+      }
+     }
+    }
+   },
+   "phaser": {
+    "name": "Phaser",
+    "group": "Phaser",
+    "line": "A slow, sweeping swoosh",
+    "on": [
+     "phaser"
+    ]
+   },
+   "phaser-fast": {
+    "name": "Fast phaser",
+    "group": "Phaser",
+    "line": "A quick swirl",
+    "on": [
+     "phaser"
+    ],
+    "parts": {
+     "phaser": {
+      "knobs": {
+       "speed": {
+        "rate_hz": [
+         0.4,
+         2.2,
+         7
+        ]
+       }
+      }
+     }
+    }
+   },
+   "flanger": {
+    "name": "Flanger",
+    "group": "Flanger",
+    "line": "A jet-like sweep through the tone",
+    "on": [
+     "flanger"
+    ]
+   },
+   "flanger-jet": {
+    "name": "Jet flanger",
+    "group": "Flanger",
+    "line": "Metallic, with a strong whoosh",
+    "on": [
+     "flanger"
+    ],
+    "parts": {
+     "flanger": {
+      "set": {
+       "feedback_pct": 80
+      },
+      "knobs": {
+       "depth": {
+        "depth_pct": [
+         20,
+         90,
+         100
+        ]
+       }
+      }
+     }
+    }
+   },
+   "tremolo": {
+    "name": "Tremolo",
+    "group": "Tremolo",
+    "line": "The level pulses softly",
+    "on": [
+     "tremolo"
+    ]
+   },
+   "tremolo-chop": {
+    "name": "Choppy tremolo",
+    "group": "Tremolo",
+    "line": "A hard, fast stutter",
+    "on": [
+     "tremolo"
+    ],
+    "parts": {
+     "tremolo": {
+      "set": {
+       "shape": "square",
+       "edge_ms": 8
+      },
+      "knobs": {
+       "speed": {
+        "rate_hz": [
+         2,
+         8,
+         16
+        ]
+       },
+       "depth": {
+        "depth_pct": [
+         30,
+         90,
+         100
+        ]
+       }
+      }
+     }
+    }
+   },
+   "auto-pan": {
+    "name": "Auto-pan",
+    "group": "Auto-pan",
+    "line": "Drifts from side to side",
+    "on": [
+     "auto-pan"
+    ]
+   },
+   "auto-pan-fast": {
+    "name": "Fast auto-pan",
+    "group": "Auto-pan",
+    "line": "Flickers quickly from side to side",
+    "on": [
+     "auto-pan"
+    ],
+    "parts": {
+     "auto-pan": {
+      "knobs": {
+       "speed": {
+        "rate_hz": [
+         1,
+         4,
+         10
+        ]
+       }
+      }
+     }
+    }
+   },
+   "doubler": {
+    "name": "Doubler",
+    "group": "Doubler",
+    "line": "Sounds like a second take beside the first",
+    "on": [
+     "doubler"
+    ]
+   }
+  }
+ },
+ "space": {
+  "name": "Space",
+  "knobs": [
+   {
+    "id": "amount",
+    "name": "Amount",
+    "help": "How much room you hear."
+   },
+   {
+    "id": "size",
+    "name": "Size",
+    "help": "How large the room is."
+   },
+   {
+    "id": "predelay",
+    "name": "Pre-delay",
+    "help": "The gap before the room answers."
+   },
+   {
+    "id": "echo",
+    "name": "Echo",
+    "help": "How much the repeats are heard, and how long they go on."
+   }
+  ],
+  "parts": [
+   {
+    "id": "reverb",
+    "name": "Reverb",
+    "tool": "paw:reverb",
+    "help": "The room around the sound.",
+    "return": {
+     "set": {
+      "dry": 0
+     },
+     "auto_level": false
+    },
+    "set": {
+     "space": "room"
+    },
+    "knobs": {
+     "amount": {
+      "amount_db": [
+       -48,
+       -16,
+       -2
+      ]
+     },
+     "size": {
+      "size": [
+       0,
+       0.4,
+       1
+      ]
+     },
+     "predelay": {
+      "predelay_ms": [
+       0,
+       10,
+       120
+      ]
+     }
+    }
+   },
+   {
+    "id": "delay",
+    "name": "Delay",
+    "tool": "paw:delay",
+    "help": "Repeats in time with the song.",
+    "return": {
+     "set": {
+      "dry": 0
+     },
+     "auto_level": false
+    },
+    "set": {
+     "sync": 1,
+     "note": "1/8d",
+     "mode": "ping_pong"
+    },
+    "knobs": {
+     "echo": {
+      "amount_db": [
+       -42,
+       -14,
+       -4
+      ],
+      "feedback": [
+       0.05,
+       0.35,
+       0.7
+      ]
+     }
+    }
+   },
+   {
+    "id": "chamber",
+    "name": "Echo chamber",
+    "tool": "paw:cabinet",
+    "help": "A small hard room, as studios built them.",
+    "return": {
+     "set": {
+      "@mix": 1
+     }
+    },
+    "set": {
+     "source": "chamber"
+    },
+    "knobs": {
+     "amount": {
+      "@mix": [
+       0,
+       0.01,
+       0.03,
+       0.18,
+       0.45
+      ],
+      "@out_db": [
+       23,
+       23,
+       18.2,
+       10,
+       5.4
+      ]
+     },
+     "size": {
+      "length_pct": [
+       20,
+       60,
+       100
+      ]
+     },
+     "predelay": {
+      "predelay_ms": [
+       0,
+       10,
+       120
+      ]
+     }
+    }
+   }
+  ],
+  "character": "room",
+  "characters": {
+   "room": {
+    "name": "Room",
+    "group": "Rooms",
+    "line": "A natural small room",
+    "on": [
+     "reverb"
+    ]
+   },
+   "room-tight": {
+    "name": "Tight room",
+    "group": "Rooms",
+    "line": "Very short and close",
+    "on": [
+     "reverb"
+    ],
+    "parts": {
+     "reverb": {
+      "set": {
+       "decay_s": 0.35
+      },
+      "knobs": {
+       "size": {
+        "size": [
+         0,
+         0.15,
+         0.5
+        ]
+       }
+      }
+     }
+    }
+   },
+   "room-live": {
+    "name": "Live room",
+    "group": "Rooms",
+    "line": "A big, lively room",
+    "on": [
+     "reverb"
+    ],
+    "parts": {
+     "reverb": {
+      "set": {
+       "decay_s": 1.3,
+       "damping": 0.15
+      },
+      "knobs": {
+       "size": {
+        "size": [
+         0.3,
+         0.75,
+         1
+        ]
+       }
+      }
+     }
+    }
+   },
+   "hall": {
+    "name": "Hall",
+    "group": "Halls",
+    "line": "A wide concert hall",
+    "on": [
+     "reverb"
+    ],
+    "parts": {
+     "reverb": {
+      "set": {
+       "space": "hall"
+      },
+      "knobs": {
+       "size": {
+        "size": [
+         0,
+         0.6,
+         1
+        ]
+       },
+       "predelay": {
+        "predelay_ms": [
+         0,
+         25,
+         120
+        ]
+       }
+      }
+     }
+    }
+   },
+   "hall-long": {
+    "name": "Long hall",
+    "group": "Halls",
+    "line": "A very long, slow tail",
+    "on": [
+     "reverb"
+    ],
+    "parts": {
+     "reverb": {
+      "set": {
+       "space": "hall",
+       "decay_s": 4.5
+      },
+      "knobs": {
+       "size": {
+        "size": [
+         0.4,
+         0.85,
+         1
+        ]
+       },
+       "predelay": {
+        "predelay_ms": [
+         0,
+         35,
+         120
+        ]
+       }
+      }
+     }
+    }
+   },
+   "plate": {
+    "name": "Plate",
+    "group": "Plates",
+    "line": "A smooth, bright studio plate",
+    "on": [
+     "reverb"
+    ],
+    "parts": {
+     "reverb": {
+      "set": {
+       "space": "plate"
+      }
+     }
+    }
+   },
+   "plate-dark": {
+    "name": "Dark plate",
+    "group": "Plates",
+    "line": "A soft plate without the shine",
+    "on": [
+     "reverb"
+    ],
+    "parts": {
+     "reverb": {
+      "set": {
+       "space": "plate",
+       "out_hi_hz": 4500,
+       "damping": 0.6
+      }
+     }
+    }
+   },
+   "chamber": {
+    "name": "Chamber",
+    "group": "Chambers",
+    "line": "A small hard room, as studios built them",
+    "on": [
+     "chamber"
+    ]
+   },
+   "chamber-wet": {
+    "name": "Warm chamber",
+    "group": "Chambers",
+    "line": "A dense, darker room with more length",
+    "on": [
+     "reverb"
+    ],
+    "parts": {
+     "reverb": {
+      "set": {
+       "space": "chamber",
+       "out_hi_hz": 5500,
+       "low_decay": 1.4
+      },
+      "knobs": {
+       "size": {
+        "size": [
+         0.1,
+         0.55,
+         1
+        ]
+       }
+      }
+     }
+    }
+   },
+   "echo": {
+    "name": "Echo",
+    "group": "Echoes",
+    "line": "Repeats bounce side to side in time, with a little room",
+    "on": [
+     "reverb",
+     "delay"
+    ],
+    "parts": {
+     "reverb": {
+      "knobs": {
+       "amount": {
+        "amount_db": [
+         -54,
+         -24,
+         -6
+        ]
+       }
+      }
+     }
+    }
+   },
+   "echo-slap": {
+    "name": "Slap echo",
+    "group": "Echoes",
+    "line": "One quick repeat, as on early rock records",
+    "on": [
+     "delay"
+    ],
+    "parts": {
+     "delay": {
+      "set": {
+       "sync": 0,
+       "time_ms": 110,
+       "mode": "stereo"
+      },
+      "knobs": {
+       "echo": {
+        "amount_db": [
+         -30,
+         -9,
+         -3
+        ],
+        "feedback": [
+         0,
+         0.05,
+         0.4
+        ]
+       }
+      }
+     }
+    }
+   },
+   "echo-quarter": {
+    "name": "Dark quarter echo",
+    "group": "Echoes",
+    "line": "Muffled repeats on the beat",
+    "on": [
+     "reverb",
+     "delay"
+    ],
+    "parts": {
+     "delay": {
+      "set": {
+       "note": "1/4",
+       "mode": "stereo",
+       "highcut_hz": 3000,
+       "loop_drive_db": 4
+      }
+     },
+     "reverb": {
+      "knobs": {
+       "amount": {
+        "amount_db": [
+         -54,
+         -24,
+         -6
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "keys": {
+  "name": "Keys",
+  "on_recording": "Effects only: this is a recording.",
+  "instrument": "piano",
+  "knobs": [
+   {
+    "id": "tone",
+    "name": "Tone",
+    "help": "Darker to the left, brighter to the right."
+   },
+   {
+    "id": "movement",
+    "name": "Movement",
+    "help": "How much the chorus or tremolo moves."
+   },
+   {
+    "id": "space",
+    "name": "Space",
+    "help": "How much room you hear."
+   },
+   {
+    "id": "level",
+    "name": "Level",
+    "help": "Makes the machine as a whole louder or quieter. The fader stays where it is.",
+    "unit": "dB",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "trim": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "eq",
+    "name": "EQ",
+    "tool": "paw:eq",
+    "help": "Shapes the tone.",
+    "set": {
+     "bands": [
+      {
+       "id": "low",
+       "type": "low_shelf",
+       "hz": 150,
+       "db": 0
+      },
+      {
+       "id": "presence",
+       "type": "bell",
+       "hz": 2500,
+       "q": 0.8,
+       "db": 0
+      },
+      {
+       "id": "air",
+       "type": "high_shelf",
+       "hz": 8000,
+       "db": 0
+      }
+     ]
+    },
+    "knobs": {
+     "tone": {
+      "bands.presence.db": [
+       -3,
+       0,
+       3
+      ],
+      "bands.air.db": [
+       -7,
+       0,
+       7
+      ]
+     }
+    }
+   },
+   {
+    "id": "comp",
+    "name": "Compressor",
+    "tool": "paw:comp",
+    "help": "Evens out soft and hard notes.",
+    "set": {
+     "threshold_db": -24,
+     "ratio": 2,
+     "attack_ms": 15,
+     "release_ms": 150
+    },
+    "knobs": {}
+   },
+   {
+    "id": "drive",
+    "name": "Drive",
+    "tool": "paw:drive",
+    "help": "Grit, as from a small amp.",
+    "set": {
+     "character": "warm",
+     "drive_db": 12
+    },
+    "knobs": {}
+   },
+   {
+    "id": "chorus",
+    "name": "Chorus",
+    "tool": "paw:chorus",
+    "help": "Copies that drift, for width.",
+    "set": {
+     "mode": "chorus",
+     "rate_hz": 0.6
+    },
+    "knobs": {
+     "movement": {
+      "depth_pct": [
+       0,
+       30,
+       80
+      ]
+     }
+    }
+   },
+   {
+    "id": "tremolo",
+    "name": "Tremolo",
+    "tool": "paw:ringmod",
+    "help": "The level pulses.",
+    "set": {
+     "mode": "tremolo",
+     "sync": 0,
+     "rate_hz": 4.5
+    },
+    "knobs": {
+     "movement": {
+      "depth_pct": [
+       0,
+       30,
+       80
+      ]
+     }
+    }
+   },
+   {
+    "id": "reverb",
+    "name": "Reverb",
+    "tool": "paw:reverb",
+    "help": "The room around the piano.",
+    "return": {
+     "set": {
+      "dry": 0
+     },
+     "auto_level": false
+    },
+    "set": {
+     "space": "room"
+    },
+    "knobs": {
+     "space": {
+      "amount_db": [
+       -60,
+       -18,
+       -6
+      ]
+     }
+    }
+   }
+  ],
+  "character": "upright",
+  "characters": {
+   "upright": {
+    "name": "Upright",
+    "group": "Piano",
+    "line": "Natural and warm in a small room",
+    "on": [
+     "eq",
+     "comp",
+     "reverb"
+    ]
+   },
+   "bright": {
+    "name": "Bright",
+    "group": "Piano",
+    "line": "Clear, with a forward top",
+    "on": [
+     "eq",
+     "comp",
+     "reverb"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 150,
+         "db": -1
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 2500,
+         "q": 0.8,
+         "db": 2
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 8000,
+         "db": 3
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.presence.db": [
+         -1,
+         2,
+         5
+        ],
+        "bands.air.db": [
+         -4,
+         3,
+         10
+        ]
+       }
+      }
+     }
+    }
+   },
+   "soft": {
+    "name": "Soft",
+    "group": "Piano",
+    "line": "Mellow, with a quiet top",
+    "on": [
+     "eq",
+     "reverb"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 150,
+         "db": 1
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 2500,
+         "q": 0.8,
+         "db": -2
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 8000,
+         "db": -4
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.presence.db": [
+         -5,
+         -2,
+         1
+        ],
+        "bands.air.db": [
+         -11,
+         -4,
+         3
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "hall"
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -60,
+         -15,
+         -6
+        ]
+       }
+      }
+     }
+    }
+   },
+   "close": {
+    "name": "Close and dry",
+    "group": "Piano",
+    "line": "Right in front of you, with no room",
+    "on": [
+     "eq",
+     "comp"
+    ]
+   },
+   "concert": {
+    "name": "Concert hall",
+    "group": "Piano",
+    "line": "Open, in a large hall",
+    "on": [
+     "eq",
+     "reverb"
+    ],
+    "parts": {
+     "reverb": {
+      "set": {
+       "space": "hall"
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -60,
+         -12,
+         -4
+        ]
+       }
+      }
+     }
+    }
+   },
+   "vintage": {
+    "name": "Vintage",
+    "group": "Electric",
+    "line": "Old keys with a pulsing tremolo",
+    "on": [
+     "eq",
+     "comp",
+     "tremolo",
+     "reverb"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 150,
+         "db": 1.5
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 2500,
+         "q": 0.8,
+         "db": 1
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 8000,
+         "db": -5
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.presence.db": [
+         -2,
+         1,
+         4
+        ],
+        "bands.air.db": [
+         -12,
+         -5,
+         2
+        ]
+       }
+      }
+     }
+    }
+   },
+   "shimmer": {
+    "name": "Chorus keys",
+    "group": "Electric",
+    "line": "Wide and shimmering, as in the eighties",
+    "on": [
+     "eq",
+     "comp",
+     "chorus",
+     "reverb"
+    ]
+   },
+   "barky": {
+    "name": "Barky keys",
+    "group": "Electric",
+    "line": "Gritty and forward, as through a small amp",
+    "on": [
+     "eq",
+     "comp",
+     "drive",
+     "reverb"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 150,
+         "db": -2
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 2500,
+         "q": 0.8,
+         "db": 3
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 8000,
+         "db": -6
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.presence.db": [
+         0,
+         3,
+         6
+        ],
+        "bands.air.db": [
+         -13,
+         -6,
+         1
+        ]
+       }
+      }
+     },
+     "drive": {
+      "set": {
+       "character": "crisp",
+       "drive_db": 18
+      }
+     }
+    }
+   },
+   "phased": {
+    "name": "Phaser keys",
+    "group": "Electric",
+    "line": "A slow swirl, as on seventies soul records",
+    "on": [
+     "eq",
+     "comp",
+     "chorus",
+     "reverb"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 150,
+         "db": 0
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 2500,
+         "q": 0.8,
+         "db": 0
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 8000,
+         "db": -3
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.presence.db": [
+         -3,
+         0,
+         3
+        ],
+        "bands.air.db": [
+         -10,
+         -3,
+         4
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "phaser",
+       "rate_hz": 0.35
+      },
+      "knobs": {
+       "movement": {
+        "depth_pct": [
+         0,
+         70,
+         100
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "synth": {
+  "name": "Synth",
+  "on_recording": "Effects only here. The built-in synths play on MIDI tracks.",
+  "knobs": [
+   {
+    "id": "filter",
+    "name": "Filter",
+    "help": "Closed and dark to the left, open to the right."
+   },
+   {
+    "id": "drive",
+    "name": "Drive",
+    "help": "Adds grit."
+   },
+   {
+    "id": "motion",
+    "name": "Motion",
+    "help": "How much the sound moves."
+   },
+   {
+    "id": "level",
+    "name": "Level",
+    "help": "Makes the machine as a whole louder or quieter. The fader stays where it is.",
+    "unit": "dB",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "trim": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "filter",
+    "name": "Filter",
+    "tool": "paw:filter",
+    "help": "Takes the top off, or sweeps it.",
+    "set": {
+     "type": "lowpass",
+     "character": "clean",
+     "drive_db": 0,
+     "env_oct": 0,
+     "resonance_pct": 15,
+     "low_hz": 80,
+     "high_hz": 18000
+    },
+    "knobs": {
+     "filter": {
+      "sweep_pct": [
+       25,
+       70,
+       100
+      ]
+     }
+    }
+   },
+   {
+    "id": "drive",
+    "name": "Drive",
+    "tool": "paw:drive",
+    "help": "Saturation.",
+    "set": {
+     "character": "warm"
+    },
+    "knobs": {
+     "drive": {
+      "drive_db": [
+       0,
+       8,
+       24
+      ]
+     }
+    }
+   },
+   {
+    "id": "chorus",
+    "name": "Chorus",
+    "tool": "paw:chorus",
+    "help": "Copies that drift, for width.",
+    "set": {
+     "mode": "chorus",
+     "rate_hz": 0.5,
+     "spread_pct": 100
+    },
+    "knobs": {
+     "motion": {
+      "depth_pct": [
+       0,
+       40,
+       90
+      ]
+     }
+    }
+   },
+   {
+    "id": "auto-pan",
+    "name": "Auto-pan",
+    "tool": "paw:ringmod",
+    "help": "The sound moves between left and right.",
+    "set": {
+     "mode": "tremolo",
+     "stereo_deg": 180,
+     "note": "1/4"
+    },
+    "knobs": {
+     "motion": {
+      "depth_pct": [
+       0,
+       50,
+       100
+      ]
+     }
+    }
+   },
+   {
+    "id": "delay",
+    "name": "Delay",
+    "tool": "paw:delay",
+    "help": "Repeats in time with the song.",
+    "return": {
+     "set": {
+      "dry": 0
+     },
+     "auto_level": false
+    },
+    "set": {
+     "sync": 1,
+     "note": "1/8d",
+     "mode": "ping_pong",
+     "amount_db": -16
+    },
+    "knobs": {}
+   },
+   {
+    "id": "reverb",
+    "name": "Reverb",
+    "tool": "paw:reverb",
+    "help": "The room around the sound.",
+    "return": {
+     "set": {
+      "dry": 0
+     },
+     "auto_level": false
+    },
+    "set": {
+     "space": "hall",
+     "amount_db": -18
+    },
+    "knobs": {}
+   }
+  ],
+  "character": "warm",
+  "characters": {
+   "warm": {
+    "name": "Warm",
+    "group": "Pads",
+    "line": "Rounded on top, in a hall",
+    "on": [
+     "filter",
+     "reverb"
+    ]
+   },
+   "wide": {
+    "name": "Wide",
+    "group": "Pads",
+    "line": "Spread wide with chorus",
+    "on": [
+     "filter",
+     "chorus",
+     "reverb"
+    ],
+    "parts": {
+     "filter": {
+      "knobs": {
+       "filter": {
+        "sweep_pct": [
+         45,
+         90,
+         100
+        ]
+       }
+      }
+     }
+    }
+   },
+   "dark": {
+    "name": "Dark pad",
+    "group": "Pads",
+    "line": "Muffled, wide and slow",
+    "on": [
+     "filter",
+     "chorus",
+     "reverb"
+    ],
+    "parts": {
+     "filter": {
+      "knobs": {
+       "filter": {
+        "sweep_pct": [
+         10,
+         45,
+         85
+        ]
+       }
+      }
+     }
+    }
+   },
+   "clean": {
+    "name": "Clean",
+    "group": "Leads",
+    "line": "Open and clear in a small room",
+    "on": [
+     "filter",
+     "reverb"
+    ],
+    "parts": {
+     "filter": {
+      "knobs": {
+       "filter": {
+        "sweep_pct": [
+         45,
+         92,
+         100
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "room",
+       "amount_db": -22
+      }
+     }
+    }
+   },
+   "grit": {
+    "name": "Gritty lead",
+    "group": "Leads",
+    "line": "Driven and forward, with echoes",
+    "on": [
+     "filter",
+     "drive",
+     "delay"
+    ]
+   },
+   "echo": {
+    "name": "Echo lead",
+    "group": "Leads",
+    "line": "Clear notes that repeat",
+    "on": [
+     "filter",
+     "delay",
+     "reverb"
+    ],
+    "parts": {
+     "filter": {
+      "knobs": {
+       "filter": {
+        "sweep_pct": [
+         40,
+         90,
+         100
+        ]
+       }
+      }
+     }
+    }
+   },
+   "wobble": {
+    "name": "Wobble",
+    "group": "Moving",
+    "line": "A filter that wobbles in eighths, with grit",
+    "on": [
+     "filter",
+     "drive"
+    ],
+    "parts": {
+     "filter": {
+      "set": {
+       "character": "ladder",
+       "resonance_pct": 45,
+       "sync": 1,
+       "note": "1/8"
+      },
+      "knobs": {
+       "filter": {
+        "sweep_pct": [
+         32,
+         45,
+         75
+        ]
+       },
+       "motion": {
+        "lfo_oct": [
+         0,
+         2,
+         4
+        ]
+       }
+      }
+     }
+    }
+   },
+   "drift": {
+    "name": "Drifting pad",
+    "group": "Moving",
+    "line": "Drifts from side to side in a hall",
+    "on": [
+     "filter",
+     "auto-pan",
+     "reverb"
+    ]
+   },
+   "acid": {
+    "name": "Acid",
+    "group": "Leads",
+    "line": "A squelchy filter that snaps open on each note",
+    "on": [
+     "filter",
+     "drive",
+     "delay"
+    ],
+    "parts": {
+     "filter": {
+      "set": {
+       "character": "ladder",
+       "resonance_pct": 72,
+       "env_oct": 3
+      },
+      "knobs": {
+       "filter": {
+        "sweep_pct": [
+         15,
+         35,
+         70
+        ]
+       }
+      }
+     },
+     "drive": {
+      "set": {
+       "character": "hard"
+      }
+     }
+    }
+   },
+   "swirl": {
+    "name": "Swirl pad",
+    "group": "Moving",
+    "line": "Turns slowly on itself in a hall",
+    "on": [
+     "filter",
+     "chorus",
+     "reverb"
+    ],
+    "parts": {
+     "chorus": {
+      "set": {
+       "mode": "phaser",
+       "rate_hz": 0.2,
+       "spread_pct": 100
+      },
+      "knobs": {
+       "motion": {
+        "depth_pct": [
+         0,
+         75,
+         100
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "master": {
+  "name": "Master",
+  "only": "master",
+  "listen": "master",
+  "listen_note": "Three finished masters, worked out from the song, to compare. Keeping one replaces this machine's tools.",
+  "knobs": [
+   {
+    "id": "loudness",
+    "name": "Loudness",
+    "help": "How loud the finished song is.",
+    "unit": "LUFS",
+    "min": -20,
+    "max": -8,
+    "default": -14
+   },
+   {
+    "id": "tone",
+    "name": "Tone",
+    "help": "Darker and fuller to the left, brighter to the right."
+   },
+   {
+    "id": "width",
+    "name": "Width",
+    "help": "Narrower to the left, wider to the right."
+   },
+   {
+    "id": "ceiling",
+    "name": "Ceiling",
+    "help": "The highest peak the song may reach.",
+    "unit": "dB",
+    "min": -6,
+    "max": 0,
+    "default": -1
+   }
+  ],
+  "parts": [
+   {
+    "id": "eq",
+    "name": "EQ",
+    "tool": "paw:eq",
+    "help": "Balances the tone.",
+    "set": {
+     "bands": [
+      {
+       "id": "low",
+       "type": "low_shelf",
+       "hz": 90,
+       "db": 0
+      },
+      {
+       "id": "top",
+       "type": "high_shelf",
+       "hz": 4000,
+       "db": 0
+      }
+     ]
+    },
+    "knobs": {
+     "tone": {
+      "bands.low.db": [
+       1.5,
+       0,
+       -1.5
+      ],
+      "bands.top.db": [
+       -3,
+       0,
+       3
+      ]
+     }
+    }
+   },
+   {
+    "id": "comp",
+    "name": "Compressor",
+    "tool": "paw:comp",
+    "help": "Holds the mix together, gently.",
+    "set": {
+     "threshold_db": -18,
+     "ratio": 1.6,
+     "knee_db": 12,
+     "attack_ms": 30,
+     "release_ms": 200,
+     "auto_release": 1,
+     "key_hp_hz": 90,
+     "follow_input": 1
+    },
+    "knobs": {}
+   },
+   {
+    "id": "tape",
+    "name": "Tape",
+    "tool": "paw:tape",
+    "help": "Rounds the peaks and thickens the middle.",
+    "set": {
+     "drive_db": 3,
+     "speed": "15"
+    },
+    "knobs": {}
+   },
+   {
+    "id": "low",
+    "name": "Low end",
+    "tool": "paw:low",
+    "help": "Firmer low hits.",
+    "set": {
+     "punch": 0.3
+    },
+    "knobs": {}
+   },
+   {
+    "id": "width",
+    "name": "Width",
+    "tool": "paw:width",
+    "help": "Opens the top; the bass stays where it is.",
+    "set": {},
+    "knobs": {
+     "width": {
+      "high_pct": [
+       60,
+       100,
+       140
+      ]
+     }
+    }
+   },
+   {
+    "id": "clip",
+    "name": "Clipper",
+    "tool": "paw:clip",
+    "help": "Shaves the tallest peaks before the limiter.",
+    "set": {
+     "threshold_db": -3,
+     "knee_db": 2
+    },
+    "knobs": {}
+   },
+   {
+    "id": "limiter",
+    "name": "Limiter",
+    "tool": "paw:limit",
+    "help": "Brings the song to the loudness and keeps the peaks under the ceiling.",
+    "auto_level": false,
+    "set": {
+     "mode": "loudness"
+    },
+    "knobs": {
+     "loudness": {
+      "target_lufs": [
+       -20,
+       -14,
+       -8
+      ]
+     },
+     "ceiling": {
+      "ceiling_db": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "id": "dither",
+    "name": "Dither",
+    "tool": "paw:dither",
+    "help": "For a 16-bit file.",
+    "auto_level": false,
+    "set": {
+     "bits": "16"
+    },
+    "knobs": {}
+   }
+  ],
+  "character": "clean",
+  "characters": {
+   "clean": {
+    "name": "Open and clean",
+    "line": "Only tone and limiter: the mix as it is, louder",
+    "on": [
+     "eq",
+     "limiter"
+    ],
+    "parts": {
+     "limiter": {
+      "set": {
+       "character": "clean"
+      }
+     }
+    },
+    "group": "Clear"
+   },
+   "bright": {
+    "name": "Bright and open",
+    "group": "Clear",
+    "line": "A lift of air on top",
+    "on": [
+     "eq",
+     "limiter"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 90,
+         "db": -0.5
+        },
+        {
+         "id": "top",
+         "type": "high_shelf",
+         "hz": 4000,
+         "db": 2.5
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.low.db": [
+         1.0,
+         -0.5,
+         -2.0
+        ],
+        "bands.top.db": [
+         -0.5,
+         2.5,
+         5.5
+        ]
+       }
+      }
+     },
+     "limiter": {
+      "set": {
+       "character": "clean"
+      }
+     }
+    }
+   },
+   "wide": {
+    "name": "Wide and spacious",
+    "group": "Clear",
+    "line": "The top spread wider, the bass left in the middle",
+    "on": [
+     "eq",
+     "width",
+     "limiter"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 90,
+         "db": 0
+        },
+        {
+         "id": "top",
+         "type": "high_shelf",
+         "hz": 4000,
+         "db": 1
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.low.db": [
+         1.5,
+         0,
+         -1.5
+        ],
+        "bands.top.db": [
+         -2,
+         1,
+         4
+        ]
+       }
+      }
+     },
+     "width": {
+      "knobs": {
+       "width": {
+        "high_pct": [
+         100,
+         165,
+         200
+        ]
+       }
+      }
+     },
+     "limiter": {
+      "set": {
+       "character": "clean"
+      }
+     }
+    }
+   },
+   "warm": {
+    "name": "Glued and warm",
+    "line": "Held together, with tape warmth",
+    "on": [
+     "eq",
+     "comp",
+     "tape",
+     "limiter"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 90,
+         "db": 0
+        },
+        {
+         "id": "top",
+         "type": "high_shelf",
+         "hz": 4000,
+         "db": -0.5
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.low.db": [
+         1.5,
+         0,
+         -1.5
+        ],
+        "bands.top.db": [
+         -3.5,
+         -0.5,
+         2.5
+        ]
+       }
+      }
+     },
+     "limiter": {
+      "set": {
+       "character": "dense"
+      }
+     }
+    },
+    "group": "Warm"
+   },
+   "vintage": {
+    "name": "Dark vintage",
+    "group": "Warm",
+    "line": "A soft top and a thick middle, as from tape",
+    "on": [
+     "eq",
+     "comp",
+     "tape",
+     "limiter"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 90,
+         "db": 0.5
+        },
+        {
+         "id": "top",
+         "type": "high_shelf",
+         "hz": 4000,
+         "db": -3
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.low.db": [
+         2.0,
+         0.5,
+         -1.0
+        ],
+        "bands.top.db": [
+         -6,
+         -3,
+         0
+        ]
+       }
+      }
+     },
+     "tape": {
+      "set": {
+       "drive_db": 7,
+       "speed": "7.5"
+      }
+     },
+     "limiter": {
+      "set": {
+       "character": "dense"
+      }
+     }
+    }
+   },
+   "punch": {
+    "name": "Punchy and forward",
+    "line": "Firmer hits, wider and more forward",
+    "on": [
+     "eq",
+     "low",
+     "width",
+     "clip",
+     "limiter"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 90,
+         "db": 0
+        },
+        {
+         "id": "top",
+         "type": "high_shelf",
+         "hz": 4000,
+         "db": 0.5
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.low.db": [
+         1.5,
+         0,
+         -1.5
+        ],
+        "bands.top.db": [
+         -2.5,
+         0.5,
+         3.5
+        ]
+       }
+      }
+     },
+     "limiter": {
+      "set": {
+       "character": "punch"
+      }
+     },
+     "width": {
+      "knobs": {
+       "width": {
+        "high_pct": [
+         70,
+         115,
+         160
+        ]
+       }
+      }
+     }
+    },
+    "group": "Forceful"
+   },
+   "weight": {
+    "name": "Big low end",
+    "group": "Forceful",
+    "line": "Heavier and fuller at the bottom",
+    "on": [
+     "eq",
+     "low",
+     "limiter"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 90,
+         "db": 3
+        },
+        {
+         "id": "top",
+         "type": "high_shelf",
+         "hz": 4000,
+         "db": -0.5
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.low.db": [
+         4.5,
+         3,
+         1.5
+        ],
+        "bands.top.db": [
+         -3.5,
+         -0.5,
+         2.5
+        ]
+       }
+      }
+     },
+     "low": {
+      "set": {
+       "punch": 0.5,
+       "level_db": 3
+      }
+     },
+     "limiter": {
+      "set": {
+       "character": "dense"
+      }
+     }
+    }
+   },
+   "dense": {
+    "name": "Dense and tight",
+    "group": "Forceful",
+    "line": "Squeezed hard: quiet details come up close",
+    "on": [
+     "eq",
+     "comp",
+     "tape",
+     "clip",
+     "limiter"
+    ],
+    "parts": {
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "low",
+         "type": "low_shelf",
+         "hz": 90,
+         "db": -1
+        },
+        {
+         "id": "top",
+         "type": "high_shelf",
+         "hz": 4000,
+         "db": 1
+        }
+       ]
+      },
+      "knobs": {
+       "tone": {
+        "bands.low.db": [
+         0.5,
+         -1,
+         -2.5
+        ],
+        "bands.top.db": [
+         -2,
+         1,
+         4
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -34,
+       "ratio": 4,
+       "knee_db": 8,
+       "attack_ms": 4,
+       "release_ms": 70,
+       "auto_release": 0
+      }
+     },
+     "tape": {
+      "set": {
+       "drive_db": 4,
+       "speed": "30"
+      }
+     },
+     "limiter": {
+      "set": {
+       "character": "dense"
+      }
+     }
+    }
+   }
+  }
+ },
+ "guitar": {
+  "name": "Guitar",
+  "knobs": [
+   {
+    "id": "drive",
+    "name": "Drive",
+    "help": "More grit and sustain. Past the middle a pedal joins in."
+   },
+   {
+    "id": "tone",
+    "name": "Tone",
+    "help": "Darker to the left, brighter to the right."
+   },
+   {
+    "id": "space",
+    "name": "Space",
+    "help": "How much room and echo you hear."
+   },
+   {
+    "id": "level",
+    "name": "Level",
+    "help": "Makes the machine as a whole louder or quieter. The fader stays where it is.",
+    "unit": "dB",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "trim": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "gate",
+    "name": "Gate",
+    "tool": "paw:gate",
+    "help": "Quietens hum and noise between notes. Set from how loud the recording is.",
+    "auto_level": false,
+    "follows_level": {
+     "peak_db": -8,
+     "controls": [
+      "open_db",
+      "close_db"
+     ]
+    },
+    "knobs": {}
+   },
+   {
+    "id": "drive",
+    "name": "Pedal",
+    "tool": "paw:drive",
+    "help": "A drive pedal in front of the amp.",
+    "joins": {
+     "drive": 50
+    },
+    "set": {
+     "character": "warm",
+     "tone_post_db": -2,
+     "drive_db": 0,
+     "@mix": 1
+    },
+    "knobs": {
+     "drive": {
+      "@mix": [
+       0,
+       0,
+       1
+      ],
+      "drive_db": [
+       0,
+       4,
+       18
+      ]
+     }
+    }
+   },
+   {
+    "id": "amp",
+    "name": "Amp",
+    "tool": "paw:amp",
+    "help": "The amp and its cabinet. Every voice can be chosen inside.",
+    "knobs": {}
+   },
+   {
+    "id": "chorus",
+    "name": "Chorus",
+    "tool": "paw:chorus",
+    "help": "Copies that drift, for width.",
+    "knobs": {}
+   },
+   {
+    "id": "delay",
+    "name": "Echo",
+    "tool": "paw:delay",
+    "help": "Repeats.",
+    "return": {
+     "set": {
+      "dry": 0
+     },
+     "auto_level": false
+    },
+    "knobs": {}
+   },
+   {
+    "id": "reverb",
+    "name": "Room",
+    "tool": "paw:reverb",
+    "help": "The room around the guitar.",
+    "return": {
+     "set": {
+      "dry": 0
+     },
+     "auto_level": false
+    },
+    "knobs": {}
+   }
+  ],
+  "character": "crunch-dry",
+  "characters": {
+   "clean-dry": {
+    "name": "Clean Dry",
+    "group": "Clean",
+    "line": "Clear, glassy clean in a small room",
+    "on": [
+     "gate",
+     "amp",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -52,
+       "close_db": -58,
+       "range_db": 20,
+       "attack_ms": 0.5,
+       "hold_ms": 80,
+       "release_ms": 200
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "clean glass",
+       "gain": 4.0,
+       "bass": 4.5,
+       "middle": 5.0,
+       "treble": 5.5,
+       "presence": 5.0,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         1.5,
+         4.0,
+         6.5
+        ]
+       },
+       "tone": {
+        "treble": [
+         2.5,
+         5.5,
+         8.5
+        ],
+        "presence": [
+         2.5,
+         5.0,
+         7.5
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 60,
+       "rate_hz": 0.6,
+       "depth_pct": 30,
+       "voices": 2,
+       "spread_pct": 60,
+       "low_hz": 200
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 1,
+       "note": "1/8d",
+       "mode": "stereo",
+       "feedback": 0.25,
+       "amount_db": -14,
+       "lowcut_hz": 250,
+       "highcut_hz": 6000,
+       "duck_db": 4
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -30,
+         -14,
+         -8
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "room",
+       "size": 0.35,
+       "decay_s": 0.8,
+       "predelay_ms": 8,
+       "amount_db": -20,
+       "dry": 1,
+       "in_lo_hz": 150,
+       "out_hi_hz": 8000
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -20,
+         -10
+        ]
+       }
+      }
+     }
+    }
+   },
+   "clean-roomy": {
+    "name": "Clean Roomy",
+    "group": "Clean",
+    "line": "Softer, darker clean in a long hall",
+    "on": [
+     "gate",
+     "amp",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -52,
+       "close_db": -58,
+       "range_db": 20,
+       "attack_ms": 0.5,
+       "hold_ms": 80,
+       "release_ms": 200
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "clean glass",
+       "gain": 4.0,
+       "bass": 5.5,
+       "middle": 5.5,
+       "treble": 4.0,
+       "presence": 3.5,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         1.5,
+         4.0,
+         6.5
+        ]
+       },
+       "tone": {
+        "treble": [
+         1.0,
+         4.0,
+         7.0
+        ],
+        "presence": [
+         1.0,
+         3.5,
+         6.0
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 60,
+       "rate_hz": 0.6,
+       "depth_pct": 30,
+       "voices": 2,
+       "spread_pct": 60,
+       "low_hz": 200
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 1,
+       "note": "1/8d",
+       "mode": "stereo",
+       "feedback": 0.25,
+       "amount_db": -14,
+       "lowcut_hz": 250,
+       "highcut_hz": 6000,
+       "duck_db": 4
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -30,
+         -14,
+         -8
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "hall",
+       "size": 0.6,
+       "decay_s": 2.2,
+       "predelay_ms": 22,
+       "amount_db": -13,
+       "dry": 1,
+       "damping": 0.5,
+       "in_lo_hz": 120,
+       "out_hi_hz": 5000
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -13,
+         -3
+        ]
+       }
+      }
+     }
+    }
+   },
+   "clean-wide": {
+    "name": "Clean Wide",
+    "group": "Clean",
+    "line": "Bright, shimmering clean spread left and right",
+    "on": [
+     "gate",
+     "amp",
+     "chorus",
+     "delay",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -52,
+       "close_db": -58,
+       "range_db": 20,
+       "attack_ms": 0.5,
+       "hold_ms": 80,
+       "release_ms": 200
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "clean glass",
+       "gain": 3.5,
+       "bass": 4.5,
+       "middle": 4.0,
+       "treble": 6.0,
+       "presence": 5.5,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         1.0,
+         3.5,
+         6.0
+        ]
+       },
+       "tone": {
+        "treble": [
+         3.0,
+         6.0,
+         9.0
+        ],
+        "presence": [
+         3.0,
+         5.5,
+         8.0
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 80,
+       "rate_hz": 0.6,
+       "depth_pct": 35,
+       "voices": 4,
+       "spread_pct": 100,
+       "low_hz": 180
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 0,
+       "link": 0,
+       "time_ms": 19,
+       "time_r_ms": 31,
+       "mode": "stereo",
+       "feedback": 0.0,
+       "amount_db": -10,
+       "lowcut_hz": 250,
+       "highcut_hz": 7000,
+       "width": 1.6
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -26,
+         -10,
+         -4
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "plate",
+       "size": 0.6,
+       "decay_s": 2.0,
+       "predelay_ms": 35,
+       "amount_db": -14,
+       "dry": 1,
+       "damping": 0.2,
+       "width": 1.7,
+       "in_lo_hz": 200,
+       "out_hi_hz": 10000
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -14,
+         -4
+        ]
+       }
+      }
+     }
+    }
+   },
+   "crunch-dry": {
+    "name": "Crunch Dry",
+    "group": "Crunch",
+    "line": "Tight, mid-forward crunch, close and dry",
+    "on": [
+     "gate",
+     "amp",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -42,
+       "close_db": -48,
+       "range_db": 40,
+       "attack_ms": 0.5,
+       "hold_ms": 40,
+       "release_ms": 90
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "crunch mid",
+       "gain": 4.5,
+       "bass": 4.0,
+       "middle": 6.0,
+       "treble": 5.5,
+       "presence": 5.5,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         2.0,
+         4.5,
+         7.0
+        ]
+       },
+       "tone": {
+        "treble": [
+         2.5,
+         5.5,
+         8.5
+        ],
+        "presence": [
+         3.0,
+         5.5,
+         8.0
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 60,
+       "rate_hz": 0.6,
+       "depth_pct": 30,
+       "voices": 2,
+       "spread_pct": 60,
+       "low_hz": 200
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 1,
+       "note": "1/8d",
+       "mode": "stereo",
+       "feedback": 0.25,
+       "amount_db": -14,
+       "lowcut_hz": 250,
+       "highcut_hz": 6000,
+       "duck_db": 4
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -30,
+         -14,
+         -8
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "room",
+       "size": 0.25,
+       "decay_s": 0.5,
+       "predelay_ms": 4,
+       "amount_db": -22,
+       "dry": 1,
+       "in_lo_hz": 150,
+       "out_hi_hz": 7000
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -22,
+         -12
+        ]
+       }
+      }
+     }
+    }
+   },
+   "crunch-roomy": {
+    "name": "Crunch Roomy",
+    "group": "Crunch",
+    "line": "Warm, darker crunch in a chamber",
+    "on": [
+     "gate",
+     "amp",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -48,
+       "close_db": -54,
+       "range_db": 24,
+       "attack_ms": 1,
+       "hold_ms": 80,
+       "release_ms": 220
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "crunch mid",
+       "gain": 4.0,
+       "bass": 6.0,
+       "middle": 5.5,
+       "treble": 3.5,
+       "presence": 3.5,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         1.5,
+         4.0,
+         6.5
+        ]
+       },
+       "tone": {
+        "treble": [
+         0.5,
+         3.5,
+         6.5
+        ],
+        "presence": [
+         1.0,
+         3.5,
+         6.0
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 60,
+       "rate_hz": 0.6,
+       "depth_pct": 30,
+       "voices": 2,
+       "spread_pct": 60,
+       "low_hz": 200
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 1,
+       "note": "1/8d",
+       "mode": "stereo",
+       "feedback": 0.25,
+       "amount_db": -14,
+       "lowcut_hz": 250,
+       "highcut_hz": 6000,
+       "duck_db": 4
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -30,
+         -14,
+         -8
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "chamber",
+       "size": 0.55,
+       "decay_s": 1.5,
+       "predelay_ms": 18,
+       "amount_db": -13,
+       "dry": 1,
+       "damping": 0.5,
+       "low_decay": 1.3,
+       "in_lo_hz": 100,
+       "out_hi_hz": 4500
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -13,
+         -3
+        ]
+       }
+      }
+     }
+    }
+   },
+   "crunch-wide": {
+    "name": "Crunch Wide",
+    "group": "Crunch",
+    "line": "Scooped crunch, wide across both sides",
+    "on": [
+     "gate",
+     "amp",
+     "delay",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -46,
+       "close_db": -52,
+       "range_db": 30,
+       "attack_ms": 0.5,
+       "hold_ms": 60,
+       "release_ms": 150
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "crunch mid",
+       "gain": 4.5,
+       "bass": 5.0,
+       "middle": 4.0,
+       "treble": 5.5,
+       "presence": 5.0,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         2.0,
+         4.5,
+         7.0
+        ]
+       },
+       "tone": {
+        "treble": [
+         2.5,
+         5.5,
+         8.5
+        ],
+        "presence": [
+         2.5,
+         5.0,
+         7.5
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 60,
+       "rate_hz": 0.6,
+       "depth_pct": 30,
+       "voices": 2,
+       "spread_pct": 60,
+       "low_hz": 200
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 0,
+       "link": 0,
+       "time_ms": 19,
+       "time_r_ms": 31,
+       "mode": "stereo",
+       "feedback": 0.0,
+       "amount_db": -10,
+       "lowcut_hz": 250,
+       "highcut_hz": 7000,
+       "width": 1.6
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -26,
+         -10,
+         -4
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "plate",
+       "size": 0.45,
+       "decay_s": 1.1,
+       "predelay_ms": 30,
+       "amount_db": -18,
+       "dry": 1,
+       "width": 1.6,
+       "in_lo_hz": 250,
+       "out_hi_hz": 9000
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -18,
+         -8
+        ]
+       }
+      }
+     }
+    }
+   },
+   "lead-dry": {
+    "name": "Lead Dry",
+    "group": "Lead",
+    "line": "Thick, focused lead with hardly any room",
+    "on": [
+     "gate",
+     "amp",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -40,
+       "close_db": -46,
+       "range_db": 36,
+       "attack_ms": 0.5,
+       "hold_ms": 60,
+       "release_ms": 100
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "high thick",
+       "gain": 5.0,
+       "bass": 4.5,
+       "middle": 6.5,
+       "treble": 5.0,
+       "presence": 5.0,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         2.5,
+         5.0,
+         7.5
+        ]
+       },
+       "tone": {
+        "treble": [
+         2.0,
+         5.0,
+         8.0
+        ],
+        "presence": [
+         2.5,
+         5.0,
+         7.5
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 60,
+       "rate_hz": 0.6,
+       "depth_pct": 30,
+       "voices": 2,
+       "spread_pct": 60,
+       "low_hz": 200
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 1,
+       "note": "1/8d",
+       "mode": "stereo",
+       "feedback": 0.25,
+       "amount_db": -14,
+       "lowcut_hz": 250,
+       "highcut_hz": 6000,
+       "duck_db": 4
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -30,
+         -14,
+         -8
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "room",
+       "size": 0.3,
+       "decay_s": 0.7,
+       "predelay_ms": 8,
+       "amount_db": -22,
+       "dry": 1,
+       "in_lo_hz": 180,
+       "out_hi_hz": 6500
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -22,
+         -12
+        ]
+       }
+      }
+     }
+    }
+   },
+   "lead-roomy": {
+    "name": "Lead Roomy",
+    "group": "Lead",
+    "line": "Warm pushed lead with quarter-note echoes in a hall",
+    "on": [
+     "gate",
+     "drive",
+     "amp",
+     "delay",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -46,
+       "close_db": -52,
+       "range_db": 24,
+       "attack_ms": 1,
+       "hold_ms": 100,
+       "release_ms": 250
+      }
+     },
+     "drive": {
+      "set": {
+       "drive_db": 6,
+       "character": "warm",
+       "tone_post_db": -2
+      },
+      "knobs": {
+       "drive": {
+        "drive_db": [
+         0,
+         6,
+         16
+        ]
+       }
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "high thick",
+       "gain": 4.5,
+       "bass": 5.5,
+       "middle": 6.0,
+       "treble": 3.5,
+       "presence": 3.5,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         2.0,
+         4.5,
+         7.0
+        ]
+       },
+       "tone": {
+        "treble": [
+         0.5,
+         3.5,
+         6.5
+        ],
+        "presence": [
+         1.0,
+         3.5,
+         6.0
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 60,
+       "rate_hz": 0.6,
+       "depth_pct": 30,
+       "voices": 2,
+       "spread_pct": 60,
+       "low_hz": 200
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 1,
+       "note": "1/4",
+       "mode": "stereo",
+       "feedback": 0.3,
+       "amount_db": -15,
+       "lowcut_hz": 200,
+       "highcut_hz": 3000,
+       "loop_drive_db": 4,
+       "drift_cents": 6,
+       "duck_db": 6
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -31,
+         -15,
+         -9
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "hall",
+       "size": 0.6,
+       "decay_s": 2.2,
+       "predelay_ms": 30,
+       "amount_db": -16,
+       "dry": 1,
+       "damping": 0.5,
+       "in_lo_hz": 150,
+       "out_hi_hz": 4500
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -16,
+         -6
+        ]
+       }
+      }
+     }
+    }
+   },
+   "lead-wide": {
+    "name": "Lead Wide",
+    "group": "Lead",
+    "line": "Bright, hot lead with echoes bouncing side to side",
+    "on": [
+     "gate",
+     "amp",
+     "delay",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -44,
+       "close_db": -50,
+       "range_db": 30,
+       "attack_ms": 0.5,
+       "hold_ms": 80,
+       "release_ms": 180
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "high thick",
+       "gain": 6.0,
+       "bass": 4.5,
+       "middle": 4.0,
+       "treble": 6.0,
+       "presence": 6.0,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         3.5,
+         6.0,
+         8.5
+        ]
+       },
+       "tone": {
+        "treble": [
+         3.0,
+         6.0,
+         9.0
+        ],
+        "presence": [
+         3.5,
+         6.0,
+         8.5
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 60,
+       "rate_hz": 0.6,
+       "depth_pct": 30,
+       "voices": 2,
+       "spread_pct": 60,
+       "low_hz": 200
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 1,
+       "note": "1/8d",
+       "mode": "ping_pong",
+       "feedback": 0.4,
+       "amount_db": -8,
+       "lowcut_hz": 250,
+       "highcut_hz": 6500,
+       "width": 1.6,
+       "duck_db": 4
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -24,
+         -8,
+         -2
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "plate",
+       "size": 0.6,
+       "decay_s": 2.0,
+       "predelay_ms": 40,
+       "amount_db": -15,
+       "dry": 1,
+       "width": 1.6,
+       "in_lo_hz": 250,
+       "out_hi_hz": 9000
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -15,
+         -5
+        ]
+       }
+      }
+     }
+    }
+   },
+   "ambient-dry": {
+    "name": "Ambient Dry",
+    "group": "Ambient",
+    "line": "Clean shimmer with light chorus, echo and a short plate",
+    "on": [
+     "gate",
+     "amp",
+     "chorus",
+     "delay",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 20,
+       "attack_ms": 1,
+       "hold_ms": 100,
+       "release_ms": 250
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "clean glass",
+       "gain": 3.5,
+       "bass": 4.0,
+       "middle": 5.0,
+       "treble": 5.5,
+       "presence": 5.0,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         1.0,
+         3.5,
+         6.0
+        ]
+       },
+       "tone": {
+        "treble": [
+         2.5,
+         5.5,
+         8.5
+        ],
+        "presence": [
+         2.5,
+         5.0,
+         7.5
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 60,
+       "rate_hz": 0.6,
+       "depth_pct": 30,
+       "voices": 2,
+       "spread_pct": 60,
+       "low_hz": 200
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 1,
+       "note": "1/8d",
+       "mode": "stereo",
+       "feedback": 0.25,
+       "amount_db": -14,
+       "lowcut_hz": 250,
+       "highcut_hz": 6000,
+       "duck_db": 4
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -30,
+         -14,
+         -8
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "plate",
+       "size": 0.35,
+       "decay_s": 1.2,
+       "predelay_ms": 10,
+       "amount_db": -18,
+       "dry": 1,
+       "in_lo_hz": 200,
+       "out_hi_hz": 8000
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -18,
+         -8
+        ]
+       }
+      }
+     }
+    }
+   },
+   "ambient-roomy": {
+    "name": "Ambient Roomy",
+    "group": "Ambient",
+    "line": "Slow chorus, dark echoes and a long hall",
+    "on": [
+     "gate",
+     "amp",
+     "chorus",
+     "delay",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 20,
+       "attack_ms": 2,
+       "hold_ms": 150,
+       "release_ms": 400
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "clean glass",
+       "gain": 4.0,
+       "bass": 5.5,
+       "middle": 5.5,
+       "treble": 4.0,
+       "presence": 3.5,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         1.5,
+         4.0,
+         7.5
+        ]
+       },
+       "tone": {
+        "treble": [
+         1.0,
+         4.0,
+         7.0
+        ],
+        "presence": [
+         1.0,
+         3.5,
+         6.0
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 80,
+       "rate_hz": 0.3,
+       "depth_pct": 45,
+       "voices": 2,
+       "spread_pct": 70,
+       "low_hz": 150,
+       "high_hz": 8000
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 1,
+       "note": "1/4",
+       "mode": "stereo",
+       "feedback": 0.4,
+       "amount_db": -16,
+       "lowcut_hz": 150,
+       "highcut_hz": 2800,
+       "drift_cents": 5,
+       "duck_db": 3
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -32,
+         -16,
+         -10
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "hall",
+       "size": 0.8,
+       "decay_s": 4.5,
+       "predelay_ms": 25,
+       "amount_db": -11,
+       "dry": 1,
+       "damping": 0.5,
+       "low_decay": 1.2,
+       "in_lo_hz": 120,
+       "out_hi_hz": 5000
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -11,
+         -2
+        ]
+       }
+      }
+     }
+    }
+   },
+   "ambient-wide": {
+    "name": "Ambient Wide",
+    "group": "Ambient",
+    "line": "A huge wide wash of chorus, echo and plate",
+    "on": [
+     "gate",
+     "amp",
+     "chorus",
+     "delay",
+     "reverb"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 20,
+       "attack_ms": 1,
+       "hold_ms": 150,
+       "release_ms": 400
+      }
+     },
+     "amp": {
+      "set": {
+       "voice": "clean glass",
+       "gain": 3.5,
+       "bass": 4.5,
+       "middle": 4.0,
+       "treble": 6.0,
+       "presence": 5.5,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         1.0,
+         3.5,
+         6.0
+        ]
+       },
+       "tone": {
+        "treble": [
+         3.0,
+         6.0,
+         9.0
+        ],
+        "presence": [
+         3.0,
+         5.5,
+         8.0
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "chorus",
+       "amount_pct": 100,
+       "rate_hz": 0.8,
+       "depth_pct": 40,
+       "voices": 4,
+       "spread_pct": 100,
+       "low_hz": 180
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 1,
+       "note": "1/8d",
+       "mode": "ping_pong",
+       "feedback": 0.45,
+       "amount_db": -12,
+       "lowcut_hz": 250,
+       "highcut_hz": 7000,
+       "width": 1.7,
+       "duck_db": 4
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -28,
+         -12,
+         -6
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "plate",
+       "size": 0.8,
+       "decay_s": 5.0,
+       "predelay_ms": 40,
+       "amount_db": -10,
+       "dry": 1,
+       "damping": 0.15,
+       "width": 1.7,
+       "in_lo_hz": 200,
+       "out_hi_hz": 10000
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -48,
+         -10,
+         -2
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "drums": {
+  "name": "Drums",
+  "knobs": [
+   {
+    "id": "punch",
+    "name": "Punch",
+    "help": "How hard the start of each hit is."
+   },
+   {
+    "id": "glue",
+    "name": "Glue",
+    "help": "How much the kit is pressed together."
+   },
+   {
+    "id": "room",
+    "name": "Room",
+    "help": "How much room you hear, and how long it rings."
+   },
+   {
+    "id": "level",
+    "name": "Level",
+    "help": "Makes the machine as a whole louder or quieter. The fader stays where it is.",
+    "unit": "dB",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "trim": true
+   }
+  ],
+  "character": "close-and-even",
+  "characters": {
+   "hard-hits": {
+    "name": "Hard hits",
+    "group": "Punchy",
+    "line": "Each hit's start jumps out, a short room behind it",
+    "on": [
+     "transient",
+     "comp",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "attack_db": 7.0,
+       "sustain_db": 0.0
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         1,
+         7.0,
+         13
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -20,
+       "ratio": 4,
+       "attack_ms": 30,
+       "release_ms": 90,
+       "character": "punch"
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         10,
+         30,
+         90
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -10,
+         -20,
+         -30
+        ],
+        "ratio": [
+         2,
+         4,
+         8
+        ]
+       }
+      }
+     },
+     "room": {
+      "set": {
+       "space": "room",
+       "dry": 1,
+       "size": 0.4,
+       "decay_s": 0.7,
+       "amount_db": -3,
+       "predelay_ms": 12,
+       "in_lo_hz": 200
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -13,
+         -3,
+         7
+        ],
+        "decay_s": [
+         0.47,
+         0.7,
+         1.05
+        ]
+       }
+      }
+     }
+    }
+   },
+   "big-low-hits": {
+    "name": "Big low hits",
+    "group": "Punchy",
+    "line": "Kick and low drums hit harder and ring longer",
+    "on": [
+     "transient",
+     "comp",
+     "tape",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "bands": "2",
+       "split_low_hz": 160,
+       "attack_db": 3.0,
+       "low_attack_db": 5.0,
+       "low_sustain_db": 5.0,
+       "high_attack_db": 4.0
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         -3,
+         3.0,
+         9
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -20,
+       "ratio": 3,
+       "attack_ms": 40,
+       "release_ms": 180,
+       "key_hp_hz": 100
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         13.33,
+         40,
+         120
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -10,
+         -20,
+         -30
+        ],
+        "ratio": [
+         1.5,
+         3,
+         6
+        ]
+       }
+      }
+     },
+     "tape": {
+      "set": {
+       "speed": "15",
+       "drive_db": 4,
+       "low_bump_db": 3.5,
+       "top_loss": 0.0
+      }
+     },
+     "room": {
+      "set": {
+       "space": "room",
+       "dry": 1,
+       "size": 0.3,
+       "decay_s": 0.5,
+       "amount_db": -7,
+       "in_lo_hz": 300
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -17,
+         -7,
+         3
+        ],
+        "decay_s": [
+         0.33,
+         0.5,
+         0.75
+        ]
+       }
+      }
+     }
+    }
+   },
+   "tight-and-dry": {
+    "name": "Tight and dry",
+    "group": "Punchy",
+    "line": "Short sharp hits, almost no room",
+    "on": [
+     "transient",
+     "comp",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "attack_db": 6.0,
+       "sustain_db": -12.0,
+       "shape": "tight",
+       "sustain_ms": 250
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         0,
+         6.0,
+         12
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -18,
+       "ratio": 3,
+       "attack_ms": 12,
+       "release_ms": 60
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         4,
+         12,
+         36
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -8,
+         -18,
+         -28
+        ],
+        "ratio": [
+         1.5,
+         3,
+         6
+        ]
+       }
+      }
+     },
+     "room": {
+      "set": {
+       "space": "room",
+       "dry": 1,
+       "size": 0.2,
+       "decay_s": 0.35,
+       "amount_db": -8,
+       "in_lo_hz": 200
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -18,
+         -8,
+         2
+        ],
+        "decay_s": [
+         0.23,
+         0.35,
+         0.52
+        ]
+       }
+      }
+     }
+    }
+   },
+   "squashed-flat": {
+    "name": "Squashed flat",
+    "group": "Crushed",
+    "line": "Quiet hits and ring come up almost as loud",
+    "on": [
+     "transient",
+     "comp",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "attack_db": 0.0
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         -6,
+         0.0,
+         6
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -34,
+       "ratio": 20,
+       "attack_ms": 0.1,
+       "release_ms": 70,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         0.05,
+         0.1,
+         0.3
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -24,
+         -34,
+         -44
+        ],
+        "ratio": [
+         10,
+         20,
+         40
+        ]
+       }
+      }
+     },
+     "room": {
+      "set": {
+       "space": "room",
+       "dry": 1,
+       "size": 0.3,
+       "decay_s": 0.5,
+       "amount_db": -8,
+       "in_lo_hz": 150
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -18,
+         -8,
+         2
+        ],
+        "decay_s": [
+         0.33,
+         0.5,
+         0.75
+        ]
+       }
+      }
+     }
+    }
+   },
+   "clipped-and-dirty": {
+    "name": "Clipped and dirty",
+    "group": "Crushed",
+    "line": "Peaks shaved off into tape, dense and gritty",
+    "on": [
+     "transient",
+     "comp",
+     "clip",
+     "tape",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "attack_db": 2.0
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         -4,
+         2.0,
+         8
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -24,
+       "ratio": 6,
+       "attack_ms": 5,
+       "release_ms": 70
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         1.67,
+         5,
+         15
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -14,
+         -24,
+         -34
+        ],
+        "ratio": [
+         3,
+         6,
+         12
+        ]
+       }
+      }
+     },
+     "clip": {
+      "set": {
+       "threshold_db": -18,
+       "knee_db": 2
+      }
+     },
+     "tape": {
+      "set": {
+       "speed": "15",
+       "drive_db": 14,
+       "bias": -0.6
+      }
+     },
+     "room": {
+      "set": {
+       "space": "room",
+       "dry": 1,
+       "size": 0.25,
+       "decay_s": 0.45,
+       "amount_db": -8,
+       "in_lo_hz": 200
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -18,
+         -8,
+         2
+        ],
+        "decay_s": [
+         0.3,
+         0.45,
+         0.68
+        ]
+       }
+      }
+     }
+    }
+   },
+   "pumping-room": {
+    "name": "Pumping room",
+    "group": "Crushed",
+    "line": "Ducks on every hit and swells into a bright room",
+    "on": [
+     "transient",
+     "comp",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "sustain_db": 4.0
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         -6,
+         0,
+         6
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -32,
+       "ratio": 8,
+       "attack_ms": 3,
+       "release_ms": 320
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         1,
+         3,
+         9
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -22,
+         -32,
+         -42
+        ],
+        "ratio": [
+         4,
+         8,
+         16
+        ]
+       }
+      }
+     },
+     "room": {
+      "set": {
+       "space": "chamber",
+       "dry": 1,
+       "size": 0.45,
+       "decay_s": 1.0,
+       "amount_db": 1,
+       "in_lo_hz": 200,
+       "out_hi_hz": 9000,
+       "predelay_ms": 6
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -9,
+         1,
+         11
+        ],
+        "decay_s": [
+         0.67,
+         1.0,
+         1.5
+        ]
+       }
+      }
+     }
+    }
+   },
+   "close-and-even": {
+    "name": "Close and even",
+    "group": "Natural",
+    "line": "Close to the kit as played, gently evened",
+    "on": [
+     "transient",
+     "comp",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "attack_db": 1.0
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         -5,
+         1.0,
+         7
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -19,
+       "ratio": 2,
+       "attack_ms": 25,
+       "release_ms": 150
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         8.33,
+         25,
+         75
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -9,
+         -19,
+         -29
+        ],
+        "ratio": [
+         1.2,
+         2,
+         4
+        ]
+       }
+      }
+     },
+     "room": {
+      "set": {
+       "space": "room",
+       "dry": 1,
+       "size": 0.3,
+       "decay_s": 0.5,
+       "amount_db": -6,
+       "in_lo_hz": 150
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -16,
+         -6,
+         4
+        ],
+        "decay_s": [
+         0.33,
+         0.5,
+         0.75
+        ]
+       }
+      }
+     }
+    }
+   },
+   "live-room": {
+    "name": "Live room",
+    "group": "Natural",
+    "line": "The kit in a clearly audible wooden room",
+    "on": [
+     "transient",
+     "comp",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "attack_db": 0.0
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         -6,
+         0.0,
+         6
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -21,
+       "ratio": 2,
+       "attack_ms": 30,
+       "release_ms": 200
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         10,
+         30,
+         90
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -11,
+         -21,
+         -31
+        ],
+        "ratio": [
+         1.2,
+         2,
+         4
+        ]
+       }
+      }
+     },
+     "room": {
+      "set": {
+       "space": "room",
+       "dry": 1,
+       "size": 0.55,
+       "decay_s": 1.1,
+       "amount_db": 6,
+       "predelay_ms": 8,
+       "in_lo_hz": 120,
+       "out_hi_hz": 8000
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -4,
+         6,
+         12
+        ],
+        "decay_s": [
+         0.73,
+         1.1,
+         1.65
+        ]
+       }
+      }
+     }
+    }
+   },
+   "big-hall": {
+    "name": "Big hall",
+    "group": "Natural",
+    "line": "Far back in a large hall with a long soft tail",
+    "on": [
+     "transient",
+     "comp",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "attack_db": 2.0
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         -4,
+         2.0,
+         8
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -21,
+       "ratio": 2,
+       "attack_ms": 30,
+       "release_ms": 200
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         10,
+         30,
+         90
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -11,
+         -21,
+         -31
+        ],
+        "ratio": [
+         1.2,
+         2,
+         4
+        ]
+       }
+      }
+     },
+     "room": {
+      "set": {
+       "space": "hall",
+       "dry": 1,
+       "size": 0.8,
+       "decay_s": 3.0,
+       "amount_db": 5,
+       "predelay_ms": 30,
+       "in_lo_hz": 200,
+       "out_hi_hz": 6000
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -5,
+         5,
+         12
+        ],
+        "decay_s": [
+         2,
+         3.0,
+         4.5
+        ]
+       }
+      }
+     }
+    }
+   },
+   "old-cassette": {
+    "name": "Old cassette",
+    "group": "Lo-fi",
+    "line": "Dull top, wobble and hiss of a worn tape",
+    "on": [
+     "transient",
+     "comp",
+     "tape",
+     "lofi",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "attack_db": 0.0
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         -6,
+         0.0,
+         6
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -24,
+       "ratio": 4,
+       "attack_ms": 10,
+       "release_ms": 120
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         3.33,
+         10,
+         30
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -14,
+         -24,
+         -34
+        ],
+        "ratio": [
+         2,
+         4,
+         8
+        ]
+       }
+      }
+     },
+     "tape": {
+      "set": {
+       "speed": "7.5",
+       "drive_db": 10,
+       "top_loss": 0.8
+      }
+     },
+     "lofi": {
+      "set": {
+       "kind": "cassette",
+       "wear_pct": 65,
+       "dropouts_pct": 40
+      }
+     },
+     "room": {
+      "set": {
+       "space": "room",
+       "dry": 1,
+       "size": 0.3,
+       "decay_s": 0.5,
+       "amount_db": -6,
+       "in_lo_hz": 150
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -16,
+         -6,
+         4
+        ],
+        "decay_s": [
+         0.33,
+         0.5,
+         0.75
+        ]
+       }
+      }
+     }
+    }
+   },
+   "dusty-record": {
+    "name": "Dusty record",
+    "group": "Lo-fi",
+    "line": "Softened hits with crackle and rumble",
+    "on": [
+     "transient",
+     "comp",
+     "lofi",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "attack_db": -4.0
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         -10,
+         -4.0,
+         2
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -22,
+       "ratio": 3,
+       "attack_ms": 15,
+       "release_ms": 150
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         5,
+         15,
+         45
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -12,
+         -22,
+         -32
+        ],
+        "ratio": [
+         1.5,
+         3,
+         6
+        ]
+       }
+      }
+     },
+     "lofi": {
+      "set": {
+       "kind": "record",
+       "wear_pct": 75,
+       "noise_pct": 130
+      }
+     },
+     "room": {
+      "set": {
+       "space": "plate",
+       "dry": 1,
+       "size": 0.3,
+       "decay_s": 0.7,
+       "amount_db": -4,
+       "in_lo_hz": 200,
+       "out_hi_hz": 6000
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -14,
+         -4,
+         6
+        ],
+        "decay_s": [
+         0.47,
+         0.7,
+         1.05
+        ]
+       }
+      }
+     }
+    }
+   },
+   "small-radio": {
+    "name": "Small radio",
+    "group": "Lo-fi",
+    "line": "Thin and boxy, as from a little speaker",
+    "on": [
+     "transient",
+     "comp",
+     "lofi",
+     "room"
+    ],
+    "parts": {
+     "transient": {
+      "set": {
+       "attack_db": 2.0
+      },
+      "knobs": {
+       "punch": {
+        "attack_db": [
+         -4,
+         2.0,
+         8
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "follow_input": 1,
+       "knee_db": 6,
+       "threshold_db": -28,
+       "ratio": 8,
+       "attack_ms": 3,
+       "release_ms": 100
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         1,
+         3,
+         9
+        ]
+       },
+       "glue": {
+        "threshold_db": [
+         -18,
+         -28,
+         -38
+        ],
+        "ratio": [
+         4,
+         8,
+         16
+        ]
+       }
+      }
+     },
+     "lofi": {
+      "set": {
+       "kind": "radio",
+       "wear_pct": 60,
+       "dropouts_pct": 0
+      }
+     },
+     "room": {
+      "set": {
+       "space": "room",
+       "dry": 1,
+       "size": 0.2,
+       "decay_s": 0.35,
+       "amount_db": -7,
+       "in_lo_hz": 300,
+       "out_hi_hz": 4000
+      },
+      "knobs": {
+       "room": {
+        "amount_db": [
+         -17,
+         -7,
+         3
+        ],
+        "decay_s": [
+         0.23,
+         0.35,
+         0.52
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "parts": [
+   {
+    "id": "gate",
+    "name": "Gate",
+    "tool": "paw:gate",
+    "help": "Quietens what is between the hits. Set from how loud the recording is.",
+    "auto_level": false,
+    "follows_level": {
+     "peak_db": -6,
+     "controls": [
+      "open_db",
+      "close_db"
+     ]
+    },
+    "set": {
+     "open_db": -36,
+     "close_db": -42,
+     "range_db": 24,
+     "attack_ms": 0.1,
+     "hold_ms": 60,
+     "release_ms": 180
+    },
+    "knobs": {}
+   },
+   {
+    "id": "transient",
+    "name": "Attack and ring",
+    "tool": "paw:transient",
+    "help": "Sharpens or softens the start of each hit and its ring.",
+    "knobs": {}
+   },
+   {
+    "id": "comp",
+    "name": "Compressor",
+    "tool": "paw:comp",
+    "help": "Evens out the hits and holds the kit together.",
+    "knobs": {}
+   },
+   {
+    "id": "level_in",
+    "name": "Input level",
+    "tool": "paw:trim",
+    "with": [
+     "clip",
+     "tape",
+     "lofi"
+    ],
+    "auto_level": false,
+    "help": "Brings the track to the level the clipper, tape and lo-fi settings were made for. Set from how loud it is.",
+    "follows_level": {
+     "peak_db": -6,
+     "controls": [
+      "gain_db"
+     ],
+     "down": true,
+     "min": -48,
+     "max": 24
+    },
+    "set": {
+     "gain_db": 0
+    },
+    "knobs": {}
+   },
+   {
+    "id": "clip",
+    "name": "Clipper",
+    "tool": "paw:clip",
+    "help": "Shaves off the highest peaks.",
+    "set": {
+     "threshold_db": -12,
+     "knee_db": 2
+    },
+    "knobs": {}
+   },
+   {
+    "id": "tape",
+    "name": "Tape",
+    "tool": "paw:tape",
+    "help": "Tape weight and grit.",
+    "set": {
+     "drive_db": 6
+    },
+    "knobs": {}
+   },
+   {
+    "id": "lofi",
+    "name": "Lo-fi",
+    "tool": "paw:media",
+    "help": "The sound of a cassette, a record or a radio.",
+    "set": {
+     "kind": "cassette"
+    },
+    "knobs": {}
+   },
+   {
+    "id": "level_out",
+    "name": "Output level",
+    "tool": "paw:trim",
+    "with": [
+     "clip",
+     "tape",
+     "lofi"
+    ],
+    "auto_level": false,
+    "help": "Gives the level back after them.",
+    "follows_level": {
+     "peak_db": -6,
+     "controls": [
+      "gain_db"
+     ],
+     "min": -48,
+     "max": 24
+    },
+    "set": {
+     "gain_db": 0
+    },
+    "knobs": {}
+   },
+   {
+    "id": "room",
+    "name": "Room",
+    "tool": "paw:reverb",
+    "help": "The room around the kit.",
+    "set": {
+     "space": "room",
+     "dry": 1,
+     "size": 0.3,
+     "decay_s": 0.5,
+     "amount_db": -6
+    },
+    "knobs": {}
+   }
+  ]
+ },
+ "bass": {
+  "name": "Bass",
+  "knobs": [
+   {
+    "id": "lowend",
+    "name": "Low end",
+    "help": "How much bottom the bass has against its middle."
+   },
+   {
+    "id": "lows",
+    "name": "Clean lows",
+    "help": "The lows that go past the drive untouched."
+   },
+   {
+    "id": "drive",
+    "name": "Drive",
+    "help": "More grit."
+   },
+   {
+    "id": "punch",
+    "name": "Punch",
+    "help": "How hard each note starts."
+   },
+   {
+    "id": "level",
+    "name": "Level",
+    "help": "Makes the machine as a whole louder or quieter. The fader stays where it is.",
+    "unit": "dB",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "trim": true
+   }
+  ],
+  "character": "forward-fingers",
+  "characters": {
+   "bright-scooped-fingers": {
+    "name": "Bright scooped fingers",
+    "group": "Finger",
+    "line": "Clicky top, middle pulled out, tight lows",
+    "on": [
+     "gate",
+     "comp",
+     "bassamp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 18,
+       "ratio": 2.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -21,
+       "ratio": 4.0,
+       "knee_db": 6,
+       "attack_ms": 30,
+       "release_ms": 90,
+       "character": "clean",
+       "detect": "peak",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         10,
+         30,
+         90
+        ]
+       }
+      }
+     },
+     "bassamp": {
+      "set": {
+       "voice": "round",
+       "gain": 4.0,
+       "bass": 5.5,
+       "middle": 2.0,
+       "treble": 9.0,
+       "presence": 8.5,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         2,
+         4,
+         6
+        ]
+       }
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 90,
+       "level_db": 0.0,
+       "punch": 0.35,
+       "sustain": -0.2,
+       "harmonics": 0.0,
+       "peaks_db": 3.0,
+       "peak_style": "clean"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -10,
+         0,
+         10
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.15,
+         0.35,
+         0.85
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 35,
+         "slope": "18"
+        },
+        {
+         "id": "mud",
+         "type": "bell",
+         "hz": 450,
+         "db": -6.0,
+         "q": 0.8
+        },
+        {
+         "id": "click",
+         "type": "bell",
+         "hz": 2600,
+         "db": 4.0,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 2500,
+         "db": 8.0
+        }
+       ]
+      }
+     }
+    }
+   },
+   "vintage-thump": {
+    "name": "Vintage thump",
+    "group": "Finger",
+    "line": "Dark and soft-edged, short squashed notes",
+    "on": [
+     "gate",
+     "comp",
+     "bassamp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 18,
+       "ratio": 2.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -25,
+       "ratio": 5.0,
+       "knee_db": 10,
+       "attack_ms": 4,
+       "release_ms": 260,
+       "character": "warm",
+       "detect": "rms",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         1.33,
+         4,
+         12
+        ]
+       }
+      }
+     },
+     "bassamp": {
+      "set": {
+       "voice": "round",
+       "gain": 5.0,
+       "bass": 6.5,
+       "middle": 6.0,
+       "treble": 1.5,
+       "presence": 0.5,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         3,
+         5,
+         7
+        ]
+       }
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 130,
+       "level_db": 1.5,
+       "punch": -0.45,
+       "sustain": -0.25,
+       "harmonics": 0.0,
+       "peaks_db": 4.0,
+       "peak_style": "clean"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -8.5,
+         1.5,
+         11.5
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.95,
+         -0.45,
+         0.05
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 38,
+         "slope": "12"
+        },
+        {
+         "id": "thump",
+         "type": "bell",
+         "hz": 120,
+         "db": 4.5,
+         "q": 0.9
+        },
+        {
+         "id": "lp",
+         "type": "lowpass",
+         "hz": 1100,
+         "slope": "18"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "forward-fingers": {
+    "name": "Forward fingers",
+    "group": "Finger",
+    "line": "Warm and pushed, reads on small speakers",
+    "on": [
+     "gate",
+     "comp",
+     "bassamp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 18,
+       "ratio": 2.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -22,
+       "ratio": 3.0,
+       "knee_db": 6,
+       "attack_ms": 15,
+       "release_ms": 140,
+       "character": "punch",
+       "detect": "peak",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         5,
+         15,
+         45
+        ]
+       }
+      }
+     },
+     "bassamp": {
+      "set": {
+       "voice": "round",
+       "gain": 6.0,
+       "bass": 4.5,
+       "middle": 8.0,
+       "treble": 5.0,
+       "presence": 6.0,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         4,
+         6,
+         8
+        ]
+       }
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 100,
+       "level_db": 0.0,
+       "punch": 0.1,
+       "sustain": 0.2,
+       "harmonics": 0.2,
+       "peaks_db": 3.0,
+       "peak_style": "gritty"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -10,
+         0,
+         10
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.4,
+         0.1,
+         0.6
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 40,
+         "slope": "18"
+        },
+        {
+         "id": "growl",
+         "type": "bell",
+         "hz": 850,
+         "db": 5.0,
+         "q": 0.9
+        },
+        {
+         "id": "top",
+         "type": "high_shelf",
+         "hz": 5000,
+         "db": -3.0
+        }
+       ]
+      }
+     }
+    }
+   },
+   "glassy-clean": {
+    "name": "Glassy clean",
+    "group": "Clean",
+    "line": "No amp: sparkling top, hollow middle",
+    "on": [
+     "gate",
+     "comp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 18,
+       "ratio": 2.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -20,
+       "ratio": 3.0,
+       "knee_db": 8,
+       "attack_ms": 25,
+       "release_ms": 120,
+       "character": "clean",
+       "detect": "peak",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         8.33,
+         25,
+         75
+        ]
+       }
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 100,
+       "level_db": 1.0,
+       "punch": 0.2,
+       "sustain": 0.0,
+       "harmonics": 0.2,
+       "peaks_db": 3.0,
+       "peak_style": "gritty"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -9,
+         1,
+         11
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.3,
+         0.2,
+         0.7
+        ]
+       },
+       "drive": {
+        "harmonics": [
+         0,
+         0.2,
+         0.6
+        ],
+        "peaks_db": [
+         0,
+         3,
+         9
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 35,
+         "slope": "12"
+        },
+        {
+         "id": "low",
+         "type": "bell",
+         "hz": 75,
+         "db": 2.0,
+         "q": 0.9
+        },
+        {
+         "id": "scoop",
+         "type": "bell",
+         "hz": 450,
+         "db": -6.0,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 2200,
+         "db": 11.0
+        }
+       ]
+      }
+     }
+    }
+   },
+   "natural-clean": {
+    "name": "Natural clean",
+    "group": "Clean",
+    "line": "No amp: close to the instrument, gently evened",
+    "on": [
+     "gate",
+     "comp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 18,
+       "ratio": 2.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -22,
+       "ratio": 2.5,
+       "knee_db": 8,
+       "attack_ms": 15,
+       "release_ms": 180,
+       "character": "warm",
+       "detect": "rms",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         5,
+         15,
+         45
+        ]
+       }
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 100,
+       "level_db": 0.0,
+       "punch": 0.0,
+       "sustain": 0.0,
+       "harmonics": 0.1,
+       "peaks_db": 2.0,
+       "peak_style": "gritty"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -10,
+         0,
+         10
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.5,
+         0,
+         0.5
+        ]
+       },
+       "drive": {
+        "harmonics": [
+         0,
+         0.1,
+         0.5
+        ],
+        "peaks_db": [
+         0,
+         2,
+         8
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 40,
+         "slope": "12"
+        },
+        {
+         "id": "wood",
+         "type": "bell",
+         "hz": 350,
+         "db": 3.0,
+         "q": 0.8
+        },
+        {
+         "id": "define",
+         "type": "bell",
+         "hz": 1200,
+         "db": 3.0,
+         "q": 0.8
+        },
+        {
+         "id": "open",
+         "type": "high_shelf",
+         "hz": 3500,
+         "db": 3.0
+        }
+       ]
+      }
+     }
+    }
+   },
+   "nasal-honk": {
+    "name": "Nasal honk",
+    "group": "Clean",
+    "line": "No amp: thin lows, a strong nasal middle",
+    "on": [
+     "gate",
+     "comp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 18,
+       "ratio": 2.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -24,
+       "ratio": 5.0,
+       "knee_db": 6,
+       "attack_ms": 12,
+       "release_ms": 110,
+       "character": "punch",
+       "detect": "peak",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         4,
+         12,
+         36
+        ]
+       }
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 100,
+       "level_db": -3.0,
+       "punch": 0.2,
+       "sustain": 0.0,
+       "harmonics": 0.3,
+       "peaks_db": 3.0,
+       "peak_style": "gritty"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -12,
+         -3,
+         7
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.3,
+         0.2,
+         0.7
+        ]
+       },
+       "drive": {
+        "harmonics": [
+         0,
+         0.3,
+         0.7
+        ],
+        "peaks_db": [
+         0,
+         3,
+         9
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 70,
+         "slope": "18"
+        },
+        {
+         "id": "hollow",
+         "type": "bell",
+         "hz": 250,
+         "db": -3.0,
+         "q": 0.9
+        },
+        {
+         "id": "nose",
+         "type": "bell",
+         "hz": 850,
+         "db": 9.0,
+         "q": 1.1
+        },
+        {
+         "id": "lp",
+         "type": "lowpass",
+         "hz": 4000,
+         "slope": "12"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "clanky-drive": {
+    "name": "Clanky drive",
+    "group": "Driven",
+    "line": "Sharp metallic attack, lean in the lows. In time in playback and export; delayed when played live",
+    "on": [
+     "gate",
+     "comp",
+     "bassamp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -58,
+       "close_db": -64,
+       "range_db": 24,
+       "ratio": 3.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -22,
+       "ratio": 4.0,
+       "knee_db": 6,
+       "attack_ms": 20,
+       "release_ms": 70,
+       "character": "clean",
+       "detect": "peak",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         6.67,
+         20,
+         60
+        ]
+       }
+      }
+     },
+     "bassamp": {
+      "set": {
+       "voice": "grit",
+       "gain": 5.5,
+       "bass": 5.5,
+       "middle": 3.0,
+       "treble": 6.5,
+       "presence": 6.5,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         3.5,
+         5.5,
+         7.5
+        ]
+       }
+      },
+      "stage": {
+       "ranges": [
+        {
+         "id": "over",
+         "lo_hz": 200.0
+        }
+       ]
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 90,
+       "level_db": 0.0,
+       "punch": 0.35,
+       "sustain": -0.2,
+       "harmonics": 0.0,
+       "peaks_db": 3.0,
+       "peak_style": "clean"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -10,
+         0,
+         10
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.15,
+         0.35,
+         0.85
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 40,
+         "slope": "18"
+        },
+        {
+         "id": "lows",
+         "type": "low_shelf",
+         "hz": 90,
+         "db": -15
+        },
+        {
+         "id": "mud",
+         "type": "bell",
+         "hz": 320,
+         "db": -4.0,
+         "q": 1.0
+        },
+        {
+         "id": "clank",
+         "type": "bell",
+         "hz": 2800,
+         "db": 3.0,
+         "q": 1.0
+        },
+        {
+         "id": "lp",
+         "type": "lowpass",
+         "hz": 7000,
+         "slope": "12"
+        },
+        {
+         "id": "punch",
+         "type": "bell",
+         "hz": 2200,
+         "db": 0,
+         "q": 0.7
+        }
+       ]
+      },
+      "knobs": {
+       "lows": {
+        "bands.lows.db": [
+         -21,
+         -15,
+         0
+        ]
+       },
+       "punch": {
+        "bands.punch.db": [
+         -5,
+         0,
+         5
+        ]
+       }
+      }
+     }
+    }
+   },
+   "warm-valve-drive": {
+    "name": "Warm valve drive",
+    "group": "Driven",
+    "line": "Thick and round, heavily squashed. In time in playback and export; delayed when played live",
+    "on": [
+     "gate",
+     "comp",
+     "bassamp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -58,
+       "close_db": -64,
+       "range_db": 24,
+       "ratio": 3.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -25,
+       "ratio": 5.0,
+       "knee_db": 10,
+       "attack_ms": 6,
+       "release_ms": 200,
+       "character": "warm",
+       "detect": "rms",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         2,
+         6,
+         18
+        ]
+       }
+      }
+     },
+     "bassamp": {
+      "set": {
+       "voice": "grit",
+       "gain": 6.5,
+       "bass": 7.0,
+       "middle": 2.0,
+       "treble": 2.5,
+       "presence": 2.0,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         4.5,
+         6.5,
+         8.5
+        ]
+       }
+      },
+      "stage": {
+       "ranges": [
+        {
+         "id": "over",
+         "lo_hz": 200.0
+        }
+       ]
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 130,
+       "level_db": 1.5,
+       "punch": -0.3,
+       "sustain": 0.0,
+       "harmonics": 0.0,
+       "peaks_db": 4.0,
+       "peak_style": "clean"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -8.5,
+         1.5,
+         11.5
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.8,
+         -0.3,
+         0.2
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 30,
+         "slope": "12"
+        },
+        {
+         "id": "lows",
+         "type": "low_shelf",
+         "hz": 90,
+         "db": 0
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 220,
+         "db": 2.5,
+         "q": 0.9
+        },
+        {
+         "id": "box",
+         "type": "bell",
+         "hz": 400,
+         "db": -4.0,
+         "q": 0.9
+        },
+        {
+         "id": "lp",
+         "type": "lowpass",
+         "hz": 2600,
+         "slope": "18"
+        },
+        {
+         "id": "punch",
+         "type": "bell",
+         "hz": 2200,
+         "db": 0,
+         "q": 0.7
+        }
+       ]
+      },
+      "knobs": {
+       "lows": {
+        "bands.lows.db": [
+         -15,
+         0,
+         6
+        ]
+       },
+       "punch": {
+        "bands.punch.db": [
+         -5,
+         0,
+         5
+        ]
+       }
+      }
+     }
+    }
+   },
+   "rock-grind": {
+    "name": "Rock grind",
+    "group": "Driven",
+    "line": "The grittiest, forward middle. In time in playback and export; delayed when played live",
+    "on": [
+     "gate",
+     "comp",
+     "bassamp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -58,
+       "close_db": -64,
+       "range_db": 24,
+       "ratio": 3.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -22,
+       "ratio": 3.5,
+       "knee_db": 6,
+       "attack_ms": 12,
+       "release_ms": 120,
+       "character": "punch",
+       "detect": "peak",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         4,
+         12,
+         36
+        ]
+       }
+      }
+     },
+     "bassamp": {
+      "set": {
+       "voice": "grit",
+       "gain": 9.5,
+       "bass": 4.0,
+       "middle": 8.5,
+       "treble": 5.5,
+       "presence": 6.5,
+       "cabinet": 1
+      },
+      "knobs": {
+       "drive": {
+        "gain": [
+         7.5,
+         9.5,
+         10
+        ],
+        "presence": [
+         6.5,
+         6.5,
+         9
+        ]
+       }
+      },
+      "stage": {
+       "ranges": [
+        {
+         "id": "over",
+         "lo_hz": 200.0
+        }
+       ]
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 100,
+       "level_db": -1.0,
+       "punch": 0.2,
+       "sustain": 0.3,
+       "harmonics": 0.3,
+       "peaks_db": 5.0,
+       "peak_style": "gritty"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -11,
+         -1,
+         9
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.3,
+         0.2,
+         0.7
+        ]
+       },
+       "drive": {
+        "harmonics": [
+         0.3,
+         0.3,
+         1
+        ],
+        "peaks_db": [
+         5,
+         5,
+         12
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 30,
+         "slope": "18"
+        },
+        {
+         "id": "lows",
+         "type": "low_shelf",
+         "hz": 90,
+         "db": 0
+        },
+        {
+         "id": "growl",
+         "type": "bell",
+         "hz": 950,
+         "db": 5.0,
+         "q": 0.9
+        },
+        {
+         "id": "tight",
+         "type": "bell",
+         "hz": 200,
+         "db": -6.0,
+         "q": 0.8
+        },
+        {
+         "id": "bark",
+         "type": "bell",
+         "hz": 600,
+         "db": 2.0,
+         "q": 0.9
+        },
+        {
+         "id": "lp",
+         "type": "lowpass",
+         "hz": 5500,
+         "slope": "12"
+        },
+        {
+         "id": "punch",
+         "type": "bell",
+         "hz": 2200,
+         "db": 0,
+         "q": 0.7
+        }
+       ]
+      },
+      "knobs": {
+       "lows": {
+        "bands.lows.db": [
+         -15,
+         0,
+         6
+        ]
+       },
+       "punch": {
+        "bands.punch.db": [
+         -5,
+         0,
+         5
+        ]
+       }
+      }
+     }
+    }
+   },
+   "tight-short-sub": {
+    "name": "Tight short sub",
+    "group": "Sub",
+    "line": "Mostly low end, short controlled notes",
+    "on": [
+     "gate",
+     "comp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 18,
+       "ratio": 2.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -20,
+       "ratio": 4.0,
+       "knee_db": 6,
+       "attack_ms": 30,
+       "release_ms": 100,
+       "character": "clean",
+       "detect": "peak",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         10,
+         30,
+         90
+        ]
+       }
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 100,
+       "level_db": 3.0,
+       "punch": 0.4,
+       "sustain": -0.45,
+       "harmonics": 0.2,
+       "peaks_db": 3.0,
+       "peak_style": "gritty"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -7,
+         3,
+         12
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.1,
+         0.4,
+         0.9
+        ]
+       },
+       "drive": {
+        "harmonics": [
+         0,
+         0.2,
+         0.6
+        ],
+        "peaks_db": [
+         0,
+         3,
+         9
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 32,
+         "slope": "24"
+        },
+        {
+         "id": "mud",
+         "type": "bell",
+         "hz": 220,
+         "db": -4.0,
+         "q": 1.0
+        },
+        {
+         "id": "lp",
+         "type": "lowpass",
+         "hz": 650,
+         "slope": "18"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "deep-dub": {
+    "name": "Deep dub",
+    "group": "Sub",
+    "line": "Almost only the bottom, long and smooth",
+    "on": [
+     "gate",
+     "comp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 18,
+       "ratio": 2.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -25,
+       "ratio": 5.0,
+       "knee_db": 10,
+       "attack_ms": 12,
+       "release_ms": 300,
+       "character": "warm",
+       "detect": "rms",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         4,
+         12,
+         36
+        ]
+       }
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 120,
+       "level_db": 5.0,
+       "punch": -0.4,
+       "sustain": 0.5,
+       "harmonics": 0.2,
+       "peaks_db": 3.0,
+       "peak_style": "gritty"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -5,
+         5,
+         12
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.9,
+         -0.4,
+         0.1
+        ]
+       },
+       "drive": {
+        "harmonics": [
+         0,
+         0.2,
+         0.6
+        ],
+        "peaks_db": [
+         0,
+         3,
+         9
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 28,
+         "slope": "12"
+        },
+        {
+         "id": "round",
+         "type": "bell",
+         "hz": 60,
+         "db": 3.0,
+         "q": 0.8
+        },
+        {
+         "id": "lp",
+         "type": "lowpass",
+         "hz": 200,
+         "slope": "24"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "buzzy-sub": {
+    "name": "Buzzy sub",
+    "group": "Sub",
+    "line": "Heavy low end with a buzz for small speakers",
+    "on": [
+     "gate",
+     "comp",
+     "low",
+     "eq"
+    ],
+    "parts": {
+     "gate": {
+      "set": {
+       "open_db": -60,
+       "close_db": -66,
+       "range_db": 18,
+       "ratio": 2.0,
+       "attack_ms": 0.5,
+       "hold_ms": 120,
+       "release_ms": 200
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -22,
+       "ratio": 3.5,
+       "knee_db": 6,
+       "attack_ms": 15,
+       "release_ms": 160,
+       "character": "punch",
+       "detect": "peak",
+       "follow_input": 1
+      },
+      "knobs": {
+       "punch": {
+        "attack_ms": [
+         5,
+         15,
+         45
+        ]
+       }
+      }
+     },
+     "low": {
+      "set": {
+       "cutoff_hz": 200,
+       "level_db": 2.0,
+       "punch": 0.1,
+       "sustain": 0.3,
+       "harmonics": 0.8,
+       "peaks_db": 9.0,
+       "peak_style": "gritty"
+      },
+      "knobs": {
+       "lowend": {
+        "level_db": [
+         -8,
+         2,
+         12
+        ]
+       },
+       "punch": {
+        "punch": [
+         -0.4,
+         0.1,
+         0.6
+        ]
+       },
+       "drive": {
+        "harmonics": [
+         0.4,
+         0.8,
+         1
+        ],
+        "peaks_db": [
+         3,
+         9,
+         12
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "bands": [
+        {
+         "id": "hp",
+         "type": "highpass",
+         "hz": 35,
+         "slope": "18"
+        },
+        {
+         "id": "sub",
+         "type": "low_shelf",
+         "hz": 80,
+         "db": 4.0
+        },
+        {
+         "id": "hole",
+         "type": "bell",
+         "hz": 280,
+         "db": -6.0,
+         "q": 0.9
+        },
+        {
+         "id": "bark",
+         "type": "bell",
+         "hz": 1100,
+         "db": 8.0,
+         "q": 0.9
+        },
+        {
+         "id": "lp",
+         "type": "lowpass",
+         "hz": 3500,
+         "slope": "12"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "parts": [
+   {
+    "id": "gate",
+    "name": "Gate",
+    "tool": "paw:gate",
+    "help": "Quietens hum and noise between notes. Set from how loud the recording is.",
+    "auto_level": false,
+    "follows_level": {
+     "peak_db": -8,
+     "controls": [
+      "open_db",
+      "close_db"
+     ]
+    },
+    "set": {
+     "open_db": -60,
+     "close_db": -66,
+     "range_db": 18,
+     "ratio": 2,
+     "attack_ms": 0.5,
+     "hold_ms": 120,
+     "release_ms": 200
+    },
+    "knobs": {}
+   },
+   {
+    "id": "comp",
+    "name": "Compressor",
+    "tool": "paw:comp",
+    "help": "Evens out loud and soft notes.",
+    "knobs": {}
+   },
+   {
+    "id": "level_in",
+    "name": "Input level",
+    "tool": "paw:trim",
+    "with": [
+     "bassamp"
+    ],
+    "auto_level": false,
+    "help": "Brings the track to the level the amp settings were made for. Set from how loud the recording is.",
+    "follows_level": {
+     "peak_db": -8,
+     "controls": [
+      "gain_db"
+     ],
+     "down": true,
+     "min": -48,
+     "max": 24
+    },
+    "set": {
+     "gain_db": 0
+    },
+    "knobs": {}
+   },
+   {
+    "id": "bassamp",
+    "name": "Amp",
+    "tool": "paw:bassamp",
+    "help": "The bass amp and its cabinet. Every voice can be chosen inside.",
+    "set": {
+     "voice": "round"
+    },
+    "knobs": {}
+   },
+   {
+    "id": "level_out",
+    "name": "Output level",
+    "tool": "paw:trim",
+    "with": [
+     "bassamp"
+    ],
+    "auto_level": false,
+    "help": "Gives the level back after the amp.",
+    "follows_level": {
+     "peak_db": -8,
+     "controls": [
+      "gain_db"
+     ],
+     "min": -48,
+     "max": 24
+    },
+    "set": {
+     "gain_db": 0
+    },
+    "knobs": {}
+   },
+   {
+    "id": "low",
+    "name": "Low end",
+    "tool": "paw:low",
+    "help": "Weight, punch and the harmonics small speakers need.",
+    "knobs": {}
+   },
+   {
+    "id": "eq",
+    "name": "EQ",
+    "tool": "paw:eq",
+    "help": "The tone.",
+    "knobs": {}
+   }
+  ]
+ },
+ "vocal": {
+  "name": "Vocal",
+  "knobs": [
+   {
+    "id": "smooth",
+    "name": "Smooth",
+    "help": "Softer sharp sounds and breaths, steadier level."
+   },
+   {
+    "id": "presence",
+    "name": "Presence",
+    "help": "How close and clear the voice sits."
+   },
+   {
+    "id": "space",
+    "name": "Space",
+    "help": "How much room, echo and doubling you hear."
+   },
+   {
+    "id": "level",
+    "name": "Level",
+    "help": "Makes the machine as a whole louder or quieter. The fader stays where it is.",
+    "unit": "dB",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "trim": true
+   }
+  ],
+  "character": "clear-and-close",
+  "characters": {
+   "clear-and-close": {
+    "name": "Clear and close",
+    "group": "Natural",
+    "line": "Voice tidied and evened a little, in a small dry room",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 6,
+       "pop_db": 9
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         0,
+         6,
+         12
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 40,
+       "threshold_db": -10,
+       "range_db": 6,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         5,
+         40,
+         75
+        ],
+        "range_db": [
+         0,
+         6,
+         12
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 80,
+         "slope": "18"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 250,
+         "db": -1.5,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 3500,
+         "db": 1.5,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 10000,
+         "db": 1.5,
+         "q": 0.707
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         -2.5,
+         1.5,
+         5.5
+        ],
+        "bands.air.db": [
+         -1.5,
+         1.5,
+         4.5
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -20,
+       "ratio": 2.5,
+       "knee_db": 8,
+       "attack_ms": 12,
+       "release_ms": 120,
+       "follow_input": 1,
+       "detect": "peak",
+       "character": "clean",
+       "second": 0,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -13,
+         -20,
+         -27
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "room",
+       "size": 0.3,
+       "decay_s": 0.6,
+       "predelay_ms": 8,
+       "amount_db": -22,
+       "dry": 1,
+       "in_lo_hz": 200,
+       "out_hi_hz": 9000,
+       "damping": 0.3,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -30,
+         -22,
+         -14
+        ]
+       }
+      }
+     }
+    }
+   },
+   "soft-and-gentle": {
+    "name": "Soft and gentle",
+    "group": "Natural",
+    "line": "Sharp sounds and breaths pulled back, slow easy levelling, soft top",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 10,
+       "pop_db": 9
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         4,
+         10,
+         16
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 65,
+       "threshold_db": -10,
+       "range_db": 9,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         30,
+         65,
+         100
+        ],
+        "range_db": [
+         3,
+         9,
+         15
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 80,
+         "slope": "18"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 220,
+         "db": 1.0,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 4000,
+         "db": -2.0,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 9000,
+         "db": -1.0,
+         "q": 0.707
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         -6,
+         -2,
+         2
+        ],
+        "bands.air.db": [
+         -4,
+         -1,
+         2
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -24,
+       "ratio": 2,
+       "knee_db": 12,
+       "attack_ms": 30,
+       "release_ms": 250,
+       "follow_input": 1,
+       "detect": "rms",
+       "character": "clean",
+       "second": 0,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -17,
+         -24,
+         -31
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "room",
+       "size": 0.4,
+       "decay_s": 0.8,
+       "predelay_ms": 15,
+       "amount_db": -19,
+       "dry": 1,
+       "in_lo_hz": 200,
+       "out_hi_hz": 6500,
+       "damping": 0.3,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -27,
+         -19,
+         -11
+        ]
+       }
+      }
+     }
+    }
+   },
+   "open-and-airy": {
+    "name": "Open and airy",
+    "group": "Natural",
+    "line": "Lighter low middle, lifted air, breaths left nearly as sung, roomy chamber",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 3,
+       "pop_db": 6
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         0,
+         3,
+         9
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 45,
+       "threshold_db": -10,
+       "range_db": 7,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         10,
+         45,
+         80
+        ],
+        "range_db": [
+         1,
+         7,
+         13
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 90,
+         "slope": "18"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 300,
+         "db": -3.5,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 5000,
+         "db": 1.0,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 11000,
+         "db": 6.0,
+         "q": 0.707
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         -3,
+         1,
+         5
+        ],
+        "bands.air.db": [
+         3,
+         6,
+         9
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -18,
+       "ratio": 2,
+       "knee_db": 8,
+       "attack_ms": 15,
+       "release_ms": 150,
+       "follow_input": 1,
+       "detect": "peak",
+       "character": "clean",
+       "second": 0,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -11,
+         -18,
+         -25
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "chamber",
+       "size": 0.55,
+       "decay_s": 1.6,
+       "predelay_ms": 25,
+       "amount_db": -14,
+       "dry": 1,
+       "in_lo_hz": 220,
+       "out_hi_hz": 12000,
+       "damping": 0.3,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -22,
+         -14,
+         -6
+        ]
+       }
+      }
+     }
+    }
+   },
+   "bright-and-up-front": {
+    "name": "Bright and up front",
+    "group": "Pop",
+    "line": "Held firmly in front, bright top, short plate, no echo",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 12,
+       "pop_db": 12
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         6,
+         12,
+         18
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 75,
+       "threshold_db": -10,
+       "range_db": 12,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         40,
+         75,
+         100
+        ],
+        "range_db": [
+         6,
+         12,
+         18
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 100,
+         "slope": "18"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 300,
+         "db": -2.5,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 4000,
+         "db": 3.5,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 12000,
+         "db": 4.0,
+         "q": 0.707
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         -0.5,
+         3.5,
+         7.5
+        ],
+        "bands.air.db": [
+         1,
+         4,
+         7
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -26,
+       "ratio": 4,
+       "knee_db": 6,
+       "attack_ms": 3,
+       "release_ms": 80,
+       "follow_input": 1,
+       "detect": "peak",
+       "character": "clean",
+       "second": 1,
+       "lookahead_ms": 2,
+       "second_threshold_db": -18,
+       "second_ratio": 4,
+       "second_attack_ms": 1,
+       "second_release_ms": 60
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -19,
+         -26,
+         -33
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "plate",
+       "size": 0.35,
+       "decay_s": 1.0,
+       "predelay_ms": 30,
+       "amount_db": -22,
+       "dry": 1,
+       "in_lo_hz": 250,
+       "out_hi_hz": 11000,
+       "damping": 0.3,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -30,
+         -22,
+         -14
+        ]
+       }
+      }
+     }
+    }
+   },
+   "wide-double": {
+    "name": "Wide double",
+    "group": "Pop",
+    "line": "Two loose copies spread left and right around the voice, medium plate",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "chorus",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 12,
+       "pop_db": 12
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         6,
+         12,
+         18
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 65,
+       "threshold_db": -10,
+       "range_db": 10,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         30,
+         65,
+         100
+        ],
+        "range_db": [
+         4,
+         10,
+         16
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 110,
+         "slope": "18"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 300,
+         "db": -2.0,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 3500,
+         "db": 2.5,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 12000,
+         "db": 3.0,
+         "q": 0.707
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         -1.5,
+         2.5,
+         6.5
+        ],
+        "bands.air.db": [
+         0,
+         3,
+         6
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -24,
+       "ratio": 4,
+       "knee_db": 6,
+       "attack_ms": 8,
+       "release_ms": 100,
+       "follow_input": 1,
+       "detect": "peak",
+       "character": "clean",
+       "second": 0,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -17,
+         -24,
+         -31
+        ]
+       }
+      }
+     },
+     "chorus": {
+      "set": {
+       "mode": "doubler",
+       "amount_pct": 110,
+       "voices": 2,
+       "spread_pct": 100,
+       "depth_pct": 50,
+       "time_pct": 100,
+       "low_hz": 200
+      },
+      "knobs": {
+       "space": {
+        "amount_pct": [
+         70,
+         110,
+         150
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "plate",
+       "size": 0.45,
+       "decay_s": 1.4,
+       "predelay_ms": 35,
+       "amount_db": -20,
+       "dry": 1,
+       "in_lo_hz": 250,
+       "out_hi_hz": 9000,
+       "damping": 0.3,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -28,
+         -20,
+         -12
+        ]
+       }
+      }
+     }
+    }
+   },
+   "bouncing-echo": {
+    "name": "Bouncing echo",
+    "group": "Pop",
+    "line": "Quarter-note echoes that bounce left and right and duck under the words, long plate",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "delay",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 12,
+       "pop_db": 12
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         6,
+         12,
+         18
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 65,
+       "threshold_db": -10,
+       "range_db": 10,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         30,
+         65,
+         100
+        ],
+        "range_db": [
+         4,
+         10,
+         16
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 100,
+         "slope": "18"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 300,
+         "db": -2.0,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 4000,
+         "db": 2.5,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 12000,
+         "db": 2.5,
+         "q": 0.707
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         -1.5,
+         2.5,
+         6.5
+        ],
+        "bands.air.db": [
+         -0.5,
+         2.5,
+         5.5
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -24,
+       "ratio": 3.5,
+       "knee_db": 6,
+       "attack_ms": 8,
+       "release_ms": 100,
+       "follow_input": 1,
+       "detect": "peak",
+       "character": "clean",
+       "second": 0,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -17,
+         -24,
+         -31
+        ]
+       }
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 1,
+       "note": "1/4",
+       "mode": "ping_pong",
+       "feedback": 0.4,
+       "amount_db": -10,
+       "dry": 1,
+       "lowcut_hz": 300,
+       "highcut_hz": 5000,
+       "duck_db": 8
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -16,
+         -10,
+         -4
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "plate",
+       "size": 0.55,
+       "decay_s": 1.8,
+       "predelay_ms": 25,
+       "amount_db": -19,
+       "dry": 1,
+       "in_lo_hz": 300,
+       "out_hi_hz": 9000,
+       "damping": 0.3,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -27,
+         -19,
+         -11
+        ]
+       }
+      }
+     }
+    }
+   },
+   "warm-and-close": {
+    "name": "Warm and close",
+    "group": "Warm",
+    "line": "Full low middle, softened top, small dark chamber",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 9,
+       "pop_db": 9
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         3,
+         9,
+         15
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 50,
+       "threshold_db": -10,
+       "range_db": 8,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         15,
+         50,
+         85
+        ],
+        "range_db": [
+         2,
+         8,
+         14
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 70,
+         "slope": "12"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 200,
+         "db": 3.0,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 3500,
+         "db": -1.5,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 8000,
+         "db": -3.0,
+         "q": 0.707
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         -5.5,
+         -1.5,
+         2.5
+        ],
+        "bands.air.db": [
+         -6,
+         -3,
+         0
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -24,
+       "ratio": 3,
+       "knee_db": 8,
+       "attack_ms": 20,
+       "release_ms": 180,
+       "follow_input": 1,
+       "detect": "peak",
+       "character": "warm",
+       "second": 0,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -17,
+         -24,
+         -31
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "chamber",
+       "size": 0.3,
+       "decay_s": 0.8,
+       "predelay_ms": 12,
+       "amount_db": -20,
+       "dry": 1,
+       "in_lo_hz": 150,
+       "out_hi_hz": 5000,
+       "damping": 0.4,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -28,
+         -20,
+         -12
+        ]
+       }
+      }
+     }
+    }
+   },
+   "warm-with-grit": {
+    "name": "Warm with grit",
+    "group": "Warm",
+    "line": "Gentle saturation thickens the voice, soft top, chamber",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "drive",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 9,
+       "pop_db": 9
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         3,
+         9,
+         15
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 55,
+       "threshold_db": -10,
+       "range_db": 8,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         20,
+         55,
+         90
+        ],
+        "range_db": [
+         2,
+         8,
+         14
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 80,
+         "slope": "12"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 220,
+         "db": 2.0,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 3000,
+         "db": -1.0,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 8000,
+         "db": -2.0,
+         "q": 0.707
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         -5,
+         -1,
+         3
+        ],
+        "bands.air.db": [
+         -5,
+         -2,
+         1
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -22,
+       "ratio": 3,
+       "knee_db": 8,
+       "attack_ms": 15,
+       "release_ms": 150,
+       "follow_input": 1,
+       "detect": "peak",
+       "character": "warm",
+       "second": 0,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -15,
+         -22,
+         -29
+        ]
+       }
+      }
+     },
+     "drive": {
+      "set": {
+       "drive_db": 12,
+       "character": "warm",
+       "tone_post_db": -2.0,
+       "keep_dynamics": 1
+      },
+      "knobs": {
+       "smooth": {
+        "drive_db": [
+         18,
+         12,
+         6
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "chamber",
+       "size": 0.55,
+       "decay_s": 1.4,
+       "predelay_ms": 20,
+       "amount_db": -18,
+       "dry": 1,
+       "in_lo_hz": 200,
+       "out_hi_hz": 5500,
+       "damping": 0.4,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -26,
+         -18,
+         -10
+        ]
+       }
+      }
+     }
+    }
+   },
+   "dark-hall": {
+    "name": "Dark hall",
+    "group": "Warm",
+    "line": "Rounded voice with a long, slow, dark hall behind it",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 9,
+       "pop_db": 9
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         3,
+         9,
+         15
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 55,
+       "threshold_db": -10,
+       "range_db": 8,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         20,
+         55,
+         90
+        ],
+        "range_db": [
+         2,
+         8,
+         14
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 80,
+         "slope": "12"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 220,
+         "db": 2.5,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 3000,
+         "db": -2.0,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 7000,
+         "db": -4.0,
+         "q": 0.707
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         -6,
+         -2,
+         2
+        ],
+        "bands.air.db": [
+         -7,
+         -4,
+         -1
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -22,
+       "ratio": 2.5,
+       "knee_db": 10,
+       "attack_ms": 25,
+       "release_ms": 220,
+       "follow_input": 1,
+       "detect": "peak",
+       "character": "clean",
+       "second": 0,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -15,
+         -22,
+         -29
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "hall",
+       "size": 0.7,
+       "decay_s": 3.0,
+       "predelay_ms": 45,
+       "amount_db": -12,
+       "dry": 1,
+       "in_lo_hz": 150,
+       "out_hi_hz": 4000,
+       "damping": 0.5,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -20,
+         -12,
+         -4
+        ]
+       }
+      }
+     }
+    }
+   },
+   "telephone-line": {
+    "name": "Telephone line",
+    "group": "Telephone and effects",
+    "line": "Narrow and pinched, like a voice down a phone line",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "drive",
+     "media",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 14,
+       "pop_db": 9
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         8,
+         14,
+         20
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 40,
+       "threshold_db": -10,
+       "range_db": 8,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         5,
+         40,
+         75
+        ],
+        "range_db": [
+         2,
+         8,
+         14
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 300,
+         "slope": "24"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 600,
+         "db": 0.0,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 1800,
+         "db": 3.0,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 6000,
+         "db": 0.0,
+         "q": 0.707
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         -1,
+         3,
+         7
+        ],
+        "bands.air.db": [
+         -3,
+         0,
+         3
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -26,
+       "ratio": 6,
+       "knee_db": 8,
+       "attack_ms": 3,
+       "release_ms": 80,
+       "follow_input": 1,
+       "detect": "peak",
+       "character": "clean",
+       "second": 0,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -19,
+         -26,
+         -33
+        ]
+       }
+      }
+     },
+     "drive": {
+      "set": {
+       "drive_db": 12,
+       "character": "crisp",
+       "tone_post_db": 0.0,
+       "keep_dynamics": 1
+      },
+      "knobs": {
+       "smooth": {
+        "drive_db": [
+         18,
+         12,
+         6
+        ]
+       }
+      }
+     },
+     "media": {
+      "set": {
+       "kind": "telephone",
+       "wear_pct": 60,
+       "band_pct": 100,
+       "noise_pct": 10,
+       "wobble_pct": 0,
+       "dropouts_pct": 0,
+       "crush_pct": 0,
+       "compress_pct": 0,
+       "seed": 1
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "room",
+       "size": 0.3,
+       "decay_s": 0.45,
+       "predelay_ms": 0,
+       "amount_db": -22,
+       "dry": 1,
+       "in_lo_hz": 300,
+       "out_hi_hz": 4000,
+       "damping": 0.3,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -30,
+         -22,
+         -14
+        ]
+       }
+      }
+     }
+    }
+   },
+   "old-radio": {
+    "name": "Old radio",
+    "group": "Telephone and effects",
+    "line": "Boxy and hissing with a slight waver, like an old radio set",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "drive",
+     "media",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 14,
+       "pop_db": 9
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         8,
+         14,
+         20
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 40,
+       "threshold_db": -10,
+       "range_db": 8,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         5,
+         40,
+         75
+        ],
+        "range_db": [
+         2,
+         8,
+         14
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 200,
+         "slope": "18"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 400,
+         "db": -1.0,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 2500,
+         "db": 2.0,
+         "q": 0.8
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 8000,
+         "db": 0.0,
+         "q": 0.707
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         -2,
+         2,
+         6
+        ],
+        "bands.air.db": [
+         -3,
+         0,
+         3
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -24,
+       "ratio": 4,
+       "knee_db": 8,
+       "attack_ms": 5,
+       "release_ms": 120,
+       "follow_input": 1,
+       "detect": "peak",
+       "character": "clean",
+       "second": 0,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -17,
+         -24,
+         -31
+        ]
+       }
+      }
+     },
+     "drive": {
+      "set": {
+       "drive_db": 9,
+       "character": "warm",
+       "tone_post_db": 0.0,
+       "keep_dynamics": 1
+      },
+      "knobs": {
+       "smooth": {
+        "drive_db": [
+         15,
+         9,
+         3
+        ]
+       }
+      }
+     },
+     "media": {
+      "set": {
+       "kind": "radio",
+       "wear_pct": 70,
+       "band_pct": 100,
+       "noise_pct": 25,
+       "wobble_pct": 40,
+       "dropouts_pct": 0,
+       "crush_pct": 0,
+       "compress_pct": 0,
+       "seed": 1
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "room",
+       "size": 0.35,
+       "decay_s": 0.6,
+       "predelay_ms": 4,
+       "amount_db": -20,
+       "dry": 1,
+       "in_lo_hz": 250,
+       "out_hi_hz": 5000,
+       "damping": 0.3,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -28,
+         -20,
+         -12
+        ]
+       }
+      }
+     }
+    }
+   },
+   "megaphone": {
+    "name": "Megaphone",
+    "group": "Telephone and effects",
+    "line": "Hard, honking and distorted with a short slap, like a megaphone outdoors",
+    "on": [
+     "breath",
+     "deess",
+     "eq",
+     "comp",
+     "drive",
+     "delay",
+     "reverb"
+    ],
+    "parts": {
+     "breath": {
+      "set": {
+       "amount": 100,
+       "sensitivity": 50,
+       "breath_db": 18,
+       "pop_db": 9
+      },
+      "knobs": {
+       "smooth": {
+        "breath_db": [
+         12,
+         18,
+         24
+        ]
+       }
+      }
+     },
+     "deess": {
+      "set": {
+       "amount": 50,
+       "threshold_db": -10,
+       "range_db": 10,
+       "lo_hz": 4500,
+       "hi_hz": 12000,
+       "attack_ms": 0.5,
+       "release_ms": 30,
+       "mode": "split"
+      },
+      "knobs": {
+       "smooth": {
+        "amount": [
+         15,
+         50,
+         85
+        ],
+        "range_db": [
+         4,
+         10,
+         16
+        ]
+       }
+      }
+     },
+     "eq": {
+      "set": {
+       "amount_pct": 100,
+       "bands": [
+        {
+         "id": "lowcut",
+         "type": "highpass",
+         "hz": 500,
+         "slope": "24"
+        },
+        {
+         "id": "body",
+         "type": "bell",
+         "hz": 700,
+         "db": 0.0,
+         "q": 0.9
+        },
+        {
+         "id": "presence",
+         "type": "bell",
+         "hz": 2200,
+         "db": 7.0,
+         "q": 1.6
+        },
+        {
+         "id": "air",
+         "type": "high_shelf",
+         "hz": 5000,
+         "db": -10.0,
+         "q": 0.707
+        },
+        {
+         "id": "top",
+         "type": "lowpass",
+         "hz": 4500,
+         "slope": "24"
+        }
+       ]
+      },
+      "knobs": {
+       "presence": {
+        "bands.presence.db": [
+         3,
+         7,
+         11
+        ],
+        "bands.air.db": [
+         -13,
+         -10,
+         -7
+        ]
+       }
+      }
+     },
+     "comp": {
+      "set": {
+       "threshold_db": -28,
+       "ratio": 8,
+       "knee_db": 4,
+       "attack_ms": 2,
+       "release_ms": 60,
+       "follow_input": 1,
+       "detect": "peak",
+       "character": "clean",
+       "second": 0,
+       "lookahead_ms": 2
+      },
+      "knobs": {
+       "smooth": {
+        "threshold_db": [
+         -21,
+         -28,
+         -35
+        ]
+       }
+      }
+     },
+     "drive": {
+      "set": {
+       "drive_db": 20,
+       "character": "hard",
+       "tone_post_db": 0.0,
+       "keep_dynamics": 1
+      },
+      "knobs": {
+       "smooth": {
+        "drive_db": [
+         26,
+         20,
+         14
+        ]
+       }
+      }
+     },
+     "delay": {
+      "set": {
+       "sync": 0,
+       "time_ms": 110,
+       "mode": "stereo",
+       "feedback": 0.2,
+       "amount_db": -13,
+       "dry": 1,
+       "lowcut_hz": 500,
+       "highcut_hz": 3500,
+       "duck_db": 0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -19,
+         -13,
+         -7
+        ]
+       }
+      }
+     },
+     "reverb": {
+      "set": {
+       "space": "room",
+       "size": 0.4,
+       "decay_s": 0.5,
+       "predelay_ms": 0,
+       "amount_db": -22,
+       "dry": 1,
+       "in_lo_hz": 400,
+       "out_hi_hz": 4000,
+       "damping": 0.3,
+       "width": 1.0
+      },
+      "knobs": {
+       "space": {
+        "amount_db": [
+         -30,
+         -22,
+         -14
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "parts": [
+   {
+    "id": "breath",
+    "name": "Breaths",
+    "tool": "paw:breath",
+    "help": "Turns breaths and pops down.",
+    "knobs": {}
+   },
+   {
+    "id": "deess",
+    "name": "De-esser",
+    "tool": "paw:deess",
+    "help": "Softens sharp s sounds.",
+    "knobs": {}
+   },
+   {
+    "id": "eq",
+    "name": "EQ",
+    "tool": "paw:eq",
+    "help": "The tone.",
+    "knobs": {}
+   },
+   {
+    "id": "comp",
+    "name": "Compressor",
+    "tool": "paw:comp",
+    "help": "Holds the voice at one level.",
+    "knobs": {}
+   },
+   {
+    "id": "drive",
+    "name": "Warmth",
+    "tool": "paw:drive",
+    "help": "Grit, from a little to a megaphone.",
+    "set": {
+     "drive_db": 6,
+     "character": "warm",
+     "keep_dynamics": 1
+    },
+    "knobs": {}
+   },
+   {
+    "id": "media",
+    "name": "Telephone or radio",
+    "tool": "paw:media",
+    "help": "The sound of a telephone line or an old radio.",
+    "set": {
+     "kind": "telephone",
+     "crush_pct": 0,
+     "compress_pct": 0
+    },
+    "knobs": {}
+   },
+   {
+    "id": "chorus",
+    "name": "Doubler",
+    "tool": "paw:chorus",
+    "help": "Loose copies left and right.",
+    "set": {
+     "mode": "doubler"
+    },
+    "knobs": {}
+   },
+   {
+    "id": "delay",
+    "name": "Echo",
+    "tool": "paw:delay",
+    "help": "Repeats in time with the song.",
+    "set": {
+     "sync": 1,
+     "note": "1/4",
+     "amount_db": -16,
+     "duck_db": 8
+    },
+    "knobs": {}
+   },
+   {
+    "id": "reverb",
+    "name": "Reverb",
+    "tool": "paw:reverb",
+    "help": "The room around the voice.",
+    "set": {
+     "space": "room",
+     "dry": 1,
+     "amount_db": -18
+    },
+    "knobs": {}
+   }
+  ]
+ }
+}

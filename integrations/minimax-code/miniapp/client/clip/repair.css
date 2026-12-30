@@ -1,0 +1,31 @@
+/* The Repair tab of the clip view: the rows of clip.css, with a list under a row. */
+.paw .repair-list { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; max-height: 188px; overflow: auto; padding-left: 48px; }
+.paw .repair-item { align-self: flex-start; display: grid; grid-template-columns: minmax(0, 232px) auto; justify-content: start; align-items: center; gap: 4px 12px; padding: 3px 10px 3px 4px; border-radius: 14px; box-shadow: inset 0 0 0 1px transparent; font-size: 12.5px; flex: none; }
+.paw .repair-item.is-chosen { background: var(--ch-card); box-shadow: inset 0 0 0 1px var(--mcode-accent); }
+.paw button.repair-name { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 34px; padding: 0 4px; border: 0; border-radius: 10px; background: none; color: var(--mcode-text); font: inherit; text-align: left; cursor: pointer; }
+.paw .repair-no { display: grid; place-items: center; flex: none; min-width: 20px; height: 20px; border-radius: 999px; background: var(--ch-card); box-shadow: inset 0 0 0 1px var(--ch-card-line); font-size: 11px; font-weight: 700; }
+.paw .is-chosen .repair-no { background: var(--mcode-accent); box-shadow: none; color: var(--mcode-accent-on); }
+.paw .repair-words { display: flex; flex-direction: column; min-width: 0; }
+.paw .repair-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.paw .repair-looks { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12.5px; }
+.paw .repair-look { display: inline-flex; gap: 6px; align-items: center; }
+.paw .repair-help { grid-column: 1 / -1; margin: 0; font-size: 12px; }
+/* The found problems stay in sight under the picture. */
+@media (min-width: 901px) {
+  .paw.clip-view[data-tab='repair'] .clip-picture { height: clamp(340px, calc(100vh - 500px), 700px); }
+}
+@media (max-width: 900px) {
+  .paw .repair-list { padding-left: 0; }
+  /* A repair step's remove key stays on its title line, at the right, instead of taking a line of its own. */
+  .paw.clip-view .tool[data-row^='Repair '] .tool-head.clip-row { grid-template-columns: var(--clip-lead) minmax(0, 1fr) auto; }
+  .paw.clip-view .tool[data-row^='Repair '] .clip-row > .clip-auto { grid-column: 3; grid-row: 1; justify-content: flex-end; }
+  .paw.clip-view .tool[data-row^='Repair '] .clip-row > .clip-auto > button.mini { width: 44px; height: 44px; min-height: 44px; }
+}
+@media (max-width: 700px) {
+  .paw .repair-list { max-height: none; }
+  .paw .repair-item { grid-template-columns: minmax(0, 1fr); padding: 6px 8px 8px; }
+  .paw button.repair-name { min-height: 44px; }
+}
+@media (pointer: coarse) {
+  .paw .repair-item .pill, .paw button.repair-name { min-height: 44px; }
+}

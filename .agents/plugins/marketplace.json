@@ -1,0 +1,20 @@
+{
+  "name": "pawmusic-local",
+  "interface": {
+    "displayName": "pawmusic"
+  },
+  "plugins": [
+    {
+      "name": "pawmusic",
+      "source": {
+        "source": "local",
+        "path": "./integrations/minimax-code"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

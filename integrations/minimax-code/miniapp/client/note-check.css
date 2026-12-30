@@ -1,0 +1,36 @@
+/* The Check tab. Colours come only from the --mcode-* properties in studio.css. */
+#pane-check { gap: 8px; font-size: 13px; line-height: 18px; }
+#pane-check p { margin: 0; }
+.nc-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.nc-pick select, .nc-pick input { font: inherit; min-width: 0; width: 100%; min-height: 28px; }
+.nc-tally { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; }
+.nc-key { display: inline-block; width: 14px; height: 8px; margin-right: 5px; border: 2px solid var(--mcode-danger); }
+.nc-key[data-kind='open'] { border-color: var(--mcode-warning); border-style: dotted; }
+.nc-key[data-kind='proposed'] { border-color: var(--mcode-success); border-style: dashed; }
+.nc-warning { padding: 6px 8px; border: 1px solid var(--mcode-warning); border-radius: 8px; font-size: 12px; }
+.nc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.nc-actions strong { flex: 1; min-width: 140px; }
+.nc-list { list-style: none; margin: 0; padding: 0; max-height: min(44vh, 520px); overflow: auto; border-block: 1px solid var(--mcode-border); container-type: inline-size; }
+.nc-item { display: grid; grid-template-columns: var(--nc-tick, 20px) minmax(0, 1fr); gap: 4px 6px; align-items: center; padding: 6px 2px; content-visibility: auto; contain-intrinsic-size: auto 64px; }
+.nc-item + .nc-item { border-top: 1px solid var(--mcode-border); }
+.nc-item[data-focus] { background: color-mix(in srgb, var(--mcode-accent) 12%, transparent); }
+.nc-item[data-done] .nc-where { color: var(--mcode-text-muted); }
+.nc-item input { margin: 0; width: 16px; height: 16px; accent-color: var(--mcode-accent); }
+.nc-where { font: inherit; text-align: left; min-width: 0; min-height: 24px; padding: 2px 0; border: 0; background: transparent; color: var(--mcode-text); cursor: pointer; }
+.nc-hear { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+.nc-hear .btn.small { min-height: 24px; padding: 0 8px; font-size: 12px; }
+@container (min-width: 500px) {
+  .nc-item { grid-template-columns: var(--nc-tick, 20px) minmax(0, 1fr) auto; }
+  .nc-item .nc-hear { grid-column: 3; flex-wrap: nowrap; }
+}
+.nc-honesty { border-top: 1px solid var(--mcode-border); padding-top: 8px; }
+.nc-status:empty { display: none; }
+
+@media (max-width: 700px) {
+  .nc-list { max-height: 64vh; }
+}
+@media (pointer: coarse) {
+  .nc-item { --nc-tick: 32px; }
+  .nc-item input { width: 24px; height: 24px; }
+  .nc-where, .nc-hear .btn.small, .nc-actions .btn.small { min-height: 44px; }
+}

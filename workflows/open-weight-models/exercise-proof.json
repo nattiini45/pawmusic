@@ -1,0 +1,13 @@
+{
+  "abc_sha256": "1240a8359577cc5d418625f8df704c199a39dd49a7024f1590b7ccdb25d3c0d8",
+  "accepted_by": "paw.py midi abc-to-midi and midi validate",
+  "bars": 8,
+  "bpm": 96.0,
+  "event_sha256": "b40d177d51e2469634c73caf08a7bca6ece1eee2f4e9475df8ce743e2b15cea7",
+  "external_inference": false,
+  "first_beat": 0.0,
+  "last_release": 31.0,
+  "midi_sha256": "b5b1ceba750b0d32344d940fc9ac6a3801a90f3ea7b99faa7b7c9309815130fe",
+  "notes": 30,
+  "seconds": 20
+}

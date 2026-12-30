@@ -1,0 +1,30 @@
+@import url('/compare.css');
+/* Session history: snapshot list and restore dialog. Uses the --mcode-* custom properties from studio.css. */
+
+.snapshot-dialog { width: min(720px, 94vw); max-height: 86vh; overflow: auto; }
+.snapshot-dialog:not([open]) { display: none; }
+.snapshot-dialog .dialog-actions { margin-top: 12px; }
+
+.snapshot-list li { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+.snapshot-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.snapshot-subject { font-size: 13px; line-height: 18px; color: var(--mcode-text); overflow-wrap: anywhere; }
+.snapshot-meta { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 16px; color: var(--mcode-text-muted); overflow-wrap: anywhere; }
+.snapshot-list .btn { flex: 0 0 auto; }
+
+.snapshot-item { flex: 1; }
+.snapshot-dialog .snapshot-list { max-height: 32vh; overflow: auto; }
+.version-player { background: var(--mcode-surface-muted); padding: 14px; border-radius: 8px; margin-block: 14px; }
+.version-choices, .version-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.version-choices { counter-reset: version; }
+.version-choices .btn { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%; }
+.version-choices .btn::before { counter-increment: version; content: counter(version); font-variant-numeric: tabular-nums; margin-right: 6px; opacity: .8; }
+.version-choices .btn[aria-pressed=true] { border-color: var(--mcode-accent); color: var(--mcode-accent-text); background: var(--mcode-surface); }
+.version-controls input[type=range] { min-width: 100px; flex: 1; }
+.version-controls output { min-width: 132px; text-align: right; }
+.version-player p { margin: 0; }
+
+.version-controls .field { flex-direction: row; align-items: center; gap: 7px; }
+.version-controls .field + .field { margin-left: auto; }
+.version-controls input[type=checkbox] { margin: 0; accent-color: var(--mcode-accent); }
+.version-controls .field select { font-size: 13px; }
+.version-choices button.partial { border-style: dashed; }

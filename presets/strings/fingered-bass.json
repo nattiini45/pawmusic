@@ -1,0 +1,12 @@
+{
+  "name": "fingered-bass",
+  "instrument": "recorded",
+  "bank": "finger-bass",
+  "tuning": "bass",
+  "about": "Good for: a round fingered bass line. Not for: a five-string part below E, or slides over several frets (use the modelled strings with style fingers).",
+  "settings": {
+    "ring": 0.2,
+    "touch": 0.95,
+    "strum_ms": 8
+  }
+}

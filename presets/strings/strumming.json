@@ -1,0 +1,12 @@
+{
+  "name": "strumming",
+  "instrument": "recorded",
+  "bank": "electric-guitar",
+  "tuning": "guitar",
+  "about": "Good for: chords strummed down and up in time, clean to lightly driven. Not for: single-note lines, or more than one chord change per beat.",
+  "settings": {
+    "ring": 0.45,
+    "touch": 0.9,
+    "strum_ms": 16
+  }
+}

@@ -1,0 +1,91 @@
+/* The clip view takes the whole work area; the transport stays. The picture is
+   the tool, one slim row per tool sits under it in the look of the Channel. */
+.workspace.clip-open > .panel:not(.clip-view), .workspace.clip-open > :not(.clip-view) { display: none; }
+.workspace.clip-open { grid-template-columns: minmax(0, 1fr); }
+.workspace > .clip-view[hidden] { display: none; }
+.paw.ch.clip-view { grid-column: 1 / -1; gap: 8px; scroll-margin-top: calc(var(--pm-transport-h, 104px) + 16px); --clip-fader: #aab4c4; --clip-lead: 36px; }
+.paw .clip-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.paw .clip-title { font-size: 17px; font-weight: 700; letter-spacing: -0.012em; }
+.paw .clip-zoom { display: flex; gap: 4px; }
+.paw .clip-note { font-size: 12.5px; }
+.paw .clip-note:empty { display: none; }
+.paw .clip-picture { position: relative; flex: none; height: clamp(380px, calc(100vh - 400px), 760px); overflow: hidden; border-radius: 14px; border: 1px solid var(--pm-bed-rim); background: var(--pm-bed); }
+.paw.clip-view[data-tab='notes'] .clip-picture { height: clamp(380px, calc(100vh - 500px), 760px); }
+.paw .clip-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+.paw .clip-canvas:focus-visible { outline: 2px solid var(--pm-focus); outline-offset: -2px; }
+.paw .clip-playhead { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--mcode-danger); pointer-events: none; }
+.paw .clip-playhead[hidden] { display: none; }
+.paw .clip-picture .readout { --pt: var(--tone); z-index: 2; }
+
+.paw .clip-tools { display: flex; flex-direction: column; gap: 4px; }
+.paw .clip-tools .tool { gap: 4px; }
+.paw .clip-tools .tool + .tool { padding-top: 4px; }
+.paw .tool-head.clip-row { display: grid; grid-template-columns: var(--clip-lead) 172px minmax(180px, 420px) minmax(0, 1fr); align-items: center; gap: 4px 12px; min-height: 40px; }
+.paw .clip-row > .tg.power { margin: 0; }
+.paw .clip-gap { width: 30px; }
+.paw .clip-meta { font-size: 11.5px; line-height: 14px; color: var(--mcode-text-muted); }
+.paw .clip-row .th-title { min-width: 0; }
+.paw .clip-row .th-title .clip-meta { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.paw .clip-main { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-width: 0; }
+.paw .clip-main > ui-slider { flex: 1 1 120px; }
+.paw .clip-main > .ctl-value { margin: 0; min-width: 84px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.paw .clip-auto { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 8px; min-width: 0; }
+.paw .clip-chip-menu button.mn-trigger { border-color: var(--ch-card-line); background: var(--ch-card); color: var(--mcode-text); padding: 0 10px; font-size: 12px; font-weight: 600; border-radius: 999px; }
+.paw .tool-head.clip-row:has(.clip-voices) { grid-template-columns: var(--clip-lead) 172px minmax(0, 1fr) 0; }
+.paw .clip-voices { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.paw .clip-voice { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 3px 8px 3px 4px; border-radius: 14px; background: var(--ch-card); box-shadow: inset 0 0 0 1px var(--ch-card-line); border-left: 3px solid var(--voice); }
+.paw .clip-voice.voice-0 { --voice: var(--pm-tone-2); }
+.paw .clip-voice.voice-1 { --voice: var(--pm-tone-3); }
+.paw .clip-voice.voice-2 { --voice: var(--pm-tone-4); }
+.paw .clip-voice.voice-3 { --voice: var(--pm-tone-5); }
+.paw .clip-mini { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--mcode-text-muted); }
+.paw .clip-mini .clip-main { flex-wrap: nowrap; width: 156px; gap: 6px; }
+.paw .clip-mini .clip-main > ui-slider { flex: 1 1 70px; }
+.paw .clip-mini .clip-main > .ctl-value { min-width: 58px; font-size: 11.5px; color: var(--mcode-text); }
+.paw .all-grid.clip-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 22px; align-items: end; }
+.paw .clip-suggestion p { flex: 1; }
+.paw.ch.clip-view .ch-foot { position: static; background: none; border-top: 0; }
+
+@media (max-width: 900px) {
+  .paw .tool-head.clip-row, .paw .tool-head.clip-row:has(.clip-voices) { grid-template-columns: var(--clip-lead) minmax(0, 1fr); }
+  .paw .clip-row > .clip-main, .paw .clip-row > .clip-voices, .paw .clip-row > .clip-auto { grid-column: 1 / -1; justify-content: flex-start; }
+  .paw .clip-row > .clip-main:empty { display: none; }
+  .paw .clip-picture, .paw.clip-view[data-tab='notes'] .clip-picture { height: 340px; }
+  .paw .clip-head { gap: 6px; }
+  .paw .clip-head .ch-grow { display: none; }
+  .paw .clip-zoom { margin-left: auto; }
+  .paw .clip-head .clip-zoom .pill { padding: 0 10px; }
+}
+/* The phone's sheet: its own title, grip and close key stand in for the head of the view. */
+.paw.paw-sheet.clip-sheet { height: 94vh; height: 94dvh; max-height: none; }
+.clip-sheet .paw.ch.clip-view { margin: 0; padding: 0 7px 0 0; border: 0; background: none; box-shadow: none; }
+.clip-sheet .paw.clip-view::before, .clip-sheet .paw.clip-view::after { content: none; }
+.paw-sheet.clip-sheet .clip-head .clip-back, .paw-sheet.clip-sheet .clip-head .ch-dot, .paw-sheet.clip-sheet .clip-head .clip-title { display: none; }
+.clip-sheet .paw .clip-picture, .clip-sheet .paw.clip-view[data-tab='notes'] .clip-picture { height: clamp(300px, 52dvh, 560px); }
+/* The phone's keys are 44 px; their column is as wide, so the power keys stay round. */
+@media (max-width: 700px) {
+  .paw.ch.clip-view { --clip-lead: 44px; }
+}
+@media (pointer: coarse) {
+  .paw .clip-view .pill, .paw .clip-view button.mn-trigger { min-height: 44px; }
+}
+
+.paw .clip-wide { grid-column: 1 / -1; }
+.paw .clip-error { font-size: 12.5px; color: var(--mcode-danger); }
+.paw .clip-text, .paw .clip-lyrics { border: 1px solid var(--ch-card-line); border-radius: 10px; background: var(--ch-card); color: var(--mcode-text); font: inherit; font-size: 13px; }
+.paw .clip-text { width: 112px; min-height: 32px; padding: 0 10px; font-weight: 600; }
+/* The word, its fader and the value on one line, like the rows underneath. */
+.paw .clip-main.clip-word { flex-wrap: nowrap; }
+.paw .clip-main.clip-word > .clip-main { flex: 1; flex-wrap: nowrap; }
+.paw .clip-word > .clip-main > ui-slider { flex: 1 1 60px; }
+.paw .clip-word > .clip-main > .ctl-value { min-width: 54px; }
+.paw .clip-type { display: flex; flex-direction: column; gap: 6px; }
+.paw .clip-lyrics { width: 100%; padding: 8px 10px; resize: vertical; }
+.paw .clip-type-keys { display: flex; gap: 8px; }
+.paw .clip-effects { padding-left: calc(var(--clip-lead) + 196px); }
+.paw .clip-fx-name { font-size: 12px; padding-left: 8px; }
+.paw .clip-effects .clip-voice { border-left-color: var(--mcode-accent); }
+@media (max-width: 900px) {
+  .paw .clip-effects { padding-left: 0; }
+  .paw .clip-text { width: 96px; min-height: 44px; }
+}

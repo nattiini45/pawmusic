@@ -1,0 +1,94 @@
+{
+  "archives": {
+    "DPF": {
+      "bytes": 3610882,
+      "file": "DPF.zip",
+      "sha256": "06ebc9c9a774d622167652f0b562d0f88a52eff846db4e5e6f3b5aaeb662c5c9",
+      "url": "https://codeload.github.com/DISTRHO/DPF/zip/4238e1c7f0351bbe488d79f0899c540543ac7583"
+    },
+    "Dragonfly": {
+      "bytes": 22447365,
+      "file": "dragonfly-reverb-3.2.10-win64.zip",
+      "sha256": "ca5f35f9dcd9a33f06490d3c92f04061a1a798cb81257d5ca5851bdda0824c66",
+      "url": "https://github.com/michaelwillis/dragonfly-reverb/releases/download/3.2.10/dragonfly-reverb-3.2.10-win64.zip"
+    },
+    "LMMS": {
+      "bytes": 36829951,
+      "file": "lmms-1.2.2-win64.exe",
+      "sha256": "5f20af1d782468507417d0785826b1f064fadba88ed1691e2def269922ace56b",
+      "url": "https://github.com/LMMS/lmms/releases/download/v1.2.2/lmms-1.2.2-win64.exe"
+    },
+    "acoustic": {
+      "bytes": 567208489,
+      "file": "pawmusic-acoustic-studio-win64-1.zip",
+      "sha256": "090916445196e84f53a70998a47822197a9aae7396b3634630228d5fb733516b",
+      "tag": "studio-win64-1"
+    },
+    "banks": {
+      "bytes": 754673551,
+      "file": "pawmusic-banks-studio-win64-1.zip",
+      "sha256": "273ce2e2fa991d2b3bb74e5c8f978858a1bf1c54be4f3e05291516faa6809bcb",
+      "tag": "studio-win64-1"
+    },
+    "instruments": {
+      "bytes": 382844690,
+      "file": "pawmusic-instruments-studio-win64-1.zip",
+      "sha256": "a8739a81a69679dd96d4411450ae33926edd03fafb733cd2c686d61efc3e3f8e",
+      "tag": "studio-win64-1"
+    },
+    "sfizz": {
+      "bytes": 8286178,
+      "file": "sfizz-1.2.3-win64.zip",
+      "sha256": "7431cbe9b7f2e71a9ff4b12fbbe82c766dbf75b1eedecca627e7506cb06a9fcc",
+      "url": "https://github.com/sfztools/sfizz/releases/download/1.2.3/sfizz-1.2.3-win64.zip"
+    },
+    "sound-3": {
+      "bytes": 382844065,
+      "file": "pawmusic-sound-3-studio-win64-1.zip",
+      "sha256": "8a90296133d521c209b9ebd650db35f43b2d9fb7bb447133a0962f31d28bca96",
+      "tag": "studio-win64-1"
+    },
+    "sources": {
+      "bytes": 310207677,
+      "file": "pawmusic-sources-studio-win64-1.zip",
+      "sha256": "437d5db0d1178fcbadb874ca77431e2e0bb8461a687028ffc0e52497b3052e17",
+      "tag": "studio-win64-1"
+    }
+  },
+  "built_from": {
+    "Axle": "89d904449854f6cb387cfae6268e0a1c27bd52cad1fb601d545904c50c1ee481",
+    "Breaker": "4716d0ae432e76c91ea9bbcc3228d7c24ef53f4be3b3b453a5646b3976ede439",
+    "Cedar": "c948a8d6cb1b4602b5c69e8cc26deae25802e919594d3fcf7a0795758b78a09f",
+    "Copper": "c12cfa7222f073ac6474e573447019faa30038a10f33f4a48d91e79a857b425e",
+    "Lark": "70b71e6954ab77b64d424c0b6575ffa9debf8bb52b856d900a3343157e0a8560",
+    "Maple": "c268247e81c82a631bf1bfc8a77976b30db24e917af6c6e72e83a020eaed15c2",
+    "Pipit": "e8d2705549e94ad79f676ecd34c689ea959da14e485ba5c13d3f19e556c64f99",
+    "Walnut": "4fb34eb7e5cb16b97769e679642c346242fec03fddef3fca5de122b5722977f9",
+    "Willow": "0f93ac165010f30a1e22600a8fef57cc6d50038df5fa9e75705a1d801b30bf0c"
+  },
+  "rebuilt": {
+    "3": {
+      "Axle": "907ec9fe567224ef9fd5b3289152a2a384ba99068463cb347ab8857652eda5c1",
+      "Breaker": "f340d22b9a9fb868f8fb5d5a699930c23a1bce0799c36a8152dba8790ffd1942",
+      "Cedar": "079c8d967ac5b1885161745d607d54ea0f90e5b102bb46d45c7014ccbd6cdd90",
+      "Copper": "0e9cc3c077387e899e96bc23c93750da5528e53c574d63849b3fee94e2a47c79",
+      "Lark": "1e960ba18d92001a2a83085ea4a7824277d73ad89fff38b947c4a2a2f67a5316",
+      "Maple": "a1ffe44956c815e2ac828ea4cf01e91742384cb582042c316a7550dde35e4c87",
+      "Pipit": "77e7189950cb353f24fce2a1fd1d999b7ed46d953bb3870c610fc9c595ae47bc",
+      "Walnut": "0b5256dfb5ce7bd5186868ba9b3d6cfcb8afe4d6735edb3eb6f934bcf529800b",
+      "Willow": "0afd524bb2fc7e6421f44c7e6b5a63aee629e6a894e11ed74a5fd0fe313a6df9"
+    }
+  },
+  "tag": "studio-win64-1",
+  "voices": {
+    "Axle": "6407e8bcd6da3903de59d4d764f8e7941336460f4b63739f4e13f337aaac02d4",
+    "Breaker": "3342db4c6f293bb451bd2a2d525b17c774081ffe2b5ded3e4b16ca591ec476e8",
+    "Cedar": "bd4294576a31082ee188f541ea48afe96a7ee7dfc22ee3d49ad440998c51e37e",
+    "Copper": "3fd81f066a572538a372c8d1076a7136457b9fd53f2007cba6d948b0718978f1",
+    "Lark": "e659cc8d44cd7c1282324bc62d546b75cd1d74546e0931ec55ca7c85a1fc7a1b",
+    "Maple": "8a259c006b564c4f653f15b2f95dd76f9f51587d15c6622a67a991047ae7d843",
+    "Pipit": "e5060f07ad4f6eae9c5fa9ea7fbc2a463894be407c83cd572fe27d6a15cb8cd3",
+    "Walnut": "97ea64eef708dbd06a0ad82fea0a182659f779ceda1942f65ac64758fbe9dfd0",
+    "Willow": "0e58775f18116b3d88d13b3887ed3ad298c7521556522f3f8a193bc44dca9114"
+  }
+}

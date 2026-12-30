@@ -1,0 +1,12 @@
+{
+  "name": "clean-arpeggio",
+  "instrument": "recorded",
+  "bank": "electric-guitar",
+  "tuning": "guitar",
+  "about": "Good for: picked clean chords left to ring, verses and intros. Not for: tight riffs; notes held through each other blur under heavy distortion.",
+  "settings": {
+    "ring": 0.65,
+    "touch": 0.75,
+    "strum_ms": 18
+  }
+}

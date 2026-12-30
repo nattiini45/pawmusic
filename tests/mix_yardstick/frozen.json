@@ -1,0 +1,16 @@
+{
+ "sounds.py": "eb1abee94d6391c5",
+ "generate.py": "4f971bf37eaf8942",
+ "score.py": "19d3022721203f61",
+ "other.py": "299dacd227351fcc",
+ "splits": {
+  "tune": [
+   100,
+   148
+  ],
+  "held": [
+   9000,
+   9100
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pawmusic",
+  "version": "0.6.1",
+  "description": "Co-create music live in pawmusic Studio. Show each edit in Follow.",
+  "author": {
+    "name": "@nattiini45 (and contributors)"
+  },
+  "license": "MIT",
+  "keywords": [
+    "music",
+    "audio",
+    "midi",
+    "studio"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "pawmusic Studio",
+        "shortDescription": "Edit, compare and export local songs",
+        "longDescription": "Work together in the open Studio. Follow shows MIDI edits, instruments, mix changes and renders as they happen. Requires a local pawmusic engine.",
+        "developerName": "pawmusic",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Open pawmusic Studio.",
+          "Compare my current mix with saved snapshots.",
+          "Show which instruments are available on this computer."
+        ],
+        "brandColor": "#1367C2",
+        "composerIcon": "./icon.png",
+        "logo": "./icon.png"
+      }
+    }
+  }
+}

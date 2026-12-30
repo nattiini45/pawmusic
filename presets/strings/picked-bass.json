@@ -1,0 +1,12 @@
+{
+  "name": "picked-bass",
+  "instrument": "recorded",
+  "bank": "picked-bass",
+  "tuning": "bass",
+  "about": "Good for: a driving picked bass line with a clear attack. Not for: a soft, round line.",
+  "settings": {
+    "ring": 0.2,
+    "touch": 0.95,
+    "strum_ms": 6
+  }
+}

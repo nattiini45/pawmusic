@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "updated": "2026-12-16",
+  "note": "Setup knowledge for the models the engine can run. Requirements, roles and licences come from the engine itself; this file adds how to get each model. Every recipe here is unverified until it has run on a machine. Cloned recipes require a pinned revision and an up-to-date uv lock. Audio wheels use exact versions and rely on the locked dependencies. Pip recipes pin direct packages.",
+  "models": [
+    {
+      "name": "acestep-1.5-xl-base",
+      "family": "ACE-Step",
+      "title": "ACE-Step 1.5 XL Base (4B)",
+      "rank": 90,
+      "summary": "New stems, isolated stems locked to the mix, repainting, covers and extraction in one model. The larger decoder of the ACE-Step pair.",
+      "weights_gb": 18.6,
+      "setup_gb": 8,
+      "recipe": {
+        "kind": "python-env",
+        "git": "https://github.com/ACE-Step/ACE-Step-1.5.git",
+        "revision": "2e59c9d00d62c86ddb3d3b779203a20663f001f7",
+        "packages": [
+          "mido==1.3.3",
+          "soundfile==0.13.1",
+          "scipy==1.17.0"
+        ],
+        "verify": {
+          "engine": "acestep",
+          "device": "cpu"
+        }
+      }
+    },
+    {
+      "name": "acestep-1.5-base",
+      "family": "ACE-Step",
+      "title": "ACE-Step 1.5 Base (2B)",
+      "rank": 70,
+      "summary": "The same roles as the XL model with a 2B decoder. The engine lists 8 GB of video memory and offloads to the CPU.",
+      "weights_gb": 5.8,
+      "setup_gb": 8,
+      "recipe": {
+        "kind": "python-env",
+        "git": "https://github.com/ACE-Step/ACE-Step-1.5.git",
+        "revision": "2e59c9d00d62c86ddb3d3b779203a20663f001f7",
+        "packages": [
+          "mido==1.3.3",
+          "soundfile==0.13.1",
+          "scipy==1.17.0"
+        ],
+        "verify": {
+          "engine": "acestep",
+          "device": "cpu"
+        }
+      }
+    },
+    {
+      "name": "ace-music-v1-flash",
+      "family": "ACE Music",
+      "title": "ACE Music V1 Flash",
+      "rank": 80,
+      "summary": "Full songs from a description and lyrics with its own runtime. The engine runs it through a command.",
+      "weights_gb": 13,
+      "setup_gb": 1,
+      "manual": {
+        "why": "It ships its own installer and background service, and the studio does not run vendor install scripts.",
+        "steps": [
+          "Install ACE Music from its release page (about 13 GB of disk, from 8 GB of GPU memory).",
+          "In Local models, set its program to the full path of the runtime executable, for example C:/Program Files/ACE Music/acemusic.exe. The studio passes only its own options and the paths of files it writes (--prompt-file and --output); the prompt never appears on the command line. The `run` subcommand is no longer sent, so an executable wrapper that reads the prompt file and calls the runtime is required; set the path of that wrapper. A batch file or script is not accepted."
+        ],
+        "env": "PAWMUSIC_ACE_FLASH_CMD"
+      }
+    },
+    {
+      "name": "yue2-3b",
+      "family": "YuE2",
+      "title": "YuE2 3B (GGUF)",
+      "rank": 85,
+      "summary": "Full songs with vocals from style tags and lyrics, with the score it wrote on the way. Non-commercial weights (CC BY-NC 4.0).",
+      "weights_gb": 4.4,
+      "setup_gb": 1,
+      "engine_ready": false,
+      "manual": {
+        "why": "It needs the yue2.cpp server built for your GPU, and the engine has no YuE2 adapter yet.",
+        "steps": [
+          "Download YuE2-3B-Q8_0.gguf (3.8 GB) and YuE2-Vae-F32.gguf (0.5 GB) from the Serveurperso/YuE2-GGUF repository on Hugging Face.",
+          "Build the yue2.cpp server for your GPU (Visual C++ Build Tools with the CUDA Toolkit on Windows, buildcuda.sh on Linux).",
+          "The engine needs an adapter that talks to that server before the studio can generate with YuE2."
+        ],
+        "env": ""
+      }
+    },
+    {
+      "name": "stable-audio-open",
+      "family": "Stable Audio",
+      "title": "Stable Audio Open",
+      "rank": 50,
+      "summary": "Short audio from a description with its own runtime. The engine runs it through a command.",
+      "weights_gb": 0,
+      "setup_gb": 0,
+      "manual": {
+        "why": "It needs its own runtime and command.",
+        "steps": [
+          "Install the Stable Audio Open runtime, then set its program in Local models: the full path to its executable. The studio passes only its own options and the paths of files it writes (--prompt-file and --output); the prompt never appears on the command line. If the runtime needs different arguments, write a wrapper executable that reads the prompt file and set its path."
+        ],
+        "env": "PAWMUSIC_STABLE_AUDIO_CMD"
+      }
+    },
+    {
+      "name": "moonbeam",
+      "family": "Moonbeam",
+      "title": "Moonbeam (MIDI)",
+      "rank": 45,
+      "summary": "Multi-track MIDI from a description with its own command-line runtime.",
+      "weights_gb": 0,
+      "setup_gb": 0,
+      "manual": {
+        "why": "It needs its own command-line runtime.",
+        "steps": [
+          "Install the Moonbeam runtime, then set its program in Local models: the full path to its executable. The studio passes only its own options and the paths of files it writes (--prompt-file, --bpm-file and --output); the prompt and tempo never appear on the command line. If the runtime needs different arguments, write an executable wrapper that reads those files and set its path; a batch file or script is not accepted."
+        ],
+        "env": "PAWMUSIC_MOONBEAM_CMD"
+      }
+    },
+    {
+      "name": "notagen",
+      "family": "NotaGen",
+      "title": "NotaGen (MIDI)",
+      "rank": 40,
+      "summary": "Symbolic orchestral and chamber music from a description with its own command-line runtime.",
+      "weights_gb": 0,
+      "setup_gb": 0,
+      "manual": {
+        "why": "It needs its own command-line runtime.",
+        "steps": [
+          "Install the NotaGen runtime, then set its program in Local models: the full path to its executable. The studio passes only its own options and the paths of files it writes (--prompt-file and --output); the prompt never appears on the command line. If the runtime needs different arguments, write a wrapper executable that reads the prompt file and set its path."
+        ],
+        "env": "PAWMUSIC_NOTAGEN_CMD"
+      }
+    },
+    {
+      "name": "basic-pitch",
+      "family": "Basic Pitch",
+      "title": "Basic Pitch (audio to MIDI)",
+      "rank": 30,
+      "summary": "Transcribes audio into MIDI notes. Runs on the CPU.",
+      "cpu_ok": true,
+      "weights_gb": 0.5,
+      "setup_gb": 2,
+      "recipe": {
+        "kind": "pip-env",
+        "packages": [
+          "basic-pitch==0.4.0"
+        ],
+        "env": "PAWMUSIC_BASIC_PITCH_PYTHON"
+      }
+    },
+    {
+      "name": "test-stub",
+      "family": "Test",
+      "title": "Test stub",
+      "rank": 0,
+      "summary": "A deterministic stand-in that makes tones and simple MIDI. No model, no download.",
+      "weights_gb": 0,
+      "setup_gb": 0,
+      "builtin": true
+    }
+  ]
+}

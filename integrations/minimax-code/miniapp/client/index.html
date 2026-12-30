@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pawmusic Studio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/mixer.css" />
+    <link rel="stylesheet" href="/returns.css" />
+    <link rel="stylesheet" href="/automation.css" />
+    <link rel="stylesheet" href="/master.css" />
+    <link rel="stylesheet" href="/fx.css" />
+    <link rel="stylesheet" href="/history.css" />
+    <link rel="stylesheet" href="/midi.css" />
+    <link rel="stylesheet" href="/controls.css" />
+    <link rel="stylesheet" href="/learn.css" />
+    <link rel="stylesheet" href="/tools/tools.css" />
+    <link rel="stylesheet" href="/batch.css" />
+    <link rel="stylesheet" href="/note-check.css" />
+    <link rel="stylesheet" href="/tools/fx-panels.css" />
+    <link rel="stylesheet" href="/follow.css" />
+    <link rel="stylesheet" href="/shelf.css" />
+    <link rel="stylesheet" href="/storage.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-text">
+            <h1>pawmusic Studio</h1>
+            <div class="song-pick">
+              <label class="field song-field"><span class="vh">Song</span> <select id="song"></select></label>
+              <label class="field"><span class="vh">Render</span> <select id="tag"></select></label>
+              <span id="song-version" class="song-version" aria-hidden="true"></span>
+              <button id="storage-open" type="button" class="btn small storage-open"></button>
+              <p id="status" class="status" role="status"></p>
+              <button id="render-cancel" type="button" class="btn" title="Stop the render of this song" hidden>Cancel render</button>
+            </div>
+            <p id="song-line" class="vh">Loading…</p>
+          </div>
+        </div>
+        <button id="find-open" type="button" class="btn find-open" aria-keyshortcuts="/" aria-label="Find a machine, effect or instrument" title="Find a machine, effect or instrument"><span class="find-long">Find a machine, effect or instrument</span><span class="find-short">Find</span><kbd aria-hidden="true">/</kbd></button>
+        <div class="top-actions">
+          <button id="export-audio" type="button" class="btn" title="Export the song as a 24-bit FLAC">Export audio</button>
+          <button id="session-undo" type="button" class="btn icon-btn" data-icon="undo" title="Undo your last change">Undo</button>
+          <button id="session-redo" type="button" class="btn icon-btn" data-icon="redo" title="Redo the last change you undid">Redo</button>
+          <span class="tool-sep" aria-hidden="true"></span>
+          <button id="snapshot" type="button" class="btn icon-btn" data-icon="snapshot" title="Snapshot">Snapshot</button>
+          <button id="recover-open" type="button" class="btn icon-btn" data-icon="recover" title="Recover stems">Recover stems</button>
+          <button id="batch-open" type="button" class="btn icon-btn" data-icon="batch" title="Many files: do the same work on a whole folder">Many files</button>
+          <span class="tool-sep" aria-hidden="true"></span>
+          <button id="commands-open" type="button" class="btn">Actions</button>
+          <button id="settings-open" type="button" class="btn icon-btn" data-icon="settings" title="Settings">Settings</button>
+          <div class="fv-switch-home"></div>
+        </div>
+      </header>
+      <p id="feature-errors" role="alert" hidden></p>
+      <section class="transport" aria-label="Transport">
+        <div class="transport-mode">
+          <div class="segmented" role="group" aria-label="Listening mode">
+            <button id="mode-live" type="button" class="seg" aria-pressed="true">Live mix</button>
+            <button id="mode-master" type="button" class="seg" aria-pressed="false">Engine master</button>
+          </div>
+          <ui-popover>
+            <ui-popover-trigger><button type="button" class="info-btn" aria-label="About this listening mode" title="About this listening mode"></button></ui-popover-trigger>
+            <ui-popover-content class="info-pop" side="bottom"><span id="mode-note"></span></ui-popover-content>
+          </ui-popover>
+        </div>
+        <div class="transport-core">
+          <button id="stop" type="button" class="btn icon-btn" data-icon="stop" title="Stop">Stop</button>
+          <button id="play" type="button" class="btn primary icon-btn" data-icon="play">Play</button>
+          <label class="check icon-toggle" data-icon="loop" title="Loop"><input type="checkbox" id="loop" /> Loop</label>
+          <output id="position" class="position">Bar 1.1 · 0.0 s</output>
+          <span id="tempo" class="tempo" aria-hidden="true"></span>
+        </div>
+        <div class="transport-out">
+          <label class="field">Compare<span class="vh"> with</span> <select id="compare"></select></label>
+          <button id="ab" type="button" class="seg" aria-pressed="false" title="Switch between the current render and the one chosen for comparison, at the same position">A/B</button>
+          <div class="meter" role="img" aria-label="Output level"><div id="meter" class="meter-fill"></div></div>
+        </div>
+      </section>
+      <p id="partial-preview" class="status error" role="alert" hidden></p>
+    <p id="alert" class="status error" role="alert" hidden></p>
+    <p id="updated" class="status error" role="alert" hidden></p>
+      <p id="song-notice" class="status error" role="alert" hidden><span id="song-notice-text"></span> <button id="song-notice-ok" type="button" class="btn">OK</button></p>
+      <p id="song-sound" class="status" role="status" hidden>This song plays with the sound of an earlier pawmusic version. <button id="song-sound-move" type="button" class="btn small">Use the current sound</button></p>
+
+      <section id="welcome" class="welcome" hidden>
+        <div class="welcome-text">
+          <h2>No song is loaded yet</h2>
+          <p>Point the studio at your pawmusic engine and song folders, then pick a song to see its tracks, notes and renders.</p>
+          <button id="welcome-settings" type="button" class="btn primary">Open settings</button>
+        </div>
+      </section>
+
+      <div id="deck" class="deck" hidden>
+        <aside id="shelf" class="panel paw shelf" aria-label="Shelf"></aside>
+        <div class="deck-body">
+      <main id="workspace" class="workspace">
+        <section class="panel center" aria-label="Arrangement and notes">
+          <div class="panel-head">
+            <h2 class="vh">Arrangement</h2>
+            <div class="segmented" role="group" aria-label="Workspace view">
+              <button id="view-arrangement" type="button" class="seg" aria-pressed="true">Arrangement</button>
+              <button id="view-mixer" type="button" class="seg" aria-pressed="false">Mixer</button>
+            </div>
+            <span id="arr-info" class="muted"></span>
+            <button id="add-track" type="button" class="btn small">Add MIDI track</button>
+          </div>
+          <div id="timeline" class="timeline"></div>
+          <div id="drop-new" class="drop-new">Drop an instrument or a sound file here for a new track</div>
+
+          <div class="panel-head roll-head">
+            <h2>Notes</h2>
+            <div class="roll-tools">
+              <label class="field">Track <select id="midi-track"></select></label>
+              <label class="field">Snap
+                <select id="snap">
+                  <option value="1">1 beat</option>
+                  <option value="0.5">1/2</option>
+                  <option value="0.25" selected>1/4</option>
+                  <option value="0.125">1/8</option>
+                </select>
+              </label>
+              <div class="segmented" role="group" aria-label="Note tool">
+                <button id="tool-draw" type="button" class="seg" aria-pressed="true">Draw</button>
+                <button id="tool-erase" type="button" class="seg" aria-pressed="false">Erase</button>
+              </div>
+              <button id="undo" type="button" class="btn small">Undo</button>
+              <button id="redo" type="button" class="btn small">Redo</button>
+              <button id="retry-save" type="button" class="btn small" hidden>Retry save</button>
+            </div>
+          </div>
+          <p id="notes-summary" class="muted"></p>
+          <canvas id="roll" class="roll" tabindex="0" aria-label="Piano roll editor. Click to add a note, drag to move it, drag its right edge to resize, right-click to delete."></canvas>
+          <canvas id="velocity" class="velocity" role="application" aria-label="Note velocities. Drag to change the velocity of a note, or select a note in the roll and press plus or minus."></canvas>
+          <p id="validate" class="muted"></p>
+          <details id="abc-box" class="abc">
+            <summary>ABC score</summary>
+            <textarea id="abc-text" rows="8" spellcheck="false" aria-label="ABC notation for the selected MIDI track"></textarea>
+            <div class="row">
+              <button id="abc-show" type="button" class="btn small">Show notes as ABC</button>
+              <button id="abc-apply" type="button" class="btn small">Apply ABC to track</button>
+            </div>
+            <p id="abc-note" class="muted"></p>
+          </details>
+        </section>
+
+        <aside class="panel side" aria-label="Details">
+          <div class="tabs" role="tablist">
+            <button class="tab" type="button" role="tab" id="tab-inspector" aria-selected="true" aria-controls="pane-inspector" tabindex="0">Inspector</button>
+            <button class="tab" type="button" role="tab" id="tab-generate" aria-selected="false" aria-controls="pane-generate" tabindex="-1">Generate</button>
+            <button class="tab" type="button" role="tab" id="tab-journal" aria-selected="false" aria-controls="pane-journal" tabindex="-1">Journal</button>
+            <button class="tab" type="button" role="tab" id="tab-engine" aria-selected="false" aria-controls="pane-engine" tabindex="-1">Engine</button>
+            <button class="tab" type="button" role="tab" id="tab-master" aria-selected="false" aria-controls="pane-master" tabindex="-1">Master</button>
+            <button class="tab" type="button" role="tab" id="tab-check" aria-selected="false" aria-controls="pane-check" tabindex="-1">Check</button>
+          </div>
+          <div id="pane-inspector" class="pane" role="tabpanel" aria-labelledby="tab-inspector"></div>
+          <div id="pane-generate" class="pane" role="tabpanel" aria-labelledby="tab-generate" hidden></div>
+          <div id="pane-journal" class="pane" role="tabpanel" aria-labelledby="tab-journal" hidden></div>
+          <div id="pane-engine" class="pane" role="tabpanel" aria-labelledby="tab-engine" hidden></div>
+          <div id="pane-master" class="pane" role="tabpanel" aria-labelledby="tab-master" hidden></div>
+          <div id="pane-check" class="pane" role="tabpanel" aria-labelledby="tab-check" hidden></div>
+        </aside>
+      </main>
+
+      <section id="mixer-view" class="mixer-view" aria-label="Mixer" hidden></section>
+        </div>
+      </div>
+      <button id="shelf-phone-add" type="button" class="btn primary shelf-phone-add">+ Add</button>
+
+      <dialog id="commands" class="dialog" aria-labelledby="commands-title">
+        <h2 id="commands-title">Actions</h2>
+        <label class="field">Search studio and engine actions
+          <input type="text" id="command-search" placeholder="e.g. import audio or MIDI transpose" autocomplete="off" />
+        </label>
+        <label class="field">Action <select id="command-choice"></select></label>
+        <form id="command-form" class="form">
+          <div id="command-fields"></div>
+          <div class="dialog-actions">
+            <button type="button" id="commands-close" class="btn">Close</button>
+            <button type="submit" class="btn primary" id="command-submit">Run</button>
+          </div>
+        </form>
+        <pre id="command-result" role="status"></pre>
+      </dialog>
+
+      <dialog id="recover-dialog" class="dialog" aria-labelledby="recover-title">
+        <form id="recover" class="form">
+          <h2 id="recover-title">Recover stems</h2>
+          <p>Separate vocals, drums, bass, piano and other sounds into a new song. Compare the estimates with the pinned original.</p>
+          <label class="field">Local recording
+            <input id="recover-source" placeholder="D:\Music\Demo.flac" type="text" required autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="field">New song folder
+            <input id="recover-destination" placeholder="D:\Music\Demo recovered" type="text" required autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="field">Grid tempo (BPM)
+            <input id="recover-bpm" type="number" step="any" min="1" max="400" value="120" required />
+          </label>
+          <p class="muted">Uses your local Spleeter 5stems installation. Audio stays on this computer. The recording stays unchanged.</p>
+          <p id="recover-status" role="status" class="muted"></p>
+          <div class="dialog-actions">
+            <button type="button" id="recover-cancel" class="btn">Cancel</button>
+            <button type="submit" id="recover-submit" class="btn primary">Recover five stems</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="batch-dialog" class="dialog" aria-labelledby="batch-title">
+        <form id="batch" class="form">
+          <h2 id="batch-title">Many files</h2>
+          <p>The same work on every sound file in a folder. New files go into another folder; the originals stay as they are.</p>
+          <fieldset class="batch-folders">
+            <legend>Folder</legend>
+            <div id="batch-folders"></div>
+            <input id="batch-folder" aria-label="Folder path" placeholder="Or type a full path, such as D:\Music\Takes" type="text" required autocomplete="off" spellcheck="false" />
+          </fieldset>
+          <label class="field">Saved channel
+            <select id="batch-setting"></select>
+          </label>
+          <label class="batch-check" id="batch-keys" hidden><input id="batch-without-keys" type="checkbox" /> <span id="batch-keys-text"></span></label>
+          <details id="batch-more">
+            <summary>All controls</summary>
+            <div class="form batch-controls">
+              <fieldset class="batch-repairs">
+                <legend>Repairs, before the channel</legend>
+                <div id="batch-repair-list"></div>
+              </fieldset>
+              <label class="field">Level
+                <select id="batch-level">
+                  <option value="">As it comes out</option>
+                  <option value="loudness">Loudness, LUFS</option>
+                  <option value="peak">Peak, dBTP</option>
+                </select>
+              </label>
+              <label class="field">Target
+                <input id="batch-target" type="number" step="0.1" min="-60" max="0" value="-16" />
+              </label>
+              <label class="field">Highest peak, dBTP
+                <input id="batch-ceiling" type="number" step="0.1" min="-24" max="0" value="-1" />
+              </label>
+              <label class="field">New files go to
+                <input id="batch-out" placeholder="A folder named processed inside" type="text" autocomplete="off" spellcheck="false" />
+              </label>
+              <label class="field">File names, with {name}, {n} or {ext}
+                <input id="batch-name" type="text" value="{name}" autocomplete="off" spellcheck="false" />
+              </label>
+              <label class="field">Format
+                <select id="batch-format">
+                  <option value="same">As the original</option>
+                  <option value="wav">WAV</option>
+                  <option value="flac">FLAC</option>
+                  <option value="aiff">AIFF</option>
+                </select>
+              </label>
+              <label class="field">Bits
+                <select id="batch-bits">
+                  <option value="same">As the original</option>
+                  <option value="16">16</option>
+                  <option value="24">24</option>
+                  <option value="float">32 floating point</option>
+                </select>
+              </label>
+              <label class="field">Room for tails, seconds
+                <input id="batch-tail" type="number" step="0.1" min="0" max="60" value="0" />
+              </label>
+              <label class="batch-check"><input id="batch-together" type="checkbox" /> Microphones of one take: shared detectors and one level change</label>
+            </div>
+          </details>
+          <p id="batch-status" role="status" class="muted"></p>
+          <ul id="batch-files" class="batch-files"></ul>
+          <div class="dialog-actions">
+            <button type="button" id="batch-close" class="btn">Close</button>
+            <button type="button" id="batch-check" class="btn" disabled>Check <small>writes nothing</small></button>
+            <button type="submit" id="batch-run" class="btn primary" disabled>Start</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+        <form id="settings" class="form">
+          <h2 id="settings-title">Settings</h2>
+          <label class="field">Engine folder
+            <input id="engine" type="text" autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="field">Song folders, one per line
+            <textarea id="song-dirs" rows="3" spellcheck="false"></textarea>
+          </label>
+          <label class="field">Plug-in folders, one per line
+            <textarea id="plugin-dirs" rows="2" spellcheck="false"></textarea>
+          </label>
+          <label class="field">Model licences the studio may use
+            <select id="licence-policy">
+              <option value="commercial">Commercial licences only</option>
+              <option value="conditional">Commercial and conditional licences</option>
+              <option value="all">All models, including non-commercial</option>
+            </select>
+          </label>
+          <p class="muted">This decides which models the studio may list, set up and generate with, for every request. Models under a conditional or non-commercial licence carry terms you accept yourself; the studio never accepts them for you. The choice is saved here and replaces the licence checkboxes that used to sit in the Generate panel.</p>
+          <div class="field">
+            <span>Accent colour</span>
+            <div id="accent-picker" class="accent-picker" role="group" aria-label="Accent colour"></div>
+            <p class="muted">Saved with your studio configuration. Each swatch shows the light and the dark colour of that preset.</p>
+          </div>
+          <p id="settings-status" class="muted" role="status"></p>
+          <div class="dialog-actions">
+            <button type="button" id="settings-cancel" class="btn">Cancel</button>
+            <button type="submit" class="btn primary">Save settings</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+        <form id="confirm" class="form">
+          <h2 id="confirm-title">Confirm</h2>
+          <p id="confirm-text"></p>
+          <label class="field" id="confirm-input-wrap" hidden>
+            <span id="confirm-label"></span>
+            <span id="confirm-instruction">Type <strong id="confirm-word"></strong> to continue</span>
+            <input id="confirm-input" type="text" autocomplete="off" />
+          </label>
+          <div class="dialog-actions">
+            <button type="button" id="confirm-cancel" class="btn">Cancel</button>
+            <button type="submit" id="confirm-ok" class="btn primary">Confirm</button>
+          </div>
+        </form>
+      </dialog>
+
+      <audio id="audio" preload="none"></audio>
+    </div>
+    <script type="module" src="/studio.js"></script>
+  </body>
+</html>

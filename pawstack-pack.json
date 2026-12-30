@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "name": "pawmusic",
+  "entry_skill": "audio-lifecycle",
+  "packs": {
+    "studio": {
+      "description": "pawmusic studio: session ledger, producer decisions, headless DAW, guitar and bass prints, cues, SFX, blind auditions and master checks.",
+      "hosts": null,
+      "skills": [
+        "audio-lifecycle",
+        "producer-desk",
+        "pawmusic-producer",
+        "pawmusic-studio",
+        "pawmusic-guitar",
+        "pawmusic-mix-check",
+        "pawmusic-note-check",
+        "instrumental-cue",
+        "blind-audition",
+        "sfx-kit"
+      ]
+    }
+  }
+}

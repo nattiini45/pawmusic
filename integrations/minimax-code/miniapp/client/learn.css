@@ -1,0 +1,521 @@
+@layer ui-sdk;
+
+:root,
+[data-theme='light'] {
+  --learn-ink: #0b1424;
+  --learn-ink-2: #3d4a5e;
+  --learn-ink-3: #5b687c;
+  --learn-surface: #fbfcfe;
+  --learn-surface-2: #f1f4f9;
+  --learn-line: rgb(11 20 36 / 12%);
+  --learn-line-strong: rgb(11 20 36 / 22%);
+  --learn-c0: #0a62c9;
+  --learn-c1: #9a5300;
+  --learn-c2: #00745a;
+  --learn-c3: #6a44c9;
+  --learn-on: #ffffff;
+  --learn-ring-gap: #ffffff;
+  --learn-shadow: 0 1px 1px rgb(11 20 36 / 6%), 0 12px 32px -12px rgb(11 20 36 / 28%);
+}
+
+[data-theme='dark'] {
+  --learn-ink: #f2f5fa;
+  --learn-ink-2: #c3cddd;
+  --learn-ink-3: #97a4ba;
+  --learn-surface: #0e1830;
+  --learn-surface-2: #142243;
+  --learn-line: rgb(200 215 240 / 14%);
+  --learn-line-strong: rgb(200 215 240 / 26%);
+  --learn-c0: #8ec8ff;
+  --learn-c1: #ffc266;
+  --learn-c2: #6fdcbc;
+  --learn-c3: #c4b0ff;
+  --learn-on: #07101f;
+  --learn-ring-gap: #07101f;
+  --learn-shadow: 0 1px 1px rgb(0 0 0 / 30%), 0 16px 40px -14px rgb(0 0 0 / 70%);
+}
+
+.learn-c0 { --learn-hue: var(--learn-c0); }
+.learn-c1 { --learn-hue: var(--learn-c1); }
+.learn-c2 { --learn-hue: var(--learn-c2); }
+.learn-c3 { --learn-hue: var(--learn-c3); }
+
+/* Header switch: the only Learn element while Learn Mode is off. */
+.learn-switch-btn[data-pressed] {
+  color: var(--learn-c0);
+  box-shadow: inset 0 0 0 1.5px var(--learn-c0);
+}
+
+/* Emphasis layer over the real controls. It never receives pointer input. */
+.learn-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  contain: strict;
+}
+
+.learn-mark,
+.learn-tag,
+.learn-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: translate;
+}
+
+.learn-mark {
+  border-radius: 7px;
+}
+
+.learn-mark.is-framed {
+  box-shadow: 0 0 0 1px var(--learn-ring-gap), 0 0 0 2.5px var(--learn-hue);
+}
+
+.learn-mark.is-tinted {
+  background: color-mix(in srgb, var(--learn-hue) 16%, transparent);
+}
+
+.learn-mark.is-tinted:not(.is-framed) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--learn-hue) 45%, transparent);
+}
+
+.learn-mark.is-stale {
+  outline: 1.5px dashed var(--learn-hue);
+  outline-offset: 3px;
+}
+
+.learn-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: min(340px, calc(100vw - 16px));
+  height: 24px;
+  padding: 0 10px 0 3px;
+  border-radius: 12px;
+  background: var(--learn-surface);
+  box-shadow: 0 0 0 1px var(--learn-line-strong), var(--learn-shadow);
+  color: var(--learn-ink);
+  font: 500 12px/1 ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.learn-tag-index {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--learn-hue);
+  color: var(--learn-on);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.learn-tag-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.learn-tag.is-compact .learn-tag-text { display: none; }
+.learn-tag.is-compact { padding-right: 3px; }
+
+/* Beside the anchored card the tag only needs its number; the card carries the words. */
+@media (min-width: 601px) {
+  html[data-learn] .learn-tag-text { display: none; }
+  html[data-learn] .learn-tag { padding-right: 3px; }
+}
+
+.learn-lens {
+  width: 248px;
+  border-radius: 14px;
+  background: var(--learn-surface);
+  box-shadow: 0 0 0 1px var(--learn-line-strong), var(--learn-shadow);
+  overflow: hidden;
+}
+
+.learn-lens-view {
+  position: relative;
+  height: 152px;
+  overflow: hidden;
+  background: var(--mcode-surface, var(--learn-surface-2));
+}
+
+.learn-lens-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.learn-lens-clone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.learn-lens-clone [data-learn-shell] {
+  display: block;
+  position: static;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.learn-lens-clone [data-learn-focus] {
+  box-shadow: 0 0 0 1px var(--learn-ring-gap), 0 0 0 2px var(--learn-hue);
+  border-radius: 4px;
+}
+
+.learn-lens-caption {
+  display: block;
+  padding: 6px 12px 7px;
+  border-top: 1px solid var(--learn-line);
+  color: var(--learn-ink-3);
+  font: 500 11px/1.2 ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Camera: scale the workspace in place around the target, so nothing is re-laid out. */
+[data-learn-stage] {
+  transform-origin: var(--learn-cam-x, 50%) var(--learn-cam-y, 50%);
+}
+
+html[data-learn-motion='smooth'] [data-learn-stage] {
+  transition: transform 560ms cubic-bezier(0.22, 0.7, 0, 1), clip-path 560ms cubic-bezier(0.22, 0.7, 0, 1);
+}
+
+html[data-learn-camera] [data-learn-stage] {
+  transform: translate(var(--learn-cam-tx, 0px), var(--learn-cam-ty, 0px)) scale(var(--learn-cam-s, 1));
+  clip-path: var(--learn-cam-clip, none);
+}
+
+html[data-learn-camera] body {
+  overflow-x: clip;
+}
+
+/* Panel: the Hybrid layout. A slim strip at the bottom holds navigation and history; the explanation is a
+   card beside the control it explains, and docks into the strip when there is no clear space. */
+.learn {
+  --learn-pad: 16px;
+  position: fixed;
+  z-index: 41;
+  color: var(--learn-ink);
+  background: var(--learn-surface);
+  box-shadow: 0 0 0 1px var(--learn-line-strong), var(--learn-shadow);
+  font: 400 13px/1.45 ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.003em;
+}
+
+.learn[hidden] { display: none; }
+
+.learn-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.learn-title {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.learn-state {
+  margin: 0;
+  color: var(--learn-ink-3);
+  font-size: 12px;
+}
+
+.learn-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.learn-steps {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 2px;
+  outline: none;
+}
+
+.learn-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  max-width: 250px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--learn-ink-2);
+  cursor: default;
+  user-select: none;
+}
+
+.learn-step[data-group='cont'] { margin-left: -2px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.learn-step[data-group='start'] { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.learn-step[data-group] { background: var(--learn-surface-2); }
+.learn-step[data-read] { color: var(--learn-ink-3); }
+.learn-step[data-highlighted] { box-shadow: inset 0 0 0 1px var(--learn-line-strong); }
+.learn-steps[data-modality='keyboard'] .learn-step[data-highlighted] { box-shadow: inset 0 0 0 2px var(--learn-c0); }
+.learn-step[data-selected] { background: var(--learn-ink); color: var(--learn-surface); }
+
+.learn-step-n { font-size: 11px; font-weight: 650; opacity: 0.7; }
+.learn-step-glyph { font-size: 11px; width: 1ch; text-align: center; }
+.learn-step-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 500; }
+.learn-step[data-outcome='failed'] .learn-step-glyph { color: var(--mcode-danger-text, #c2182b); }
+.learn-step[data-selected][data-outcome='failed'] .learn-step-glyph { color: inherit; }
+.learn-step[data-outcome='undone'] .learn-step-title { text-decoration: line-through; text-decoration-thickness: 1px; }
+
+.learn-explain { min-width: 0; }
+.learn-kicker { margin: 0 0 4px; color: var(--learn-ink-3); font-size: 11px; font-weight: 500; letter-spacing: 0.02em; }
+.learn-heading { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font-size: 16px; font-weight: 650; line-height: 1.25; letter-spacing: -0.012em; }
+.learn-outcome { flex: none; padding: 2px 7px; border-radius: 6px; background: var(--learn-surface-2); color: var(--learn-ink-2); font-size: 11px; font-weight: 600; letter-spacing: 0.01em; }
+.learn-outcome[data-outcome='failed'] { color: var(--mcode-danger-text, #c2182b); box-shadow: inset 0 0 0 1px currentColor; background: none; }
+.learn-outcome[data-outcome='no-change'],
+.learn-outcome[data-outcome='read'] { background: none; box-shadow: inset 0 0 0 1px var(--learn-line-strong); }
+
+.learn-changes { display: grid; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.learn-change { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; }
+.learn-change-label { color: var(--learn-ink-3); font-size: 12px; }
+.learn-change-values { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.learn-before { color: var(--learn-ink-3); font-weight: 500; }
+.learn-arrow { color: var(--learn-ink-3); font-weight: 400; font-size: 16px; }
+.learn-delta { grid-row: 1; grid-column: 2; color: var(--learn-ink-2); font-size: 12px; font-weight: 600; }
+.learn-bars,
+.learn-detail { grid-column: 1 / -1; color: var(--learn-ink-2); font-size: 12px; }
+
+.learn-what { margin: 0 0 12px; color: var(--learn-ink-2); }
+.learn-related { margin: -4px 0 10px; color: var(--learn-ink-2); font-size: 12px; }
+.learn-essentials { margin-bottom: 8px; }
+.learn-more { margin-top: 4px; }
+.learn-more [data-slot='collapsible-panel'] { padding-top: 8px; }
+.learn-more .learn-facts { font-size: 12px; }
+.learn-facts { display: grid; gap: 6px; margin: 0; }
+.learn-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
+.learn-row dt { color: var(--learn-ink-3); font-size: 12px; }
+.learn-row dd { margin: 0; color: var(--learn-ink-2); }
+.learn-quote { color: var(--learn-ink); }
+.learn-quote::before { content: '“'; }
+.learn-quote::after { content: '”'; }
+.learn-hint { color: var(--learn-ink-3); font-size: 11px; }
+.learn-empty { margin: 0; color: var(--learn-ink-3); }
+
+.learn-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.learn-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.learn-tools [data-slot='toolbar-separator'] { width: 1px; height: 18px; margin: 0 6px; background: var(--learn-line-strong); }
+.learn-methods,
+.learn-zoomstyle { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--learn-surface-2); }
+.learn:not([data-manual]) .learn-zoomstyle { display: none; }
+
+.learn-btn {
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--learn-ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.learn-btn:hover { background: var(--learn-surface-2); color: var(--learn-ink); }
+.learn-btn:focus-visible { outline: 2px solid var(--learn-c0); outline-offset: 1px; }
+.learn-btn[data-pressed] { background: var(--learn-ink); color: var(--learn-surface); }
+.learn-reveal { margin-top: 10px; box-shadow: inset 0 0 0 1px var(--learn-line-strong); }
+
+.learn-link { padding: 0; border: 0; background: none; color: var(--learn-ink-3); font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.learn-about [data-slot='collapsible-panel'] ul { margin: 8px 0 0; padding-left: 18px; color: var(--learn-ink-2); font-size: 12px; }
+
+.learn[data-layout='hybrid'] {
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  margin-inline: auto;
+  width: min(1180px, calc(100vw - 28px));
+  display: grid;
+  gap: 10px;
+  padding: 12px var(--learn-pad);
+  border-radius: 16px;
+}
+
+.learn[data-layout='hybrid'] { width: min(980px, calc(100vw - 28px)); gap: 8px; padding: 10px 12px; }
+.learn[data-layout='hybrid'] .learn-body { display: contents; }
+.learn[data-layout='hybrid'] .learn-explain {
+  position: fixed;
+  z-index: 41;
+  right: 20px;
+  bottom: calc(var(--learn-dock-h, 0px) + 4px);
+  width: 336px;
+  max-height: min(420px, calc(100vh - var(--learn-dock-h, 0px) - 24px));
+  overflow: auto;
+  padding: 16px 18px 14px;
+  border-radius: 16px;
+  background: var(--learn-surface);
+  box-shadow: 0 0 0 1px var(--learn-line-strong), var(--learn-shadow);
+}
+.learn[data-layout='hybrid'] .learn-explain[data-anchored] { top: 0; left: 0; right: auto; bottom: auto; translate: var(--learn-card-x) var(--learn-card-y); }
+html[data-learn-motion='smooth'] .learn[data-layout='hybrid'] .learn-explain[data-anchored] { transition: translate 420ms cubic-bezier(0.22, 0.7, 0, 1); }
+.learn[data-layout='hybrid']:not([data-has-steps]) .learn-explain { display: none; }
+.learn[data-layout='hybrid'] .learn-change-values { font-size: 20px; }
+
+/* No clear space beside the evidence: the explanation docks into the strip, which reserves its room. */
+.learn[data-layout='hybrid'][data-card-docked] .learn-explain {
+  position: static;
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 2px 4px 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  translate: none;
+}
+
+html[data-learn] body { padding-bottom: var(--learn-dock-h, 0px); }
+html[data-learn] { scroll-padding-bottom: var(--learn-dock-h, 0px); }
+
+@media (max-width: 600px) {
+  .learn[data-layout] {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    translate: none;
+    width: auto;
+    max-height: 46vh;
+    overflow: auto;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0;
+  }
+
+  .learn[data-layout] .learn-explain { display: block; }
+  .learn[data-layout='hybrid'] .learn-explain { position: static; width: auto; max-height: none; overflow: visible; padding: 0; border-radius: 0; background: none; box-shadow: none; translate: none; }
+  .learn-change-values { font-size: 19px; }
+  .learn-row { grid-template-columns: 80px minmax(0, 1fr); }
+  .learn-btn { height: 36px; }
+  .learn-step { height: 36px; }
+  .learn-lens { width: 200px; }
+  .learn-lens-view { height: 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-learn-stage],
+  .learn,
+  .learn-explain { transition: none !important; }
+}
+
+@media (forced-colors: active) {
+  .learn-mark.is-framed { outline: 3px solid Highlight; box-shadow: none; }
+  .learn-mark.is-tinted { background: none; outline: 3px dashed Highlight; }
+  .learn-tag, .learn-lens, .learn { border: 1px solid CanvasText; }
+  .learn-tag-index { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .learn-step[data-selected] { outline: 2px solid Highlight; }
+}
+
+.learn[data-layout='hybrid'][data-card-docked] .learn-explain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 32px; }
+.learn[data-card-docked] .learn-heading,
+.learn[data-card-docked] .learn-changes,
+.learn[data-card-docked] .learn-what,
+.learn[data-card-docked] .learn-related,
+.learn[data-card-docked] .learn-reveal { grid-column: 1; }
+.learn[data-card-docked] .learn-essentials { grid-column: 2; grid-row: 1 / span 3; align-content: start; }
+.learn[data-card-docked] .learn-more { grid-column: 2; }
+
+@media (max-width: 600px) {
+  .learn[data-layout] .learn-explain { display: block; }
+}
+
+@media (max-width: 600px) {
+  .learn[data-layout] .learn-steps { order: 0; }
+  .learn[data-layout] .learn-body { display: flex; flex-direction: column; gap: 10px; }
+  .learn-tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .learn-foot { position: sticky; bottom: calc(-12px - env(safe-area-inset-bottom)); margin: 0 -14px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); background: var(--learn-surface); box-shadow: 0 -1px 0 var(--learn-line); }
+}
+
+/* A number pin on the frame's corner: small enough to leave the control's label and value readable. */
+.learn-tag.is-pin { height: auto; padding: 2px; border-radius: 11px; gap: 0; }
+.learn-tag.is-pin .learn-tag-text { display: none; }
+
+@media (max-width: 600px) {
+  .learn[data-layout] .learn-body > *, .learn-foot > * { min-width: 0; }
+  .learn-steps { max-width: 100%; }
+  .learn-tools > * { flex: none; }
+  .learn-row dd { overflow-wrap: anywhere; }
+}
+
+/* At 390 px the sheet is exactly the viewport wide: the step list scrolls sideways inside it instead
+   of widening every row (which cut the agent's reason and the listening note at the right edge). */
+@media (max-width: 600px) {
+  .learn[data-layout] { grid-template-columns: minmax(0, 1fr); }
+  .learn[data-layout] > *, .learn[data-layout] .learn-explain > * { min-width: 0; max-width: 100%; }
+  .learn[data-layout] .learn-steps { overflow-x: auto; scrollbar-width: none; }
+}
+@media (max-width: 600px) {
+  /* Studio buttons are positioned, so the sticky foot needs its own layer to stay above scrolled text. */
+  .learn-foot { z-index: 2; }
+  .learn-tools > *, .learn-tools button { white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .learn[data-layout] .learn-body { padding-bottom: 10px; }
+}
+@media (max-width: 600px) {
+  /* In the sheet the explanation is a flex item, where a z-index would lift it over the sticky foot. */
+  .learn[data-layout] .learn-explain { z-index: auto; }
+  .learn-tools { flex-wrap: wrap; overflow-x: visible; }
+}
+
+/* A control that is out of view gets an edge marker that names it and points the way. */
+html[data-learn] .learn-tag[data-away] .learn-tag-text { display: inline; }
+html[data-learn] .learn-tag[data-away] { padding-right: 8px; }
+.learn-tag[data-away='right']::after, .learn-tag[data-away='down']::after { font-weight: 700; }
+.learn-tag[data-away='right']::after { content: '→' / ''; }
+.learn-tag[data-away='down']::after { content: '↓' / ''; }
+.learn-tag[data-away='left']::before { content: '←' / ''; font-weight: 700; padding-left: 4px; }
+.learn-tag[data-away='up']::after { content: '↑' / ''; font-weight: 700; }
+@media (max-width: 600px) {
+  /* Two short rows in the sheet's foot: step navigation first, then how marks are drawn. */
+  .learn-tools { gap: 2px 0; }
+  .learn-tools .learn-btn { padding: 0 9px; }
+  .learn-tools [data-slot='toolbar-separator'] { flex-basis: 100%; height: 0; margin: 0; background: none; }
+  .learn-foot .learn-about { margin-top: 0; }
+  .learn[data-layout] > .learn-foot { max-width: none; }
+}
+
+/* Until Studio shows the step's change, the card points at nothing. */
+@media (min-width: 601px) {
+  .learn[data-waiting]:not([data-unshown]) .learn-explain { visibility: hidden; }
+}
+
+/* On a phone the explanation scrolls in its own box between the steps and the foot, so no line sits
+   half hidden behind the foot's buttons; a fade at its lower edge says there is more to read. */
+@media (max-width: 600px) {
+  .learn[data-layout] { display: flex; flex-direction: column; overflow: auto; }
+  .learn[data-layout] > .learn-head, .learn[data-layout] .learn-steps, .learn[data-layout] > .learn-foot { flex: none; }
+  /* The explanation keeps a few lines; a taller foot (the open coverage list) scrolls the sheet instead. */
+  .learn[data-layout] .learn-body { flex: 1 1 auto; min-height: min(9.5rem, 18vh); padding-bottom: 0; }
+  .learn[data-layout='hybrid'] .learn-explain { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scrollbar-width: thin; padding-right: 10px; }
+  .learn[data-layout] .learn-explain[data-more] { mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+  .learn-foot { position: static; padding-bottom: 0; }
+}

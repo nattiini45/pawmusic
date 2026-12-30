@@ -1,0 +1,40 @@
+/* Effect chain editor and agent change review. Uses the --mcode-* custom properties from studio.css. */
+
+.fxedit-toolbar { align-items: center; gap: 6px; }
+.fxedit-toolbar-label { font-size: 12px; color: var(--mcode-text-muted); min-width: 40px; }
+.fxedit-group .fxedit-select { min-width: 0; flex: 1 1 110px; min-height: 28px; font-size: 12px; padding: 0 6px; }
+
+.fxedit-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fxedit-stage { border: 1px solid var(--mcode-border); border-radius: 8px; padding: 8px; background: var(--mcode-surface-muted); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.fxedit-stage.bypassed { border-style: dashed; opacity: 0.7; }
+.fxedit-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.fxedit-title { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 13px; font-weight: 500; color: var(--mcode-text); }
+.fxedit-index { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--mcode-text-subtle); }
+.fxedit-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fxedit-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.fxedit-actions .btn.small { padding: 0 8px; }
+.fxedit-actions .btn[aria-pressed='true'] { color: var(--mcode-warning-text); border-color: var(--mcode-warning-text); }
+
+.fxedit-params { display: flex; flex-direction: column; gap: 4px; }
+.fxedit-param { display: grid; grid-template-columns: minmax(0, 104px) minmax(0, 1fr) auto; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--mcode-text-muted); min-width: 0; }
+.fxedit-param-name { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fxedit-param input[type='range'] { width: 100%; min-width: 0; margin: 0; accent-color: var(--mcode-accent); }
+.fxedit-param output { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--mcode-text); min-width: 44px; text-align: right; }
+.fxedit-param.fxedit-param-bool { grid-template-columns: minmax(0, 1fr) auto; }
+.fxedit-param.fxedit-param-bool input[type='checkbox'] { accent-color: var(--mcode-accent); margin: 0; }
+.fxedit-param.fxedit-param-wide { grid-template-columns: minmax(0, 104px) minmax(0, 1fr); }
+.fxedit-param.fxedit-param-wide select,
+.fxedit-param.fxedit-param-wide input[type='text'] { width: 100%; min-width: 0; min-height: 26px; font-size: 12px; padding: 0 6px; }
+
+.fx-review { border: 1px solid var(--mcode-warning-text); border-radius: 8px; padding: 10px; background: var(--mcode-surface-muted); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fx-review-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.fx-review-chain { font-size: 12px; line-height: 16px; color: var(--mcode-text); overflow-wrap: anywhere; }
+.fxedit-chain-label { color: var(--mcode-text-muted); }
+.fx-review-row { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; border-top: 1px solid var(--mcode-border); }
+.fx-review-row-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.fx-diff { overflow-wrap: anywhere; }
+
+.fx-review-dialog { width: min(560px, 94vw); max-height: 86vh; overflow: auto; }
+.fx-review-dialog[open] { display: flex; flex-direction: column; gap: 10px; }
+.fx-review-dialog:not([open]) { display: none; }
+.fx-review-dialog .dialog-actions { margin-top: 4px; }

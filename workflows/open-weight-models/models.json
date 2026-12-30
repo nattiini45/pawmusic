@@ -1,0 +1,48 @@
+{
+  "workflow": "pawmusic-interval-exercise",
+  "purpose": "Optional local integrations for a new instrumental test exercise.",
+  "storage": "Input recipes only. External runtimes and weights must be supplied separately.",
+  "models": [
+    {
+      "name": "ACE Music V1 Flash",
+      "role": "music generation",
+      "version": "v0.1.0",
+      "repository": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "huggingface": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+      "revision": "5d871e92f030e22ff9f2f8b1c61c78ffc7de6549",
+      "release_asset": {
+        "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/download/v0.1.0/acemusic-linux-x86_64.tar.gz",
+        "sha256": "659076e33e4ad7165b4901320e794340a2f17c755e39a615d8f9533a46db069f"
+      },
+      "precision": "bf16"
+    },
+    {
+      "name": "YuE2-RS-FTW-4.6B",
+      "role": "music generation",
+      "huggingface": "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B",
+      "revision": "fd16c31b35e210f4f031191b7fa5ced7b9109826",
+      "file": "YuE2-RS-FTW-4.6B-BF16.gguf",
+      "url": "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/resolve/fd16c31b35e210f4f031191b7fa5ced7b9109826/YuE2-RS-FTW-4.6B-BF16.gguf",
+      "sha256": "9cc8ee351c25691dcdadb00463213c19778b95955d7fa9ce81c70482710792ab"
+    },
+    {
+      "name": "YuE2-VAE-RS-x3",
+      "role": "autoencoder for YuE2",
+      "huggingface": "https://huggingface.co/goldhub/YuE2-VAE-RS-x3",
+      "revision": "69c976369ded9aec563f871eb364af3f678f2105",
+      "file": "YuE2-VAE-RS-x3_v1-F32.gguf",
+      "url": "https://huggingface.co/goldhub/YuE2-VAE-RS-x3/resolve/69c976369ded9aec563f871eb364af3f678f2105/VAE-RS/YuE2-VAE-RS-x3_v1-F32.gguf",
+      "sha256": "368a91278f0b25e67bc14b1a894f9e8c341c5fccb70afa880fbc1de6afdb4959"
+    },
+    {
+      "name": "Ruach Studio",
+      "role": "YuE2 synthesis runtime",
+      "version": "2.1.2",
+      "repository": "https://github.com/igrbible/Ruach_Studio",
+      "release_asset": {
+        "url": "https://github.com/igrbible/Ruach_Studio/releases/download/v2.1.2/Ruach_Studio-2.1.2.tar.gz",
+        "sha256": "188027665f331b4227c0e71a9a62bec208dddf90a82d034b94ea04ae91528cc9"
+      }
+    }
+  ]
+}

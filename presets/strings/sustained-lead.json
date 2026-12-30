@@ -1,0 +1,13 @@
+{
+  "name": "sustained-lead",
+  "instrument": "modelled",
+  "tuning": "guitar",
+  "about": "Good for: single-note solos with long notes, bends, hammer-ons and slides, usually into drive and an amp. Not for: a natural acoustic-like clean tone.",
+  "settings": {
+    "sustain": 2.0,
+    "pickup_position": 0.2,
+    "tone_hz": 3400,
+    "ring": 0.3,
+    "sympathy": 0.1
+  }
+}

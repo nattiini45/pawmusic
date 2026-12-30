@@ -1,0 +1,30 @@
+/* Returns, return strips and the routing matrix. Colours come from the --mcode-* theme tokens. */
+.strip.ret .route-main,
+.routing .route-main { display: flex; align-items: center; justify-content: center; height: 24px; padding: 0 3px; border-radius: 5px; border: 1px solid var(--mcode-border); background: var(--mcode-bg-secondary); font-size: 9px; white-space: nowrap; }
+.routing { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.route-sub { font-size: 8.5px; line-height: 10px; color: var(--mcode-text-subtle); text-align: center; }
+
+.mixer-routing-view { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr); gap: 12px; align-items: start; min-width: 0; }
+.routing-sec { background: var(--mcode-surface); border: 1px solid var(--mcode-border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.routing-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.routing-head h3 { margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; }
+
+.mixer-routing-view select { min-height: 24px; height: 26px; padding: 0 6px; border-radius: 6px; font-size: 11px; min-width: 0; max-width: 100%; }
+.routing-cell { width: 72px; min-width: 56px; height: 24px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--mcode-border); background: var(--mcode-bg-secondary); color: var(--mcode-text); font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1; text-align: right; }
+.routing-cell::placeholder { color: var(--mcode-text-subtle); }
+.routing-cell:disabled { opacity: 0.45; cursor: default; }
+.routing-cell:focus-visible,
+.return-name:focus-visible { outline: 2px solid var(--mcode-accent); outline-offset: 1px; }
+.routing-matrix th[scope='row'],
+.routing-returns th[scope='row'] { color: var(--mcode-text); font-weight: 500; }
+.routing-matrix td,
+.routing-matrix th { vertical-align: middle; }
+.routing-returns td { vertical-align: middle; }
+
+.return-name { width: 150px; height: 26px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--mcode-border); background: var(--mcode-surface); color: var(--mcode-text); font-family: inherit; font-size: 11px; line-height: 1; }
+.return-name::placeholder { color: var(--mcode-text-subtle); }
+.return-add { align-items: center; }
+
+@media (max-width: 1100px) {
+  .mixer-routing-view { grid-template-columns: minmax(0, 1fr); }
+}

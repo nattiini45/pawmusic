@@ -1,0 +1,13 @@
+{
+  "name": "tight-muted",
+  "instrument": "modelled",
+  "tuning": "guitar",
+  "about": "Good for: fast palm-muted riffs and chugs that must stay separate, clean or into an amp. Not for: anything that should ring.",
+  "settings": {
+    "mute": 0.55,
+    "ring": 0.1,
+    "touch": 0.95,
+    "hardness": 0.65,
+    "strum_ms": 5
+  }
+}

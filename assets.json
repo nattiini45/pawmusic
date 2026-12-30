@@ -1,0 +1,58 @@
+{
+  "Tools/note_check_model.npz": {
+    "bytes": 491638,
+    "credits": "ASSETS.md",
+    "licence": "MIT",
+    "recipe": "Tools/note_check_train.py",
+    "sha256": "c06b5fb3f3cf2712a7eb187bc203dd9a74a66c0e6695ce240bfb68016a39b6d8"
+  },
+  "engine/classic-fx.wasm": {
+    "bytes": 88327,
+    "credits": "THIRD_PARTY.md",
+    "licence": "MIT + Zig/WASI/libc++ runtime",
+    "recipe": "Tools/classic/build_wasm.py",
+    "sha256": "626f505dd4429e08cb27c538db256403e39d17fc9c5716a93efe255f798ff930"
+  },
+  "engine/paw-core.wasm": {
+    "bytes": 1916742,
+    "credits": "THIRD_PARTY.md",
+    "licence": "MIT + libm + Rust runtime",
+    "recipe": "engine/build.py",
+    "sha256": "e573d6bef7726eb3d510cd980e1f022b1753adbd3ef19bc804ee2e738e6c05be"
+  },
+  "integrations/minimax-code/icon.png": {
+    "bytes": 65737,
+    "credits": "integrations/minimax-code/NOTICE.md",
+    "licence": "MIT",
+    "recipe": "Tools/studio_art.mjs",
+    "sha256": "b75d88d12331a4126e33d027a86548412cb58de14ecb58ab88ce658ad88dd017"
+  },
+  "integrations/minimax-code/miniapp/client/grain.png": {
+    "bytes": 37028,
+    "credits": "integrations/minimax-code/NOTICE.md",
+    "licence": "MIT",
+    "recipe": "Tools/studio_art.mjs",
+    "sha256": "55092fc5892a87d32e9739ca7d7659f69fb283aa7905fbdfcae7df1e5a6b441d"
+  },
+  "integrations/minimax-code/miniapp/node/mix_model.npz": {
+    "bytes": 169612,
+    "credits": "integrations/minimax-code/NOTICE.md",
+    "licence": "MIT (model), CC BY 3.0/4.0 and CC0 inputs",
+    "recipe": "tests/mix_model/train.py",
+    "sha256": "4f35fc3e16049db7d95cb61256bb5b41f616d2b73043b65b26951899da45cd05"
+  },
+  "tests/precision_reference.npz": {
+    "bytes": 124358,
+    "credits": "ASSETS.md",
+    "licence": "MIT",
+    "recipe": "tests/core_precision.py",
+    "sha256": "0813193f89fe5184a9bb3a05d1b700771a1d1e64351c1932a4de6c30fda6d0ee"
+  },
+  "workflows/open-weight-models/Exercise.mid": {
+    "bytes": 326,
+    "credits": "workflows/open-weight-models/README.md",
+    "licence": "MIT",
+    "recipe": "workflows/open-weight-models/exercise.py",
+    "sha256": "b5b1ceba750b0d32344d940fc9ac6a3801a90f3ea7b99faa7b7c9309815130fe"
+  }
+}

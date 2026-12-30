@@ -1,0 +1,13 @@
+{
+  "name": "modelled-bass",
+  "instrument": "modelled",
+  "tuning": "bass",
+  "about": "Good for: bass with slides, hammer-ons, five strings or another tuning, and where no bass bank is installed. Played with fingers; set style to pick for a picked line. Not for: the grain of a real recorded bass.",
+  "settings": {
+    "style": "fingers",
+    "pickup_position": 0.18,
+    "tone_hz": 2600,
+    "ring": 0.2,
+    "sympathy": 0.1
+  }
+}

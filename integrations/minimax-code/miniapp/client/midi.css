@@ -1,0 +1,159 @@
+/* Piano-roll extras: zoom bar, horizontal scrollbar and note-operation bar.
+   Colours come only from the --mcode-* custom properties in studio.css. */
+
+.roll-ops,
+.roll-zoom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--mcode-text-muted);
+}
+
+.roll-ops .btn.small,
+.roll-zoom .btn.small {
+  min-height: 24px;
+  padding: 0 8px;
+}
+
+.roll-ops input[type='number'],
+.roll-ops select {
+  font: inherit;
+  font-size: 12px;
+  min-height: 24px;
+  min-width: 0;
+  padding: 0 4px;
+  color: var(--mcode-text);
+  background: var(--mcode-surface);
+  border: 1px solid var(--mcode-border);
+  border-radius: 6px;
+}
+
+.roll-ops input[type='number'] {
+  width: 52px;
+}
+
+.roll-ops input:disabled,
+.roll-ops select:disabled {
+  opacity: 0.45;
+}
+
+.roll-zoom-label {
+  min-width: 34px;
+  text-align: right;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--mcode-text-muted);
+}
+
+.roll-scroll {
+  position: relative;
+  height: 12px;
+  margin-top: 4px;
+  background: var(--mcode-bg-secondary);
+  border: 1px solid var(--mcode-border);
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.roll-scroll:focus-visible {
+  outline: 2px solid var(--mcode-accent);
+  outline-offset: 1px;
+}
+
+.roll-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-radius: 5px;
+  background: var(--mcode-border-strong);
+  opacity: 0.45;
+  cursor: grab;
+}
+
+.roll-scroll:hover .roll-thumb,
+.roll-thumb:active {
+  opacity: 0.7;
+}
+
+.midi-review {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.midi-review[hidden] {
+  display: none;
+}
+
+.midi-review-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 1 240px;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  color: var(--mcode-text);
+  overflow-wrap: anywhere;
+}
+
+.midi-review-key {
+  flex: none;
+  width: 22px;
+  height: 9px;
+  margin-top: 5px;
+  border: 1.5px dashed var(--mcode-danger);
+}
+
+.midi-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.midi-review-actions .btn {
+  min-height: 34px;
+  padding: 6px 10px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 16px;
+}
+
+/* On a phone the two choices stack full width so a long scope stays on screen and under a thumb. */
+@media (max-width: 520px) {
+  .midi-review {
+    align-items: stretch;
+  }
+
+  .midi-review-text {
+    flex-basis: 100%;
+  }
+
+  .midi-review-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .midi-review-actions .btn {
+    width: 100%;
+    min-height: 40px;
+  }
+}

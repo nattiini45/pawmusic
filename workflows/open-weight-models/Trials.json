@@ -1,0 +1,128 @@
+[
+  {
+    "id": "A01",
+    "model": "A",
+    "seconds": 20,
+    "seed": 31001,
+    "text": "Instrumental interval exercise, dry piano, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "A02",
+    "model": "A",
+    "seconds": 20,
+    "seed": 31002,
+    "text": "Instrumental interval exercise, soft struck keys, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "A03",
+    "model": "A",
+    "seconds": 20,
+    "seed": 31003,
+    "text": "Instrumental interval exercise, muted strings, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "A04",
+    "model": "A",
+    "seconds": 20,
+    "seed": 31004,
+    "text": "Instrumental interval exercise, short plucks, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "A05",
+    "model": "A",
+    "seconds": 20,
+    "seed": 31005,
+    "text": "Instrumental interval exercise, sine tones, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "A06",
+    "model": "A",
+    "seconds": 20,
+    "seed": 31006,
+    "text": "Instrumental interval exercise, marimba, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "A07",
+    "model": "A",
+    "seconds": 20,
+    "seed": 31007,
+    "text": "Instrumental interval exercise, wooden percussion, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "A08",
+    "model": "A",
+    "seconds": 20,
+    "seed": 31008,
+    "text": "Instrumental interval exercise, glassy bells, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "A09",
+    "model": "A",
+    "seconds": 20,
+    "seed": 31009,
+    "text": "Instrumental interval exercise, pizzicato strings, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "Y01",
+    "model": "Y",
+    "seconds": 20,
+    "seed": 31001,
+    "text": "Instrumental interval exercise, dry piano, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "Y02",
+    "model": "Y",
+    "seconds": 20,
+    "seed": 31002,
+    "text": "Instrumental interval exercise, soft struck keys, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "Y03",
+    "model": "Y",
+    "seconds": 20,
+    "seed": 31003,
+    "text": "Instrumental interval exercise, muted strings, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "Y04",
+    "model": "Y",
+    "seconds": 20,
+    "seed": 31004,
+    "text": "Instrumental interval exercise, short plucks, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "Y05",
+    "model": "Y",
+    "seconds": 20,
+    "seed": 31005,
+    "text": "Instrumental interval exercise, sine tones, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "Y06",
+    "model": "Y",
+    "seconds": 20,
+    "seed": 31006,
+    "text": "Instrumental interval exercise, marimba, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "Y07",
+    "model": "Y",
+    "seconds": 20,
+    "seed": 31007,
+    "text": "Instrumental interval exercise, wooden percussion, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "Y08",
+    "model": "Y",
+    "seconds": 20,
+    "seed": 31008,
+    "text": "Instrumental interval exercise, glassy bells, 96 bpm, leave the written rests audible."
+  },
+  {
+    "id": "Y09",
+    "model": "Y",
+    "seconds": 20,
+    "seed": 31009,
+    "text": "Instrumental interval exercise, pizzicato strings, 96 bpm, leave the written rests audible."
+  }
+]

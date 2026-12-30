@@ -1,0 +1,165 @@
+/* The shelf beside the song, the search, and a machine in the Channel. */
+.topbar { grid-template-columns: minmax(0, 1fr) auto auto; }
+.btn.find-open { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; height: 32px; min-height: 32px; padding: 0 10px; font-size: 13px; color: var(--mcode-text-muted); white-space: nowrap; }
+.find-open span { overflow: hidden; text-overflow: ellipsis; }
+.find-short { display: none; }
+@media (min-width: 769px) and (max-width: 1599px) { .find-long { display: none; } .find-short { display: inline; } }
+.find-open kbd { font: 11px/16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border: 1px solid var(--mcode-border); border-radius: 4px; padding: 0 5px; }
+/* Narrower than this the song's name, the render and the size of the song need the whole line, so the status moves up beside the Studio's name. */
+@media (min-width: 769px) and (max-width: 1599px) {
+  .topbar .brand-text { position: relative; }
+  .topbar .song-pick .status { position: absolute; top: -1px; left: 128px; right: 0; margin: 0; }
+}
+@media (min-width: 1600px) { .topbar .song-pick .song-field { flex-shrink: 0; } .topbar .song-pick .status { flex: 1 1 0; } }
+/* Here the search and Export audio leave no room for the branch and commit beside the song, so they go up with the status. */
+@media (min-width: 1181px) and (max-width: 1439px) {
+  .topbar { gap: 10px; }
+  .topbar .song-pick .song-version { position: absolute; top: -1px; left: 128px; max-width: 96px; line-height: 16px; }
+  .topbar .song-pick .status { left: 232px; }
+}
+@media (min-width: 769px) { .topbar .song-pick #song { max-width: min(360px, 100%); } }
+/* At the narrowest three-column width the song's name also needs the air between the buttons. */
+@media (min-width: 1181px) and (max-width: 1279px) {
+  .find-open kbd { display: none; }
+  .topbar .top-actions .btn:not(.icon-btn, #snapshot-open) { padding: 0 6px; }
+  .topbar .top-actions .tool-sep { margin: 0 2px; }
+}
+@media (min-width: 769px) and (max-width: 1180px) {
+  .topbar .top-actions { grid-column: 1 / -1; justify-content: flex-end; }
+}
+
+.deck { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 12px; align-items: start; }
+.deck[hidden] { display: none; }
+.deck.shelf-folded { grid-template-columns: 56px minmax(0, 1fr); }
+.deck-body { min-width: 0; }
+@media (min-width: 1181px) and (max-width: 1439px) { .deck .workspace { grid-template-columns: minmax(0, 1fr) 420px; } }
+@media (min-width: 1440px) and (max-width: 1599px) { .deck .workspace { grid-template-columns: minmax(0, 1fr) 500px; } }
+
+.panel.shelf { min-width: 0; position: sticky; top: calc(8px + var(--pm-transport-h, 104px) + 8px); max-height: calc(100vh - 150px); overflow: hidden; padding: 12px 10px; display: flex; flex-direction: column; gap: 10px; }
+.panel.shelf .shelf-body, .panel.shelf ui-tabs { display: flex; flex-direction: column; min-height: 0; }
+.panel.shelf .shelf-results, .panel.shelf ui-tabs-panel { min-height: 0; overflow: hidden auto; scrollbar-width: thin; }
+.panel.shelf.folded { padding: 8px 6px; align-items: center; }
+.shelf .btn.shelf-unfold { padding: 8px 4px; writing-mode: vertical-rl; min-height: 76px; }
+.shelf-head { display: flex; align-items: center; justify-content: space-between; }
+.shelf-head h2 { font-size: 10.5px; line-height: 16px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; color: var(--pm-head); }
+.shelf-head .shelf-fold .ic { transform: rotate(90deg); }
+.shelf [hidden], .shelf-sheet [hidden] { display: none; }
+.shelf-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.shelf-search { width: 100%; min-height: 34px; padding: 0 10px; border-radius: 8px; font: inherit; font-size: 12.5px; background-color: var(--pm-field); border: 1px solid var(--pm-field-rim); box-shadow: var(--pm-field-shadow); color: var(--mcode-text); }
+.shelf-search:focus-visible { outline: 2px solid var(--pm-focus); outline-offset: 1px; }
+.shelf-body ui-tabs { display: block; }
+.shelf-body ui-tabs-list { display: flex; justify-content: space-between; border-bottom: 1px solid var(--pm-hairline); margin-bottom: 10px; }
+.shelf-body ui-tabs-tab button { font: inherit; font-size: 11.5px; min-height: 30px; padding: 4px 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--mcode-text-muted); cursor: pointer; }
+.shelf-body ui-tabs-tab button[aria-selected='true'] { color: var(--mcode-text); border-bottom-color: var(--mcode-text); font-weight: 650; }
+.shelf-body ui-tabs-panel { display: flex; flex-direction: column; gap: 12px; }
+.shelf-body ui-tabs-panel[hidden] { display: none; }
+.shelf-group h3 { font-size: 12px; font-weight: 700; margin: 0 0 6px; }
+.shelf-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.shelf-tile { font: inherit; display: flex; flex-direction: column; min-width: 0; padding: 0; text-align: left; border: 1px solid var(--pm-ctl-edge); border-radius: 10px; overflow: hidden; background: var(--pm-key); color: var(--mcode-text); cursor: grab; }
+.shelf-art { display: block; aspect-ratio: 15 / 8; }
+.shelf-art svg, .machine-art svg { display: block; width: 100%; height: 100%; }
+.shelf-cap { display: block; padding: 6px 8px 8px; }
+.shelf-cap b { display: block; font-size: 13px; line-height: 16px; }
+.shelf-cap small { display: block; font-size: 11px; line-height: 13px; color: var(--mcode-text-muted); }
+.shelf-list { display: flex; flex-direction: column; }
+.shelf-row { font: inherit; display: block; width: 100%; min-height: 36px; padding: 3px 8px; text-align: left; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--mcode-text); cursor: grab; }
+.shelf-row b { display: block; font-size: 13px; line-height: 17px; font-weight: 600; }
+.shelf-row small { display: block; font-size: 11px; line-height: 13px; color: var(--mcode-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shelf-row:hover, .shelf-row[aria-expanded='true'] { background: color-mix(in srgb, var(--mcode-text) 7%, transparent); border-color: var(--pm-hairline); }
+.shelf-row.missing b { color: var(--mcode-text-muted); }
+.shelf-tile:focus-visible, .shelf-row:focus-visible, .shelf-body ui-tabs-tab button:focus-visible { outline: 2px solid var(--pm-focus); outline-offset: 1px; }
+.shelf-tile[aria-expanded='true'] { outline: 2px solid var(--mcode-accent); outline-offset: 1px; }
+.shelf-picked { grid-column: 1 / -1; margin: 2px 0 6px; padding: 8px 10px; border: 1px solid var(--mcode-border); border-radius: 10px; background: var(--mcode-surface-muted); }
+.shelf-picked p { margin: 0 0 6px; font-size: 12px; line-height: 16px; }
+.shelf-picked .row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.drop-new { margin-top: 6px; padding: 10px; text-align: center; font-size: 12px; color: var(--mcode-text-muted); border: 1px dashed var(--mcode-border); border-radius: var(--pm-r-xs); }
+.drop-over { outline: 2px dashed var(--mcode-accent); outline-offset: 2px; }
+
+.find-dialog { position: fixed; z-index: 80; top: 12vh; left: 50%; transform: translateX(-50%); width: min(580px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--pm-rim-side); border-top-color: var(--pm-rim-top); border-radius: 16px; background: var(--pm-sheen), var(--pm-glass-bright-solid); color: var(--mcode-text); box-shadow: var(--mcode-shadow); }
+.find-dialog[hidden] { display: none; }
+.find-dialog ui-command { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.find-dialog input { width: 100%; min-height: 40px; font-size: 16px; }
+.find-dialog ui-command-list { display: block; max-height: min(52vh, 420px); overflow-y: auto; }
+.find-dialog ui-command-group { display: block; }
+.find-dialog ui-command-group-label { display: block; padding: 8px 10px 4px; font-size: 10.5px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; color: var(--pm-head); }
+.find-dialog ui-command-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 2px 10px; border-radius: 10px; cursor: pointer; }
+.find-dialog ui-command-item[hidden] { display: none; }
+.find-dialog ui-command-item[data-highlighted] { background: var(--pm-metal-crown), var(--pm-metal-accent); color: #fff; }
+.find-name { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.find-does { font-size: 11px; opacity: 0.75; text-align: right; }
+.find-close { align-self: flex-end; }
+
+.paw .machine { display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid var(--pm-sel-rim); border-radius: var(--pm-r-md); background: var(--ch-card); }
+.machine-head { display: flex; align-items: center; gap: 12px; }
+.machine-art { width: 84px; height: 45px; flex: none; border-radius: 8px; overflow: hidden; }
+.machine-title { flex: 1; min-width: 0; }
+.machine-title h3 { font-size: 18px; line-height: 22px; font-weight: 700; }
+.paw .machine-title p { font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.machine-title p { margin: 0; font-size: 12px; }
+.machine-starts { display: flex; flex-direction: column; gap: 4px; }
+/* The list of sounds behind a machine or a tool */
+.sounds { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.paw .sounds-now { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 40px; padding: 4px 10px; text-align: left; border-radius: 9px; background: var(--pm-key); border: 1px solid var(--pm-key-rim); color: var(--pm-key-ink); }
+.sounds-now[aria-expanded='true'] .ic { transform: rotate(180deg); }
+.sounds-text { display: flex; flex-direction: column; min-width: 0; }
+.sounds-text b { font-size: 13px; line-height: 17px; font-weight: 700; }
+.sounds-text small { font-size: 11px; line-height: 14px; opacity: 0.75; }
+.sounds-list, .sounds-list ui-listbox-group { display: block; }
+.sounds-list ui-listbox-group-label { display: block; padding: 8px 10px 2px; font-size: 10.5px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; color: var(--pm-head); }
+.sounds-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 3px 10px; border-radius: 10px; cursor: pointer; }
+.sounds-item:hover { background: var(--pm-plane); }
+.sounds-item[data-disabled] { opacity: 0.5; cursor: default; }
+.sounds-item[aria-selected='true'] { background: var(--pm-metal-crown), var(--pm-metal-accent); color: #fff; }
+.sounds-star .ic { fill: currentColor; }
+.sounds-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.paw .sounds-start { display: inline-flex; align-items: center; gap: 6px; }
+.paw .sounds-start .ic { width: 14px; height: 14px; }
+.paw .sounds-start[aria-pressed='true'] .ic { fill: currentColor; }
+.paw .sounds-start[aria-pressed='true'] { background: var(--pm-plane); box-shadow: 0 0 0 1px var(--pm-plane-rim); }
+.machine-main .ctl-top, .machine-part .ctl-top { display: flex; justify-content: space-between; }
+.machine-main .ctl-label { font-size: 13px; font-weight: 700; }
+.machine-value { font-size: 18px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.paw .fader.machine-big ui-slider-control { height: 44px; }
+.paw .fader.machine-big ui-slider-track { height: 10px; border-radius: 5px; }
+.paw .fader.machine-big ui-slider-thumb { width: 24px; height: 38px; }
+.machine-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 16px; }
+.machine-acts { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.machine-tools { display: flex; flex-direction: column; gap: 6px; }
+
+.shelf-phone-add { display: none; }
+@media (max-width: 768px) {
+  /* Neither button may add a row: Find sits beside the Studio's name and Export audio beside Edit and Follow. */
+  .topbar { grid-template-columns: minmax(0, 1fr); position: relative; }
+  .btn.find-open { position: absolute; top: -9px; right: 0; min-height: 24px; height: 24px; padding: 0 12px; }
+  .find-long, .find-open kbd { display: none; }
+  .find-short { display: inline; }
+  .topbar .top-actions #export-audio { order: -2; }
+  .topbar .top-actions .fv-switch-home { flex: 1 1 calc(100% - 100px); }
+  .deck:not([hidden]) { display: block; }
+  .panel.shelf, .drop-new { display: none; }
+  .app { padding-bottom: 84px; }
+  .shelf-phone-add { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20; justify-content: center; align-items: center; min-height: 48px; font-size: 15px; }
+  .deck[hidden] ~ .shelf-phone-add, .shelf-phone-add[hidden] { display: none; }
+  .shelf-row { min-height: 44px; }
+  .find-dialog { top: 8px; }
+}
+
+@media (forced-colors: active) {
+  .shelf-tile, .shelf-row, .find-dialog, .paw .machine { border-color: CanvasText; }
+  .find-dialog ui-command-item[data-highlighted] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+.machine-switches { display: flex; flex-wrap: wrap; gap: 6px; }
+.paw .tg.machine-switch > button { display: inline-flex; align-items: center; gap: 7px; width: auto; height: 30px; padding: 0 12px; border-radius: 999px; border-color: var(--pm-ctl-edge); background: transparent; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.paw .tg.machine-switch > button::before { content: ''; width: 8px; height: 8px; flex: none; border-radius: 50%; border: 1px solid currentColor; }
+.paw .tg.machine-switch > button[aria-pressed='true'] { color: #fff; border-color: transparent; background: var(--pm-metal-crown), var(--pm-metal-accent); box-shadow: var(--pm-metal-rim); }
+.paw .tg.machine-switch > button[aria-pressed='true']::before { background: currentColor; }
+.machine-part small { font-size: 11px; line-height: 14px; }
+.machine-note { margin: 0; font-size: 12px; }
+.machine-listen { display: flex; align-items: center; gap: 10px; }
+.machine-listen small { font-size: 11px; line-height: 14px; }
+.face-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.face-row { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+.face-row .face-name { font-weight: 600; font-size: 13px; }
+.face-row small { flex: 1; font-size: 11px; }
+.face-starts { display: flex; flex-wrap: wrap; gap: 6px; }

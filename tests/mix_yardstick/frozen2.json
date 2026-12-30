@@ -1,0 +1,20 @@
+{
+ "sounds.py": "eb1abee94d6391c5",
+ "generate.py": "4f971bf37eaf8942",
+ "score.py": "19d3022721203f61",
+ "generate2.py": "c826e7b20ba4838a",
+ "material.py": "3145608666653c43",
+ "scores.py": "62cff92102ab15ef",
+ "fetch.py": "7e8362ef88bde907",
+ "fetch2.py": "1d4595a6546186b5",
+ "splits": {
+  "dev2": [
+   20000,
+   20160
+  ],
+  "held2": [
+   31000,
+   31100
+  ]
+ }
+}

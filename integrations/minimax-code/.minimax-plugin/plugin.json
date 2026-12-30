@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "name": "pawmusic",
+  "displayName": "pawmusic Studio",
+  "version": "0.6.1",
+  "description": "A small DAW for pawmusic songs inside MiniMax Code: live mixer, editable MIDI, local or Colab generation, and a journal the agent can learn from.",
+  "author": "@nattiini45 (and contributors)",
+  "icon": "icon.png",
+  "category": "Studio",
+  "exampleQueries": [
+    "Open pawmusic Studio and play my song",
+    "Generate a bass line for this song and add it as a MIDI track",
+    "What did I change in the studio since your last turn?"
+  ],
+  "apps": [],
+  "mcpServers": [
+    "pawmusic.mcp.json"
+  ],
+  "skills": [
+    "skills/pawmusic-studio/SKILL.md"
+  ]
+}

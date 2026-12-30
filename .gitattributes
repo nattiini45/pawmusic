@@ -1,0 +1,9 @@
+* text=auto eol=lf
+setup.cmd text eol=crlf
+*.wasm binary
+*.npz binary
+*.png binary
+*.mid binary
+# Preserve the publishers' final blank lines in these unmodified notices.
+licences/studio/CC-BY-4.0.txt whitespace=-blank-at-eof
+licences/wasm/wasi-APACHE-LLVM.txt whitespace=-blank-at-eof

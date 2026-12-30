@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "pawmusic": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./miniapp/node/pawmusic-mcp.mjs"
+      ],
+      "env": {},
+      "description": "Read and edit pawmusic songs for the pawmusic Studio Mini App.",
+      "timeout": 1920000
+    }
+  }
+}

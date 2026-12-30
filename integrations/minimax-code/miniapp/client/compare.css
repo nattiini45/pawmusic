@@ -1,0 +1,352 @@
+/* Compare versions (D9): three aligned columns A | B | C under one shared transport.
+   Glass sits only on the dialog, column rails, selector and transport. Waveform beds stay opaque.
+   Uses the --pm-* glass tokens when studio.css provides them and falls back to the --mcode-* tokens. */
+
+.dialog.cmp-dialog {
+  --cmp-glass: var(--pm-glass-high, var(--mcode-surface));
+  --cmp-glass-low: var(--pm-glass-low, var(--mcode-surface-muted));
+  --cmp-rim: var(--pm-rim-side, var(--mcode-border));
+  --cmp-rim-top: var(--pm-rim-top, var(--mcode-border));
+  --cmp-line: var(--pm-hairline, var(--mcode-border));
+  --cmp-bed: var(--pm-bed, var(--mcode-surface-muted));
+  --cmp-bed-rim: var(--pm-bed-rim, var(--mcode-border));
+  --cmp-on: var(--mcode-accent);
+  --cmp-wave: color-mix(in srgb, var(--mcode-text-muted) 70%, transparent);
+  --cmp-wave-mix: var(--mcode-accent);
+  --cmp-head: var(--mcode-text);
+  --cmp-r: var(--pm-r-md, 12px);
+  --cmp-r-sm: var(--pm-r-sm, 8px);
+  width: min(1480px, 98vw);
+  max-width: none;
+  max-height: 94vh;
+  padding: 0;
+  overflow: auto;
+  background: var(--pm-sheen, none), var(--cmp-glass);
+  border: 1px solid var(--cmp-rim);
+  border-top-color: var(--cmp-rim-top);
+  border-radius: var(--pm-r-lg, 16px);
+  box-shadow: var(--pm-lift-float, var(--mcode-shadow));
+  backdrop-filter: blur(var(--pm-blur, 0px)) saturate(1.2);
+  font-family: var(--pm-font-ui, inherit);
+}
+.dialog.cmp-dialog::backdrop { background: var(--pm-scrim, rgb(0 0 0 / 35%)); }
+.cmp-root { display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 0; }
+.cmp-dialog .num, .cmp-dialog output, .cmp-ruler span { font-family: var(--pm-font-num, inherit); font-variant-numeric: tabular-nums; }
+
+.cmp-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.cmp-head h2 { margin: 0; font-size: 17px; line-height: 22px; }
+.cmp-over { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mcode-text-muted); }
+.cmp-note { font-size: 12px; color: var(--mcode-text-muted); }
+.cmp-grow { flex: 1; }
+.cmp-status { flex: 1 0 100%; margin: 0; min-height: 18px; font-size: 12px; color: var(--mcode-text-muted); }
+
+.cmp-snapform { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; padding: 10px; border-radius: var(--cmp-r-sm); background: var(--cmp-glass-low); border: 1px solid var(--cmp-line); }
+.cmp-snapform[hidden] { display: none; }
+.cmp-snapform fieldset { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; border: 0; }
+.cmp-snapform legend { font-size: 12px; color: var(--mcode-text-muted); margin-bottom: 4px; }
+.cmp-check { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+
+/* Desktop: three columns at the same bars and scale. */
+.cmp-panes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 10px; }
+.cmp-pane { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start; min-width: 0; padding: 8px; gap: 6px; border-radius: var(--cmp-r); background: var(--cmp-glass-low); border: 1px solid var(--cmp-line); }
+.cmp-pane.on { border-color: var(--cmp-on); box-shadow: 0 0 0 1px var(--cmp-on) inset; }
+.cmp-meta { display: flex; flex-direction: column; gap: 4px; min-height: 104px; }
+.cmp-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.cmp-slot { flex: 0 0 auto; width: 28px; height: 28px; border-radius: var(--cmp-r-sm); border: 1px solid var(--pm-ctl-edge, var(--mcode-border)); background: var(--cmp-bed); color: var(--mcode-text); font-weight: 700; cursor: pointer; }
+.cmp-pane.on .cmp-slot { color: var(--pm-metal-ink, var(--mcode-accent-on)); background: var(--pm-metal-crown, none), var(--pm-metal-accent, var(--mcode-accent)); border-color: transparent; }
+.cmp-pick { flex: 1; min-width: 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-mini { display: none; flex: 1; min-width: 0; font-size: 13px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cmp-context { font-size: 12px; }
+.cmp-audible { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: var(--pm-r-full, 999px); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--pm-metal-ink, var(--mcode-accent-on)); background: var(--pm-metal-accent, var(--mcode-accent)); }
+.cmp-audible[hidden] { display: none; }
+.cmp-speaker { display: inline-block; flex: 0 0 auto; width: 12px; height: 12px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6h3l4-3v10L5 10H2z'/%3E%3Cpath d='M11 5.5a3.5 3.5 0 0 1 0 5' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cmp-chips { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.cmp-chip { padding: 1px 7px; border-radius: var(--pm-r-full, 999px); font-size: 11px; border: 1px solid var(--cmp-line); color: var(--mcode-text-muted); }
+.cmp-facts { margin: 0; font-size: 12px; color: var(--mcode-text-muted); overflow-wrap: anywhere; }
+.cmp-warn { margin: 0; font-size: 12px; color: var(--mcode-warning); }
+.cmp-warn[hidden], .cmp-dialog [hidden] { display: none; }
+
+.cmp-ruler { position: relative; height: 18px; margin-left: 64px; border-bottom: 1px solid var(--cmp-line); }
+.cmp-ruler span { position: absolute; bottom: 2px; padding-left: 3px; font-size: 10px; color: var(--mcode-text-muted); border-left: 1px solid var(--cmp-line); line-height: 12px; }
+
+.cmp-lanes { --cmp-lane-h: 26px; --cmp-mix-h: 40px; --cmp-lane-gap: 3px; display: flex; flex-direction: column; gap: var(--cmp-lane-gap); }
+.cmp-lane { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 4px; align-items: center; }
+.cmp-lane-name { display: flex; align-items: center; gap: 3px; min-width: 0; font-size: 11px; color: var(--mcode-text-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cmp-lane.mix .cmp-lane-name { color: var(--mcode-text); }
+.cmp-tag { flex: 0 0 auto; font-size: 9px; font-weight: 700; padding: 0 3px; border-radius: 3px; color: var(--mcode-accent-text); border: 1px solid currentColor; }
+.cmp-bed { position: relative; height: var(--cmp-lane-h); border-radius: 4px; overflow: hidden; background: var(--cmp-bed); border: 1px solid var(--cmp-bed-rim); }
+.cmp-lane.mix .cmp-bed { height: var(--cmp-mix-h); }
+.cmp-bed canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cmp-head-line { position: absolute; inset: 0; pointer-events: none; will-change: translate; }
+.cmp-head-line::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--cmp-head); opacity: .55; }
+.cmp-pane.on .cmp-head-line::before { background: var(--cmp-on); opacity: 1; }
+.cmp-placeholder { display: grid; place-items: center; min-height: 120px; border-radius: 6px; border: 1px dashed var(--cmp-line); font-size: 12px; color: var(--mcode-text-muted); }
+.cmp-pane[data-state=failed] .cmp-facts { color: var(--mcode-danger-text, var(--mcode-danger)); }
+
+/* One shared floating transport. */
+.cmp-transport { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 -16px; padding: 10px 16px; background: var(--pm-sheen, none), var(--pm-glass-bright, var(--mcode-surface)); border-top: 1px solid var(--cmp-rim-top); backdrop-filter: blur(var(--pm-blur, 0px)) saturate(1.2); }
+.cmp-play { width: 40px; height: 40px; border-radius: var(--pm-r-full, 999px); border: 0; color: var(--pm-metal-ink, #fff); background: var(--pm-metal-crown, none), var(--pm-metal-play, #179a55); box-shadow: var(--pm-metal-rim, none); cursor: pointer; display: grid; place-items: center; }
+.cmp-play::before { content: ''; width: 14px; height: 14px; margin-left: 3px; background: currentColor; clip-path: polygon(10% 0, 100% 50%, 10% 100%); }
+.cmp-play[data-state=playing]::before { margin-left: 0; width: 12px; clip-path: none; background: linear-gradient(90deg, currentColor 0 36%, transparent 36% 64%, currentColor 64%); }
+.cmp-play:disabled { opacity: .45; cursor: default; }
+.cmp-pos { display: flex; flex-direction: column; min-width: 150px; }
+.cmp-clock { font-size: 17px; font-weight: 600; }
+.cmp-pos small { font-size: 11px; color: var(--mcode-text-muted); }
+:is(.cmp-seg, .cmp-listen, .cmp-material) { display: inline-flex; padding: 2px; gap: 2px; border-radius: var(--cmp-r-sm); background: var(--cmp-bed); border: 1px solid var(--cmp-line); }
+:is(.cmp-seg, .cmp-listen, .cmp-material) button { display: inline-flex; align-items: center; gap: 6px; min-width: 64px; padding: 5px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--mcode-text); font-weight: 600; cursor: pointer; }
+.cmp-seg .cmp-speaker { visibility: hidden; }
+:is(.cmp-seg, .cmp-listen) button[aria-pressed=true] { color: var(--pm-metal-ink, var(--mcode-accent-on)); background: var(--pm-metal-crown, none), var(--pm-metal-accent, var(--mcode-accent)); box-shadow: var(--pm-metal-rim, none); }
+.cmp-seg button[aria-pressed=true] .cmp-speaker { visibility: visible; }
+:is(.cmp-seg, .cmp-listen, .cmp-material) button:disabled { opacity: .4; cursor: default; }
+.cmp-seg kbd { font: inherit; font-size: 10px; opacity: .7; padding: 0 4px; border-radius: 3px; border: 1px solid currentColor; }
+.cmp-field { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mcode-text-muted); }
+.cmp-trim { min-width: 56px; color: var(--mcode-text); }
+.cmp-dialog :focus-visible { outline: 2px solid var(--pm-focus, var(--mcode-accent)); outline-offset: 2px; }
+
+.cmp-all { margin: 0 16px 16px; font-size: 13px; }
+.cmp-all summary { cursor: pointer; color: var(--mcode-text-muted); padding-block: 8px; }
+
+/* Narrow: the audible column at full width, the other two as synchronized mini mixes above the docked transport. */
+@media (max-width: 760px) {
+  .dialog.cmp-dialog { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .cmp-root { padding: 12px 12px 0; }
+  .cmp-note { display: none; }
+  .dialog.cmp-dialog[open] { display: flex; flex-direction: column; }
+  .cmp-root { flex: 1; }
+  .cmp-transport { margin-top: auto; }
+  .cmp-panes { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 10px; }
+  .cmp-pane { display: flex; flex-direction: column; grid-row: auto; }
+  .cmp-pane.on { grid-column: 1 / -1; order: 1; }
+  .cmp-pane:not(.on) { order: 2; padding: 6px; }
+  .cmp-pane:not(.on) .cmp-meta { min-height: 0; }
+  .cmp-pane:not(.on) .cmp-pick { display: none; }
+  .cmp-pane:not(.on) .cmp-mini { display: block; }
+  .cmp-pane:not(.on) .cmp-meta > :not(:first-child), .cmp-pane:not(.on) .cmp-lane:not(.mix), .cmp-pane:not(.on) .cmp-ruler { display: none; }
+  .cmp-pane:not(.on) .cmp-lane { grid-template-columns: minmax(0, 1fr); }
+  .cmp-pane:not(.on) .cmp-lane-name { display: none; }
+  .cmp-pane:not(.on) .cmp-lane.mix .cmp-bed { height: 30px; }
+  .cmp-transport { margin: 0 -12px; padding: 8px 12px; gap: 8px; }
+  .cmp-field { font-size: 11px; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .dialog.cmp-dialog, .cmp-transport { backdrop-filter: none; background: var(--pm-glass-high-solid, var(--mcode-surface)); }
+}
+@media (prefers-reduced-motion: reduce) { .cmp-dialog * { transition: none !important; } }
+@media (forced-colors: active) {
+  .dialog.cmp-dialog, .cmp-transport, .cmp-pane { backdrop-filter: none; forced-color-adjust: auto; border: 1px solid CanvasText; }
+  .cmp-pane.on { border: 3px solid Highlight; }
+  :is(.cmp-seg, .cmp-listen) button[aria-pressed=true], .cmp-audible, .cmp-pane.on .cmp-slot { forced-color-adjust: none; background: Highlight; color: HighlightText; border: 1px solid HighlightText; }
+  .cmp-head-line::before { background: CanvasText; }
+  .cmp-speaker, .cmp-play::before { forced-color-adjust: none; background-color: ButtonText; }
+  .cmp-seg button[aria-pressed=true] .cmp-speaker, .cmp-audible .cmp-speaker { background-color: HighlightText; }
+}
+
+/* Together (L · C · R): every column heard at once on one clock, each in its own place. */
+.cmp-listen button { min-width: 0; }
+.cmp-listen small { font-size: 10px; font-weight: 600; letter-spacing: .06em; opacity: .75; }
+.cmp-route { flex: 0 0 auto; padding: 0 6px; border-radius: var(--pm-r-full, 999px); border: 1px solid currentColor; font-size: 10px; font-weight: 700; letter-spacing: .04em; line-height: 16px; }
+.cmp-seg .cmp-route { display: none; }
+.cmp-root[data-listen=together] .cmp-seg .cmp-route { display: inline-block; }
+.cmp-line > .cmp-route { color: var(--mcode-accent-text, var(--mcode-accent)); }
+.cmp-route.off { opacity: .5; text-decoration: line-through; }
+.cmp-tempo { margin: 0; font-size: 12px; color: var(--mcode-text); }
+.cmp-pane.heard:not(.on) { border-color: color-mix(in srgb, var(--cmp-on) 55%, var(--cmp-line)); }
+.cmp-pane.heard .cmp-head-line::before { background: var(--cmp-on); opacity: 1; }
+.cmp-pane.muted .cmp-lanes, .cmp-pane.muted .cmp-ruler { opacity: .45; }
+
+/* D11 control treatment (B: capsule triggers, menus with a lit active row, round caps). Scoped to the comparison. */
+.cmp-dialog .btn { border-radius: var(--pm-r-full, 999px); }
+.cmp-dialog select {
+  border-radius: var(--pm-r-full, 999px);
+  border: 1px solid var(--pm-ctl-edge, var(--mcode-border));
+  border-top-color: var(--pm-rim-top, var(--mcode-border));
+  background-color: var(--pm-glass-low, var(--mcode-surface));
+  color: var(--mcode-text);
+  font-weight: 500;
+  min-height: 30px;
+  padding-inline: 12px 10px;
+}
+.cmp-dialog select:hover { background-color: var(--pm-glass-high, var(--mcode-surface)); }
+.cmp-dialog select:focus-visible, .cmp-dialog select:open { border-color: var(--mcode-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mcode-accent) 30%, transparent); outline: 2px solid transparent; outline-offset: 1px; }
+.cmp-slot { border-radius: 50%; background: radial-gradient(circle at 50% 35%, var(--pm-glass-bright, var(--mcode-surface)), var(--pm-glass-low, var(--mcode-surface-muted))); }
+.cmp-pane.on .cmp-slot { box-shadow: var(--pm-metal-rim, none), 0 0 12px -1px var(--mcode-accent); }
+.cmp-pane.on { background: color-mix(in srgb, var(--mcode-accent) 8%, var(--pm-glass-low, var(--mcode-surface-muted))); }
+:is(.cmp-seg, .cmp-listen, .cmp-material) { border-radius: var(--pm-r-full, 999px); }
+:is(.cmp-seg, .cmp-listen, .cmp-material) button { border-radius: var(--pm-r-full, 999px); }
+
+/* Touch keeps the native picker, as in the shared controls. */
+@media not (pointer: coarse) {
+  @supports (appearance: base-select) {
+    .cmp-dialog select, .cmp-dialog select::picker(select) { appearance: base-select; }
+    .cmp-dialog select { align-items: center; }
+    .cmp-dialog select::picker-icon { content: ''; align-self: center; width: 10px; height: 10px; background-color: var(--mcode-text-muted); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; transition: rotate var(--pm-dur-quick, 200ms) var(--pm-ease-out, ease-out); }
+    .cmp-dialog select:open::picker-icon { rotate: 180deg; }
+    .cmp-dialog select::picker(select) {
+      margin-block: 6px;
+      padding: 8px;
+      min-width: anchor-size(width);
+      overscroll-behavior: contain;
+      border-radius: 18px;
+      border: 1px solid var(--pm-rim-side, var(--mcode-border));
+      border-top-color: var(--pm-rim-top, var(--mcode-border));
+      background: var(--pm-sheen, none), var(--pm-glass-high-solid, var(--mcode-surface));
+      box-shadow: var(--pm-lift-float, var(--mcode-shadow));
+      color: var(--mcode-text);
+    }
+    .cmp-dialog optgroup { padding-top: 4px; }
+    .cmp-dialog optgroup legend, .cmp-dialog optgroup::before { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mcode-text-muted); padding: 6px 10px 4px; }
+    .cmp-dialog option { text-transform: none; letter-spacing: normal; position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border-radius: var(--pm-r-full, 999px); font-size: 13px; color: var(--mcode-text); cursor: default; }
+    .cmp-dialog option::checkmark { content: ''; order: -1; width: 8px; height: 8px; border-radius: 50%; background: transparent; }
+    .cmp-dialog option:checked { font-weight: 700; }
+    .cmp-dialog option:checked::checkmark { background: var(--mcode-accent); box-shadow: 0 0 8px var(--mcode-accent); }
+    .cmp-dialog option:hover, .cmp-dialog option:focus-visible { background: var(--pm-metal-crown, none), var(--pm-metal-accent, var(--mcode-accent)); color: var(--pm-metal-ink, var(--mcode-accent-on)); outline: none; }
+    .cmp-dialog option:hover::checkmark, .cmp-dialog option:focus-visible::checkmark { background: currentColor; box-shadow: none; }
+  }
+}
+@media (forced-colors: active) {
+  .cmp-dialog option:hover, .cmp-dialog option:focus-visible { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .cmp-dialog option:checked::checkmark { forced-color-adjust: none; background: CanvasText; box-shadow: none; }
+  .cmp-dialog select::picker-icon { forced-color-adjust: none; background-color: ButtonText; }
+}
+@media (prefers-reduced-motion: reduce) { .cmp-dialog select::picker-icon { transition: none; } }
+
+/* UI SDK parts: the same look as the native controls they replace. */
+.cmp-seg > ui-toggle, .cmp-slot-toggle { display: contents; }
+.cmp-seg button[aria-disabled=true] { opacity: .4; cursor: default; }
+:is(.cmp-listen, .cmp-material) button[data-checked] { color: var(--pm-metal-ink, var(--mcode-accent-on)); background: var(--pm-metal-crown, none), var(--pm-metal-accent, var(--mcode-accent)); box-shadow: var(--pm-metal-rim, none); }
+ui-select.cmp-pick { display: flex; }
+.cmp-dialog .cmp-pick-trigger {
+  display: flex; flex: 1; min-width: 0; align-items: center; gap: 8px;
+  border-radius: var(--pm-r-full, 999px);
+  border: 1px solid var(--pm-ctl-edge, var(--mcode-border));
+  border-top-color: var(--pm-rim-top, var(--mcode-border));
+  background-color: var(--pm-glass-low, var(--mcode-surface));
+  color: var(--mcode-text); font: inherit; font-size: 13px; font-weight: 500; text-align: start;
+  min-height: 30px; padding: 0 10px 0 12px; cursor: default;
+}
+.cmp-dialog .cmp-pick-trigger:hover { background-color: var(--pm-glass-high, var(--mcode-surface)); }
+.cmp-dialog .cmp-pick-trigger:focus-visible, .cmp-dialog .cmp-pick-trigger[data-open] { border-color: var(--mcode-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mcode-accent) 30%, transparent); outline: 2px solid transparent; outline-offset: 1px; }
+.cmp-dialog .cmp-pick-trigger ui-select-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-dialog .cmp-pick-trigger::after { content: ''; flex: none; width: 10px; height: 10px; background-color: var(--mcode-text-muted); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; transition: rotate var(--pm-dur-quick, 200ms) var(--pm-ease-out, ease-out); }
+.cmp-dialog .cmp-pick-trigger[data-open]::after { rotate: 180deg; }
+.cmp-pick-list {
+  margin: 0; padding: 8px; min-width: var(--anchor-width); max-width: min(var(--available-width, 100vw), calc(100vw - 16px)); max-height: var(--available-height); overflow: auto; overscroll-behavior: contain;
+  border-radius: 18px; border: 1px solid var(--pm-rim-side, var(--mcode-border)); border-top-color: var(--pm-rim-top, var(--mcode-border));
+  background: var(--pm-sheen, none), var(--pm-glass-high-solid, var(--mcode-surface)); box-shadow: var(--pm-lift-float, var(--mcode-shadow)); color: var(--mcode-text); font-size: 13px;
+}
+.cmp-pick-list ui-select-group { display: block; padding-top: 4px; }
+.cmp-pick-list ui-select-group-label { display: block; font-size: 13px; font-weight: 700; color: var(--mcode-text); padding: 6px 6px 4px; }
+.cmp-pick-list ui-select-item { display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border-radius: var(--pm-r-full, 999px); color: var(--mcode-text); cursor: default; }
+.cmp-pick-list ui-select-item:focus-visible { outline: none; }
+@media (pointer: coarse) { .cmp-pick-list ui-select-item { min-height: 44px; } }
+.cmp-pick-list ui-select-item-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-pick-list ui-select-item-indicator { flex: none; width: 8px; height: 8px; border-radius: 50%; background: transparent; }
+.cmp-pick-list ui-select-item[data-selected] { font-weight: 700; }
+.cmp-pick-list ui-select-item[data-selected] ui-select-item-indicator { background: var(--mcode-accent); box-shadow: 0 0 8px var(--mcode-accent); }
+.cmp-pick-list ui-select-item[data-highlighted] { background: var(--pm-metal-crown, none), var(--pm-metal-accent, var(--mcode-accent)); color: var(--pm-metal-ink, var(--mcode-accent-on)); }
+.cmp-pick-list ui-select-item[data-selected][data-highlighted] ui-select-item-indicator { background: currentColor; box-shadow: none; }
+@media (forced-colors: active) {
+  :is(.cmp-listen, .cmp-material) button[data-checked], .cmp-replay-btn[aria-pressed=true] { forced-color-adjust: none; background: Highlight; color: HighlightText; border: 1px solid HighlightText; }
+  .cmp-pick-list { border: 1px solid CanvasText; }
+  .cmp-pick-list ui-select-item[data-highlighted] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .cmp-pick-list ui-select-item[data-selected] ui-select-item-indicator { forced-color-adjust: none; background: CanvasText; box-shadow: none; }
+  .cmp-pick-list ui-select-item[data-selected][data-highlighted] ui-select-item-indicator { background: HighlightText; }
+  .cmp-dialog .cmp-pick-trigger::after { forced-color-adjust: none; background-color: ButtonText; }
+}
+@media (prefers-reduced-motion: reduce) { .cmp-dialog .cmp-pick-trigger::after { transition: none; } }
+
+/* Replay: one passage in A, then B, then C, in the same control treatment. */
+.cmp-replay, .cmp-replay-options { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.cmp-replay-options[hidden] { display: none; }
+.cmp-replay-toggle { display: contents; }
+.cmp-replay-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 12px; border-radius: var(--pm-r-full, 999px); border: 1px solid var(--cmp-line); background: var(--cmp-bed); color: var(--mcode-text); font: inherit; font-weight: 600; cursor: pointer; }
+.cmp-replay-btn small { font-size: 10px; font-weight: 600; letter-spacing: .06em; opacity: .75; }
+.cmp-replay-icon { width: 12px; height: 12px; background-color: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M10 6a4 4 0 1 1-1.2-2.85' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9.6 1v2.6H7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cmp-replay-btn[aria-pressed=true] { color: var(--pm-metal-ink, var(--mcode-accent-on)); background: var(--pm-metal-crown, none), var(--pm-metal-accent, var(--mcode-accent)); border-color: transparent; box-shadow: var(--pm-metal-rim, none); }
+.cmp-replay-btn[aria-disabled=true], .cmp-replay-btn:disabled { opacity: .4; cursor: default; }
+.cmp-passage { display: grid; gap: 0; width: 220px; }
+.cmp-passage-text { font-size: 11px; color: var(--mcode-text-muted); }
+.cmp-passage ui-slider-control { display: flex; align-items: center; height: 24px; touch-action: none; cursor: pointer; }
+.cmp-passage ui-slider-track { position: relative; flex: 1; height: 4px; border-radius: var(--pm-r-full, 999px); background: var(--cmp-bed); box-shadow: 0 0 0 1px var(--cmp-line); }
+.cmp-passage ui-slider-indicator { height: 100%; border-radius: inherit; background: var(--mcode-accent); }
+.cmp-passage ui-slider-thumb { top: 50%; width: 16px; height: 16px; border-radius: 50%; background: var(--pm-metal-crown, none), var(--pm-metal-accent, var(--mcode-accent)); box-shadow: var(--pm-metal-rim, none), 0 0 0 2px var(--pm-glass-bright, var(--mcode-surface)); }
+.cmp-passage ui-slider-thumb:has(:focus-visible) { outline: 2px solid var(--mcode-accent); outline-offset: 2px; }
+.cmp-solo[hidden] { display: none; }
+ui-select.cmp-solo { display: flex; min-width: 110px; }
+.cmp-band { position: absolute; top: 0; bottom: 0; pointer-events: none; background: color-mix(in srgb, var(--mcode-text-muted) 14%, transparent); box-shadow: inset 1px 0 0 var(--mcode-text-muted), inset -1px 0 0 var(--mcode-text-muted); }
+.cmp-band[hidden] { display: none; }
+.cmp-pane.on .cmp-band { background: color-mix(in srgb, var(--mcode-accent) 20%, transparent); box-shadow: inset 2px 0 0 var(--mcode-accent), inset -2px 0 0 var(--mcode-accent); }
+@media (pointer: coarse) {
+  .cmp-replay-btn { min-height: 44px; }
+  .cmp-passage ui-slider-control { height: 44px; }
+  .cmp-passage ui-slider-thumb { width: 24px; height: 24px; }
+}
+@media (max-width: 760px) {
+  .cmp-replay, .cmp-replay-options { flex: 1 1 100%; }
+  .cmp-passage { flex: 1 1 100%; width: auto; }
+}
+@media (forced-colors: active) {
+  .cmp-replay-icon { forced-color-adjust: none; background-color: ButtonText; }
+  .cmp-replay-btn[aria-pressed=true] .cmp-replay-icon { background-color: HighlightText; }
+  .cmp-passage ui-slider-track { forced-color-adjust: none; background: Canvas; box-shadow: 0 0 0 1px CanvasText; }
+  .cmp-passage ui-slider-indicator, .cmp-passage ui-slider-thumb { forced-color-adjust: none; background: Highlight; }
+  .cmp-band { forced-color-adjust: none; background: transparent; box-shadow: inset 1px 0 0 CanvasText, inset -1px 0 0 CanvasText; }
+  .cmp-pane.on .cmp-band { box-shadow: inset 2px 0 0 Highlight, inset -2px 0 0 Highlight; }
+}
+
+/* D41 Space: solid ink for the chosen control and for the passage markers, one replay summary beside the clock,
+   and the key hints kept for assistive tech. Uses the Monolith --pm-* surfaces when studio.css provides them. */
+.dialog.cmp-dialog {
+  --cmp-ink: var(--mcode-text);
+  --cmp-ink-on: var(--pm-plane, var(--mcode-surface));
+  --cmp-fill: var(--pm-key, var(--cmp-bed));
+  background: var(--pm-body, var(--pm-sheen, none), var(--cmp-glass));
+  border: 1px solid var(--pm-body-rim, var(--cmp-rim));
+  border-top-color: var(--pm-body-top, var(--cmp-rim-top));
+  border-radius: 20px;
+}
+.cmp-pane, .cmp-pane.on, .cmp-pane.heard:not(.on) { border-radius: 12px; }
+.cmp-head { flex-wrap: nowrap; align-items: center; }
+.cmp-head :is(h2, .cmp-note) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-head h2 { flex: 0 1 auto; }
+.cmp-head .cmp-note { flex: 0 100 auto; }
+.cmp-head .btn { flex: none; }
+.cmp-status[data-kind=hint], .cmp-passage-text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cmp-replay-btn .cmp-replay-order { display: none; }
+.cmp-pos .cmp-summary { font-size: 12px; font-weight: 600; letter-spacing: .01em; color: var(--mcode-text); }
+.cmp-summary[hidden] { display: none; }
+.cmp-summary-more { font-weight: 500; color: var(--mcode-text-muted); }
+.cmp-pick-subject { font-weight: 650; }
+.cmp-pick-meta { margin-left: 8px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--mcode-text-muted); }
+.cmp-dialog .cmp-pick-trigger { background-color: var(--cmp-fill); border-color: transparent; color: var(--cmp-ink); font-weight: 600; }
+.cmp-transport { border-radius: 18px; border: 1px solid var(--pm-body-rim, var(--cmp-rim)); margin: 8px 0 12px; background: var(--pm-trans, var(--pm-sheen, none), var(--pm-glass-bright, var(--mcode-surface))); }
+.cmp-dialog :is(select, .cmp-pick-trigger):focus-visible { outline: 2px solid var(--pm-focus, var(--mcode-accent)); outline-offset: 2px; box-shadow: none; }
+@media (forced-colors: none) {
+  :is(.cmp-listen, .cmp-material) button[data-checked], .cmp-replay-btn[aria-pressed=true] { color: var(--cmp-ink-on); background: var(--cmp-ink); border-color: transparent; box-shadow: none; }
+  .cmp-replay-btn { background: var(--cmp-fill); border-color: transparent; }
+  .cmp-passage ui-slider-track { background: var(--cmp-fill); box-shadow: none; }
+  .cmp-passage ui-slider-indicator { background: var(--cmp-ink); }
+  .cmp-passage ui-slider-thumb { background: var(--cmp-ink); box-shadow: 0 0 0 2px var(--cmp-ink-on); }
+  .cmp-band { background: color-mix(in srgb, var(--cmp-ink) 7%, transparent); box-shadow: inset 1px 0 0 color-mix(in srgb, var(--cmp-ink) 35%, transparent), inset -1px 0 0 color-mix(in srgb, var(--cmp-ink) 35%, transparent); }
+  .cmp-pane.on .cmp-band { background: color-mix(in srgb, var(--cmp-ink) 14%, transparent); box-shadow: inset 2px 0 0 var(--cmp-ink), inset -2px 0 0 var(--cmp-ink); }
+}
+@media (max-width: 760px) {
+  .dialog.cmp-dialog { border-radius: 0; }
+  .cmp-over { display: none; }
+  .cmp-transport { position: static; margin: 0 -12px; border-radius: 18px 18px 0 0; row-gap: 6px; }
+  .cmp-pane.on .cmp-meta > .cmp-line:nth-child(2) { min-height: 30px; flex-wrap: nowrap; }
+  .cmp-pane.on .cmp-chips { min-width: 0; flex-wrap: nowrap; overflow: hidden; }
+  .cmp-pane.on .cmp-chip { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cmp-pane.on .cmp-actions { min-height: 28px; }
+  .cmp-pane.on .cmp-lanes { min-height: calc(var(--cmp-mix-h) + var(--cmp-tracks, 0) * (var(--cmp-lane-h) + var(--cmp-lane-gap))); }
+  .cmp-pos { min-width: 0; flex: 1 1 auto; }
+  .cmp-clock { font-size: 16px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dialog.cmp-dialog { background: var(--pm-body, var(--pm-glass-high-solid, var(--mcode-surface))); }
+  .cmp-transport { background: var(--pm-trans, var(--pm-glass-high-solid, var(--mcode-surface))); }
+}
+@media (forced-colors: active) {
+  .dialog.cmp-dialog, .cmp-transport { background: Canvas; }
+}
