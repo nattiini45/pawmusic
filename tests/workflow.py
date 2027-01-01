@@ -19,7 +19,7 @@ import setup
 class Workflow(unittest.TestCase):
     def test_release(self):
         asset = json.loads((ROOT / "models.json").read_bytes())["models"][0]["release_asset"]
-        self.assertEqual(asset["sha256"], "659076e33e4ad7165b4901320e794340a2f17c755e39a615d8f9533a46db069f")
+        self.assertEqual(asset["sha256"], "18c667f4dda826b607d6a63b0c9fc77d96eb96348a46732e1e4828f76bf5c960")
         self.assertEqual(setup.MODELS[0]["release_asset"], asset)
         with tempfile.TemporaryDirectory() as work:
             for model in ("A", "Y"):

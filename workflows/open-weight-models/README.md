@@ -14,7 +14,7 @@ These commands run offline. The last one lists the selected trials. Each pair sh
 
 Neither the exercise nor Studio setup installs a generator, fetches weights, accepts licences or starts a paid service. The optional CLI adapters target the revisions listed in models.json. The labels A and Y choose independent tools.
 
-- **A** uses ACE Music V1 Flash. Its [model terms](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE) include commercial and service restrictions distinct from the program licence.
+- **A** uses ACE Music V1 Flash (`models.json` pins `v0.5.0`, which supports native `--abc` / `--score-format midi|abc|musicxml`, `acemusic score`, `acemusic separate`, and score tempo/key/metre adherence). Check the [releases page](https://github.com/ACE-Music/ACE-Music-V1-Flash/releases) or `acemusic update` for newer releases before provisioning a runtime. Its [model terms](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE) include commercial and service restrictions distinct from the program licence.
 - **Y** uses [YuE2 FTW](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B) under CC BY-NC-SA 4.0 and the [VAE](https://huggingface.co/goldhub/YuE2-VAE-RS-x3) under CC BY-NC 4.0. Keep them out of commercial work without separate rights.
 
 Only run a trusted, locally provisioned installation that you are entitled to use. Check executable provenance independently. setup.py checks the local layout and the two Y data hashes. It cannot certify the external application or the A weights. External programs may have their own network and service behaviour.

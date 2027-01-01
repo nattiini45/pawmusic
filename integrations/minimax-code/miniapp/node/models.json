@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-16",
+  "updated": "2027-01-01",
   "note": "Setup knowledge for the models the engine can run. Requirements, roles and licences come from the engine itself; this file adds how to get each model. Every recipe here is unverified until it has run on a machine. Cloned recipes require a pinned revision and an up-to-date uv lock. Audio wheels use exact versions and rely on the locked dependencies. Pip recipes pin direct packages.",
   "models": [
     {
@@ -54,13 +54,13 @@
       "family": "ACE Music",
       "title": "ACE Music V1 Flash",
       "rank": 80,
-      "summary": "Full songs from a description and lyrics with its own runtime. The engine runs it through a command.",
+      "summary": "Full songs from a description and lyrics with native ABC/MIDI/MusicXML score export and stem separation (v0.5.0+). The engine runs it through a command.",
       "weights_gb": 13,
       "setup_gb": 1,
       "manual": {
         "why": "It ships its own installer and background service, and the studio does not run vendor install scripts.",
         "steps": [
-          "Install ACE Music from its release page (about 13 GB of disk, from 8 GB of GPU memory).",
+          "Install the latest ACE Music release (v0.5.0 or newer; verify via its GitHub Releases page or `acemusic update` — about 13 GB of disk, from 8 GB of GPU memory).",
           "In Local models, set its program to the full path of the runtime executable, for example C:/Program Files/ACE Music/acemusic.exe. The studio passes only its own options and the paths of files it writes (--prompt-file and --output); the prompt never appears on the command line. The `run` subcommand is no longer sent, so an executable wrapper that reads the prompt file and calls the runtime is required; set the path of that wrapper. A batch file or script is not accepted."
         ],
         "env": "PAWMUSIC_ACE_FLASH_CMD"

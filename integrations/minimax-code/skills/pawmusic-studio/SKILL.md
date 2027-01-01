@@ -157,4 +157,4 @@ When a mix is transposed with `chords`, drum attacks keep their pitch, but a kic
 
 ## Models
 
-`studio_models` lists the models the engine can run with their licences, video memory needs and whether this computer can run them. Use the shared model actions for authorized setup.
+`studio_models` lists the models the engine can run with their licences, video memory needs and whether this computer can run them. Use the shared model actions for authorized setup. When provisioning an external model runtime (such as ACE Music V1 Flash), check the upstream releases page (`v0.5.0+` adds native `--abc` / `--score-format midi`, `acemusic score`, `acemusic separate` and score tempo/key/metre adherence) rather than relying on an older pinned workflow version.
