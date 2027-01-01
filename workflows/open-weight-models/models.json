@@ -6,13 +6,13 @@
     {
       "name": "ACE Music V1 Flash",
       "role": "music generation",
-      "version": "v0.1.0",
+      "version": "v0.5.0",
       "repository": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
       "huggingface": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
       "revision": "5d871e92f030e22ff9f2f8b1c61c78ffc7de6549",
       "release_asset": {
-        "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/download/v0.1.0/acemusic-linux-x86_64.tar.gz",
-        "sha256": "659076e33e4ad7165b4901320e794340a2f17c755e39a615d8f9533a46db069f"
+        "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/download/v0.5.0/acemusic-linux-x86_64.tar.gz",
+        "sha256": "18c667f4dda826b607d6a63b0c9fc77d96eb96348a46732e1e4828f76bf5c960"
       },
       "precision": "bf16"
     },
