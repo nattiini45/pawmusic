@@ -1745,7 +1745,7 @@ def _clean_controls(rows, keys: tuple[str, ...]) -> list[dict]:
     for row in rows:
         if not isinstance(row, dict):
             raise BridgeError("invalid_value", "Every controller event must be an object.")
-        out.append({key: row.get(key) for key in keys})
+        out.append({key: row.get(key) for key in keys if key in row or key not in ("ch", "track")})
     return out
 
 
@@ -2122,6 +2122,8 @@ def cmd_midi_write(args: dict) -> dict:
     by_bars = {}
     source = base_data if base_data is not None else current
     if region is not None:
+        if args.get("cc") is not None or args.get("wheel") is not None:
+            raise BridgeError("invalid_value", "cc and wheel replace the whole track's controllers and cannot be combined with bars. Leave bars out.")
         if source is None:
             raise BridgeError("midi_missing", "The track's MIDI file is not on disk.")
         part, by_bars = _write_bars(midi_ops, args, song, source, target.parent, region)
@@ -2130,8 +2132,8 @@ def cmd_midi_write(args: dict) -> dict:
         if args.get("keep_controls"):
             keep_from = _midi_doc(midi_ops, source, target.parent) if source is not None else {"cc": [], "wheel": [], "ticks_per_beat": 960}
         notes = _clean_notes(args.get("notes"))
-    cc = keep_from["cc"] if keep_from else _clean_controls(args.get("cc"), ("beat", "ch", "track", "control", "value"))
-    wheel = keep_from["wheel"] if keep_from else _clean_controls(args.get("wheel"), ("beat", "ch", "track", "pitch"))
+    cc = _clean_controls(args.get("cc"), ("beat", "ch", "track", "control", "value")) if args.get("cc") is not None else (keep_from["cc"] if keep_from else [])
+    wheel = _clean_controls(args.get("wheel"), ("beat", "ch", "track", "pitch")) if args.get("wheel") is not None else (keep_from["wheel"] if keep_from else [])
     tpb_arg = keep_from["ticks_per_beat"] if keep_from else args.get("ticks_per_beat", 960)
     payload = {
         "ticks_per_beat": int(_num(tpb_arg, 24, 9600, "Ticks per beat")),

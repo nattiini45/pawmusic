@@ -62,3 +62,101 @@ test('notes are read and replaced by bars, and the rest of the track stays', asy
     await cleanup(temp);
   }
 });
+
+test('studio_write_midi writes optional cc and wheel, defaults ch and track, preserves omitted controllers, and refuses bars', async () => {
+  const temp = await tempDir('paw-midi-cc-');
+  const notes = [
+    { start_beat: 0, dur_beat: 2, pitch: 60, velocity: 90 },
+    { start_beat: 2, dur_beat: 2, pitch: 64, velocity: 96 },
+  ];
+  const root = await makeSong({ python, root: join(temp, 'song'), bars: 4, tracks: [{ id: 'keys', notes }] });
+  const dataDir = join(temp, 'data');
+  const studio = await startStudio({ dataDir, engine: repoRoot, songs: [{ id: 'demo', dir: root }], python });
+  const mcp = startMcp({ mcpData: dataDir });
+  const call = async (name, args) => {
+    const result = (await mcp.request('tools/call', { name, arguments: args })).result;
+    const text = result.content[0].text;
+    return { isError: result.isError, text, data: result.isError ? null : JSON.parse(text) };
+  };
+  const saved = async () => (await get(studio.base, '/api/midi?id=demo&track=keys&fresh=1')).data.to_json;
+  const payloadNotes = [
+    { beat: 0, dur: 2, pitch: 60, vel: 90 },
+    { beat: 2, dur: 2, pitch: 64, vel: 96 },
+  ];
+  try {
+    // Write both cc and wheel without ch/track; both default to 0.
+    const both = await call('studio_write_midi', {
+      songId: 'demo',
+      track: 'keys',
+      notes: payloadNotes,
+      cc: [
+        { beat: 0, control: 64, value: 127 },
+        { beat: 4, control: 64, value: 0 },
+      ],
+      wheel: [
+        { beat: 2, pitch: 2048 },
+        { beat: 3.5, pitch: 0 },
+      ],
+    });
+    assert.equal(both.isError, false, both.text);
+    const afterBoth = await saved();
+    assert.deepEqual(afterBoth.cc, [
+      { beat: 0, ch: 0, track: 0, control: 64, value: 127 },
+      { beat: 4, ch: 0, track: 0, control: 64, value: 0 },
+    ]);
+    assert.deepEqual(afterBoth.wheel, [
+      { beat: 2, ch: 0, track: 0, pitch: 2048 },
+      { beat: 3.5, ch: 0, track: 0, pitch: 0 },
+    ]);
+
+    // Replacing only cc keeps existing wheel intact.
+    const onlyCc = await call('studio_write_midi', {
+      songId: 'demo',
+      track: 'keys',
+      notes: payloadNotes,
+      cc: [{ beat: 0, control: 11, value: 100 }],
+    });
+    assert.equal(onlyCc.isError, false, onlyCc.text);
+    const afterCc = await saved();
+    assert.deepEqual(afterCc.cc, [{ beat: 0, ch: 0, track: 0, control: 11, value: 100 }]);
+    assert.deepEqual(afterCc.wheel, afterBoth.wheel);
+
+    // Writing notes without cc or wheel preserves both existing controller lists.
+    const notesOnly = await call('studio_write_midi', {
+      songId: 'demo',
+      track: 'keys',
+      notes: [{ beat: 0, dur: 4, pitch: 62, vel: 88 }],
+    });
+    assert.equal(notesOnly.isError, false, notesOnly.text);
+    const afterNotes = await saved();
+    assert.deepEqual(afterNotes.cc, afterCc.cc);
+    assert.deepEqual(afterNotes.wheel, afterBoth.wheel);
+
+    // Combining cc or wheel with bars is refused and leaves the track unchanged.
+    const withBars = await call('studio_write_midi', {
+      songId: 'demo',
+      track: 'keys',
+      bars: 1,
+      notes: [{ beat: 0, dur: 2, pitch: 60, vel: 90 }],
+      cc: [{ beat: 0, control: 64, value: 127 }],
+    });
+    assert.equal(withBars.isError, true);
+    assert.match(withBars.text, /cannot be combined with bars/i);
+    assert.deepEqual(await saved(), afterNotes);
+
+    // Unknown fields inside cc are refused before running.
+    const stray = await call('studio_write_midi', {
+      songId: 'demo',
+      track: 'keys',
+      notes: payloadNotes,
+      cc: [{ beat: 0, control: 64, value: 127, cc_num: 64 }],
+    });
+    assert.equal(stray.isError, true);
+    assert.match(stray.text, /cc_num/);
+    assert.deepEqual(await saved(), afterNotes);
+  } finally {
+    await mcp.close();
+    await studio.close();
+    await cleanup(temp);
+  }
+});
