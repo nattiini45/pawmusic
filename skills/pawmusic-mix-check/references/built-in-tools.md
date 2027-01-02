@@ -2,6 +2,23 @@
 
 Review the [engine catalogue](../../../engine/tools.json) for the current names and ranges. Test the bypassed path first, then switch on one tool. If the issue is momentary use localized automation. If it follows every attack compare envelope control with a change to the source performance. Verify output gain and watch for latency at parallel joins.
 
+## Effect Machines (shelf)
+
+Start with PawMusic's built-in Effect Machines (`studio_action` `get.shelf` and `shelf.add`, or `tools.edit` with `op: "machine"`) before hand-wiring multi-stage chains or requesting external VST3/SFZ installs. Each machine drives ordinary `paw:*` tools underneath so individual stages stay editable:
+
+- `drums`: `hard-hits`, `big-low-hits`, `tight-and-dry`, `squashed-flat`, `clipped-and-dirty`, `pumping-room`, `close-and-even`, `live-room`, `big-hall`, `old-cassette`, `dusty-record`, `small-radio`
+- `guitar`: `clean-dry`/`roomy`/`wide`, `crunch-dry`/`roomy`/`wide`, `lead-dry`/`roomy`/`wide`, `ambient-dry`/`roomy`/`wide`
+- `bass`: `bright-scooped-fingers`, `vintage-thump`, `forward-fingers`, `glassy-clean`, `natural-clean`, `nasal-honk`, `clanky-drive`, `warm-valve-drive`, `rock-grind`, `tight-short-sub`, `deep-dub`, `buzzy-sub`
+- `keys`: `upright`, `bright`, `soft`, `close`, `concert`, `vintage`, `shimmer`, `barky`, `phased`
+- `synth`: `warm`, `wide`, `dark`, `clean`, `grit`, `echo`, `wobble`, `drift`, `acid`, `swirl`
+- `vocal`: `clear-and-close`, `soft-and-gentle`, `open-and-airy`, `bright-and-up-front`, `wide-double`, `bouncing-echo`, `warm-and-close`, `warm-with-grit`, `dark-hall`, `telephone-line`, `old-radio`, `megaphone`
+- `vibrance`: `punch`, `shine`, `warm`
+- `space`: `room`, `room-tight`, `room-live`, `hall`, `hall-long`, `plate`, `plate-dark`, `chamber`, `chamber-wet`, `echo`, `echo-slap`, `echo-quarter`
+- `movement`: `chorus`, `chorus-soft`, `chorus-deep`, `phaser`, `phaser-fast`, `flanger`, `flanger-jet`, `tremolo`, `tremolo-chop`, `auto-pan`, `auto-pan-fast`, `doubler`
+- `master-machine` (master only): `clean`, `bright`, `wide`, `warm`, `vintage`, `punch`, `weight`, `dense`
+
+Note on render speed: cross-track keys (`duck` / `paw:room` / keyed `paw:comp`) linking tracks that carry tool latency (such as `paw:amp`) and active return `sends` force a single-pass whole-graph render instead of per-track caching. During fast iteration, prefer EQ carving or gain automation on latency-bearing tracks with sends.
+
 ## Agent catalogue
 
 The following entries use the exact identifiers and descriptions from the [mixing tools](../../../integrations/minimax-code/miniapp/node/mix_tools.py).

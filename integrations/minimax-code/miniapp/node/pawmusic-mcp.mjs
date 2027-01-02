@@ -101,7 +101,7 @@ const TOOLS = [
   },
   {
     name: 'studio_write_midi',
-    description: 'Replace the notes of a MIDI track. Times are in beats; the track is re-validated against its instrument. Existing controller and pitch-wheel events are kept. Pass base, the file_sha a MIDI read returned (studio_action get.midi), to keep what changed since that read: edits to other notes are combined with yours as separate Undo steps, and edits that touch the same notes are refused with midi_conflict and nothing is written. Without base the notes replace the whole part as given. Without bars this replaces the whole track. To change a few notes, give bars: only the notes that start in those bars are replaced and everything else stays, so read just those bars with studio_action get.midi (args bars) and send them back changed. It is never bound to the musician\'s selection; for a selection edit use studio_action get.context, then midi with args.live.',
+    description: 'Replace the notes of a MIDI track. Times are in beats; the track is re-validated against its instrument. Existing controller and pitch-wheel events are kept unless you pass cc or wheel, which replace that controller list for the whole track (omit bars when passing cc or wheel). Pass base, the file_sha a MIDI read returned (studio_action get.midi), to keep what changed since that read: edits to other notes are combined with yours as separate Undo steps, and edits that touch the same notes are refused with midi_conflict and nothing is written. Without base the notes replace the whole part as given. Without bars this replaces the whole track. To change a few notes, give bars: only the notes that start in those bars are replaced and everything else stays, so read just those bars with studio_action get.midi (args bars) and send them back changed. It is never bound to the musician\'s selection; for a selection edit use studio_action get.context, then midi with args.live.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -120,6 +120,37 @@ const TOOLS = [
               track: { type: 'integer', description: 'The part inside the file, as a read returns it.' },
             },
             required: ['beat', 'dur', 'pitch', 'vel'],
+            additionalProperties: false,
+          },
+        },
+        cc: {
+          type: 'array',
+          description: 'Optional whole-track MIDI CC events (e.g. CC64 sustain, CC11 expression, CC74 palm mute). Omit to keep existing CCs; cannot be combined with bars.',
+          items: {
+            type: 'object',
+            properties: {
+              beat: { type: 'number' },
+              control: { type: 'integer' },
+              value: { type: 'integer' },
+              ch: { type: 'integer' },
+              track: { type: 'integer' },
+            },
+            required: ['beat', 'control', 'value'],
+            additionalProperties: false,
+          },
+        },
+        wheel: {
+          type: 'array',
+          description: 'Optional whole-track MIDI pitch-bend events (-8192 to 8191). Omit to keep existing bends; cannot be combined with bars.',
+          items: {
+            type: 'object',
+            properties: {
+              beat: { type: 'number' },
+              pitch: { type: 'integer' },
+              ch: { type: 'integer' },
+              track: { type: 'integer' },
+            },
+            required: ['beat', 'pitch'],
             additionalProperties: false,
           },
         },
@@ -226,7 +257,7 @@ const TOOLS = [
   },
   {
     name: 'studio_set_fx',
-    description: 'Replace the whole effect chain of a track. Use pawmusic\'s own tools, for example { "fx": "paw:comp", "id": "comp-1", "params": {...} }. Stages like { "fx": "Reverb", "room_size": 0.4, "wet_level": 0.3 } are older effects, kept so songs that use them still sound the same. An empty list clears the effects. To change single tools, levels, sends or side-chains, use studio_action tools/edit instead.',
+    description: 'Replace the whole effect chain of a track. Prefer starting with pawmusic\'s built-in Effect Machines via studio_action get.shelf and shelf.add (vibrance, drums, guitar, bass, keys, synth, vocal, space, movement, master-machine) or editing single tools, levels, sends and side-chains with studio_action tools.edit before hand-wiring a full chain here. When replacing the whole chain, use pawmusic\'s own tools, for example { "fx": "paw:comp", "id": "comp-1", "params": {...} }. Stages like { "fx": "Reverb", "room_size": 0.4, "wet_level": 0.3 } are older effects, kept so songs that use them still sound the same. An empty list clears the effects.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -670,9 +701,15 @@ async function call(name, args, meta) {
       if (binding.length) {
         throw new HttpError(400, 'live_unsupported', 'studio_write_midi is never bound to the selection, so ' + binding.join(', ') + ' cannot be used here. For a selection edit use studio_action midi with args.live from get.context. Nothing was written.');
       }
+      if ((a.cc !== undefined || a.wheel !== undefined) && a.bars != null) {
+        throw new HttpError(400, 'invalid_value', 'cc and wheel replace the whole track\'s controllers and cannot be combined with bars. Leave bars out.');
+      }
       const song = songById(needString(a, 'songId'));
       const track = needString(a, 'track');
-      return studio('midi', { id: song.id, track, notes: a.notes, bars: a.bars, base: a.base, keep_controls: true }, meta, 'notes:' + track);
+      const payload = { id: song.id, track, notes: a.notes, bars: a.bars, base: a.base, keep_controls: true };
+      if (a.cc !== undefined) payload.cc = a.cc;
+      if (a.wheel !== undefined) payload.wheel = a.wheel;
+      return studio('midi', payload, meta, 'notes:' + track);
     }
     case 'studio_add_track': {
       const song = songById(needString(a, 'songId'));
